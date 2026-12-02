@@ -1,0 +1,40 @@
+timezone: Asia/Taipei
+daily_count: 5
+min_free: 2
+max_paid: 3
+max_candidates: 150
+require_image: true
+translation_target: zh-TW
+translation:
+  backend: nllb
+  model: facebook/nllb-200-distilled-600M
+  revision: f8d333a
+sources:
+  itch:
+    enabled: true
+    timeout_seconds: 20
+    feeds:
+      - url: https://itch.io/physical-games/free/genre-adventure/tag-ttrpg.xml
+        price_type: free
+        ranking: popular_free_adventure
+      - url: https://itch.io/physical-games/genre-adventure/store/tag-ttrpg.xml
+        price_type: paid
+        ranking: popular_paid_adventure
+      - url: https://itch.io/physical-games/free/tag-ttrpg.xml
+        price_type: free
+        ranking: top_free
+      - url: https://itch.io/physical-games/top-sellers/tag-ttrpg.xml
+        price_type: paid
+        ranking: top_sellers
+discord:
+  required_tags: false
+  default_tag_ids: []
+  price_tag_ids:
+    free: ""
+    pwyw_zero: ""
+    temporary_free: ""
+    paid: ""
+  system_tag_ids: {}
+publishing:
+  enabled: false
+

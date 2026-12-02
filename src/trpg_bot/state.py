@@ -1,0 +1,257 @@
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import tempfile
+from datetime import date, datetime
+from pathlib import Path
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field, ValidationError
+
+from .dedup import scenario_keys
+from .models import PublishResult, Scenario
+
+
+class StateError(RuntimeError):
+    pass
+
+
+class HistoryItem(BaseModel):
+    stable_id: str
+    keys: list[str]
+    title_original: str
+    author_original: str | None
+    canonical_url: str
+    shared_at: datetime
+    message_id: str
+    thread_id: str
+
+
+class HistoryDocument(BaseModel):
+    schema_version: Literal[1] = 1
+    items: list[HistoryItem] = Field(default_factory=list)
+
+
+class DailyItem(BaseModel):
+    stable_id: str
+    title: str
+    author_original: str | None = None
+    canonical_url: str
+    keys: list[str]
+    is_free: bool
+    status: Literal["planned", "pending", "sent", "failed", "uncertain"] = "planned"
+    message_id: str | None = None
+    thread_id: str | None = None
+    error: str | None = None
+
+
+class DailyRecord(BaseModel):
+    planned_count: int
+    free_count: int
+    items: list[DailyItem]
+
+
+class DailyStateDocument(BaseModel):
+    schema_version: Literal[1] = 1
+    dates: dict[str, DailyRecord] = Field(default_factory=dict)
+
+
+def _read_json(path: Path, model_type):
+    try:
+        return model_type.model_validate_json(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, OSError, ValidationError, json.JSONDecodeError) as exc:
+        raise StateError(f"狀態檔無法安全讀取，已停止：{path}: {exc}") from exc
+
+
+def _atomic_write(path: Path, model: BaseModel) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(model.model_dump_json(indent=2))
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, path)
+    except Exception:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+class StateStore:
+    def __init__(self, history_path: Path, daily_path: Path) -> None:
+        self.history_path = history_path
+        self.daily_path = daily_path
+
+    def history(self) -> HistoryDocument:
+        return _read_json(self.history_path, HistoryDocument)
+
+    def daily(self) -> DailyStateDocument:
+        return _read_json(self.daily_path, DailyStateDocument)
+
+    def historical_keys(self) -> set[str]:
+        return {key for item in self.history().items for key in item.keys}
+
+    def prepare_day(self, day: date, items: list[Scenario]) -> DailyRecord:
+        document = self.daily()
+        key = day.isoformat()
+        existing = document.dates.get(key)
+        if existing:
+            unresolved = [item for item in existing.items if item.status in {"pending", "uncertain"}]
+            if unresolved:
+                raise StateError("當日存在 pending/uncertain 項目，必須先人工 reconcile")
+            known = {item.stable_id for item in existing.items}
+            existing.items.extend(
+                DailyItem(
+                    stable_id=item.stable_id,
+                    title=item.title_original,
+                    author_original=item.author_original,
+                    canonical_url=str(item.canonical_url),
+                    keys=sorted(scenario_keys(item)),
+                    is_free=item.is_free,
+                )
+                for item in items
+                if item.stable_id not in known
+            )
+            existing.planned_count = len(existing.items)
+            existing.free_count = sum(item.is_free for item in existing.items)
+            _atomic_write(self.daily_path, document)
+            return existing
+        record = DailyRecord(
+            planned_count=len(items),
+            free_count=sum(item.is_free for item in items),
+            items=[
+                DailyItem(
+                    stable_id=item.stable_id,
+                    title=item.title_original,
+                    author_original=item.author_original,
+                    canonical_url=str(item.canonical_url),
+                    keys=sorted(scenario_keys(item)),
+                    is_free=item.is_free,
+                )
+                for item in items
+            ],
+        )
+        document.dates[key] = record
+        _atomic_write(self.daily_path, document)
+        return record
+
+    def set_status(
+        self,
+        day: date,
+        stable_id: str,
+        status: Literal["pending", "sent", "failed", "uncertain"],
+        *,
+        result: PublishResult | None = None,
+        error: str | None = None,
+    ) -> None:
+        document = self.daily()
+        record = document.dates.get(day.isoformat())
+        if not record:
+            raise StateError("當日尚未建立發布計畫")
+        target = next((item for item in record.items if item.stable_id == stable_id), None)
+        if not target:
+            raise StateError(f"發布計畫中找不到 {stable_id}")
+        target.status = status
+        target.error = error
+        if result:
+            target.message_id = result.message_id
+            target.thread_id = result.thread_id
+        _atomic_write(self.daily_path, document)
+
+    def append_history(self, item: Scenario, result: PublishResult, shared_at: datetime) -> None:
+        document = self.history()
+        if any(existing.stable_id == item.stable_id for existing in document.items):
+            raise StateError(f"歷史已存在 {item.stable_id}，拒絕重複寫入")
+        document.items.append(
+            HistoryItem(
+                stable_id=item.stable_id,
+                keys=sorted(scenario_keys(item)),
+                title_original=item.title_original,
+                author_original=item.author_original,
+                canonical_url=str(item.canonical_url),
+                shared_at=shared_at,
+                message_id=result.message_id,
+                thread_id=result.thread_id,
+            )
+        )
+        _atomic_write(self.history_path, document)
+
+    def reconcile(
+        self,
+        day: date,
+        stable_id: str,
+        *,
+        delivered: bool,
+        message_id: str | None = None,
+        thread_id: str | None = None,
+    ) -> None:
+        if delivered and (not message_id or not thread_id):
+            raise StateError("標記已送達時必須提供 message ID 與 thread ID")
+        result = (
+            PublishResult(message_id=message_id or "", thread_id=thread_id or "")
+            if delivered
+            else None
+        )
+        self.set_status(
+            day,
+            stable_id,
+            "sent" if delivered else "failed",
+            result=result,
+            error=None if delivered else "人工確認未送達，可重新規劃",
+        )
+        if delivered:
+            daily_item = next(
+                item
+                for item in self.daily().dates[day.isoformat()].items
+                if item.stable_id == stable_id
+            )
+            history = self.history()
+            if not any(item.stable_id == stable_id for item in history.items):
+                history.items.append(
+                    HistoryItem(
+                        stable_id=stable_id,
+                        keys=daily_item.keys,
+                        title_original=daily_item.title,
+                        author_original=daily_item.author_original,
+                        canonical_url=daily_item.canonical_url,
+                        shared_at=datetime.now().astimezone(),
+                        message_id=message_id or "",
+                        thread_id=thread_id or "",
+                    )
+                )
+                _atomic_write(self.history_path, history)
+
+
+class GitStatePersistence:
+    def __init__(self, repository: Path) -> None:
+        self.repository = repository
+
+    def commit_and_push(self, message: str) -> None:
+        commands = [
+            ["git", "add", "data/history.json", "data/daily_state.json"],
+            ["git", "commit", "-m", message],
+            ["git", "push"],
+        ]
+        for command in commands:
+            process = subprocess.run(
+                command,
+                cwd=self.repository,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            if command[1] == "commit" and process.returncode != 0 and "nothing to commit" in (
+                process.stdout + process.stderr
+            ).casefold():
+                continue
+            if process.returncode != 0:
+                raise StateError(
+                    f"狀態無法持久化（{' '.join(command)}）："
+                    f"{(process.stderr or process.stdout).strip()}"
+                )

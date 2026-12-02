@@ -1,0 +1,185 @@
+from __future__ import annotations
+
+import hashlib
+import re
+from datetime import UTC, datetime
+from html import unescape
+
+import feedparser
+import httpx
+from bs4 import BeautifulSoup
+
+from ..config import ItchConfig
+from ..models import Candidate, PopularityEvidence, PriceType, Scenario
+from .base import SourceError
+
+USER_AGENT = "trpg-discord-bot/0.1 (+private non-commercial feed reader)"
+SCENARIO_TERMS = {
+    "adventure",
+    "campaign",
+    "dungeon",
+    "heist",
+    "module",
+    "murder mystery",
+    "mystery",
+    "one shot",
+    "one-shot",
+    "scenario",
+    "怪談",
+    "シナリオ",
+    "キャンペーン",
+    "劇本",
+    "模組",
+}
+EXCLUDED_TERMS = {
+    "asset pack",
+    "character sheet",
+    "core rulebook",
+    "generator",
+    "oracle",
+    "soundtrack",
+    "solo rpg toolkit",
+    "素材",
+    "角色卡",
+    "規則書",
+}
+
+
+def _plain_text(value: str | None) -> str:
+    decoded = unescape(value or "")
+    if "<" not in decoded:
+        return re.sub(r"\s+", " ", decoded).strip()
+    return BeautifulSoup(decoded, "html.parser").get_text(" ", strip=True)
+
+
+def _entry_id(entry: object, link: str) -> str:
+    raw = getattr(entry, "id", None) or link
+    return hashlib.sha256(str(raw).encode("utf-8")).hexdigest()[:24]
+
+
+def looks_like_scenario(title: str, description: str, tags: list[str] | None = None) -> bool:
+    haystack = " ".join([title, description, *(tags or [])]).casefold()
+    if any(term in haystack for term in EXCLUDED_TERMS):
+        return False
+    return any(term in haystack for term in SCENARIO_TERMS)
+
+
+class ItchSource:
+    name = "itch"
+
+    def __init__(self, config: ItchConfig, client: httpx.Client | None = None) -> None:
+        self.config = config
+        self.client = client or httpx.Client(
+            timeout=config.timeout_seconds,
+            follow_redirects=True,
+            headers={"User-Agent": USER_AGENT},
+        )
+
+    def discover(self, limit: int) -> list[Candidate]:
+        candidates: list[Candidate] = []
+        errors: list[str] = []
+        per_feed = max(1, limit // max(1, len(self.config.feeds)))
+        for feed_config in self.config.feeds:
+            try:
+                response = self.client.get(feed_config.url)
+                response.raise_for_status()
+                parsed = feedparser.parse(response.content)
+                if parsed.bozo and not parsed.entries:
+                    raise SourceError(f"RSS 解析失敗：{parsed.bozo_exception}")
+            except (httpx.HTTPError, SourceError) as exc:
+                errors.append(f"{feed_config.url}: {exc}")
+                continue
+
+            total = len(parsed.entries)
+            fetched_at = datetime.now(UTC)
+            for rank, entry in enumerate(parsed.entries[:per_feed], start=1):
+                link = getattr(entry, "link", "")
+                title = _plain_text(getattr(entry, "title", ""))
+                description = _plain_text(
+                    getattr(entry, "summary", "") or getattr(entry, "description", "")
+                )
+                if not link or not title:
+                    continue
+                media = getattr(entry, "media_content", []) or []
+                image_urls = [item.get("url") for item in media if item.get("url")]
+                author = _plain_text(getattr(entry, "author", "")) or None
+                try:
+                    price_type = PriceType(feed_config.price_type)
+                except ValueError:
+                    price_type = PriceType.UNKNOWN
+                candidates.append(
+                    Candidate(
+                        source=self.name,
+                        source_id=_entry_id(entry, link),
+                        canonical_url=link,
+                        title_original=title,
+                        author_original=author,
+                        description_original=description,
+                        image_urls=image_urls,
+                        price_type=price_type,
+                        popularity_evidence=PopularityEvidence(
+                            ranking=feed_config.ranking,
+                            rank=rank,
+                            total=max(total, 1),
+                            list_url=feed_config.url.removesuffix(".xml"),
+                            fetched_at=fetched_at,
+                            confidence="medium",
+                        ),
+                    )
+                )
+        if not candidates and errors:
+            raise SourceError("；".join(errors))
+        return candidates[:limit]
+
+    def enrich(self, candidate: Candidate) -> Scenario | None:
+        try:
+            response = self.client.get(str(candidate.canonical_url))
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise SourceError(f"無法取得作品頁 {candidate.canonical_url}: {exc}") from exc
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        title = _meta(soup, "og:title") or candidate.title_original
+        description = _meta(soup, "og:description") or candidate.description_original or ""
+        image = _meta(soup, "og:image")
+        tags = [node.get_text(" ", strip=True) for node in soup.select("a.tag")]
+        if not looks_like_scenario(title, description, tags):
+            return None
+
+        author = candidate.author_original
+        if not author:
+            author_node = soup.select_one(".game_info_panel_widget a.user_link, .byline a")
+            author = author_node.get_text(" ", strip=True) if author_node else None
+
+        image_urls = [str(item) for item in candidate.image_urls]
+        if image and image not in image_urls:
+            image_urls.insert(0, image)
+        if not image_urls:
+            return None
+
+        now = datetime.now(UTC)
+        return Scenario(
+            source=candidate.source,
+            source_id=candidate.source_id,
+            canonical_url=candidate.canonical_url,
+            title_original=title,
+            author_original=author,
+            description_original=description,
+            tags=tags,
+            price_type=candidate.price_type,
+            price_verified_at=now,
+            image_urls=image_urls,
+            image_permission="remote_embed",
+            popularity_evidence=candidate.popularity_evidence,
+            fetched_at=now,
+        )
+
+
+def _meta(soup: BeautifulSoup, property_name: str) -> str | None:
+    node = soup.find("meta", attrs={"property": property_name})
+    if not node:
+        return None
+    content = node.get("content")
+    if not isinstance(content, str):
+        return None
+    return re.sub(r"\s+", " ", unescape(content)).strip() or None

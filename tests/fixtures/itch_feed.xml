@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Top free TTRPG</title>
+    <link>https://itch.io/physical-games/free/tag-ttrpg</link>
+    <description>Test feed</description>
+    <item>
+      <guid>https://maker.itch.io/night-house</guid>
+      <title>Night House: a mystery scenario</title>
+      <link>https://maker.itch.io/night-house</link>
+      <description><![CDATA[A one-shot mystery adventure.]]></description>
+      <author>Maker</author>
+      <media:content url="https://img.itch.zone/aW1hZ2Uv123/cover.png" medium="image" />
+    </item>
+    <item>
+      <guid>https://maker.itch.io/toolkit</guid>
+      <title>Ultimate Solo RPG Toolkit</title>
+      <link>https://maker.itch.io/toolkit</link>
+      <description><![CDATA[A generator and oracle toolkit.]]></description>
+    </item>
+  </channel>
+</rss>
+

@@ -1,0 +1,239 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import UTC, date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .config import AppConfig, load_config
+from .discord import AmbiguousDiscordError, DiscordForumWebhook, build_payload
+from .pipeline import Pipeline, PipelineReport
+from .sources import ItchSource
+from .sources.base import SourceError
+from .state import GitStatePersistence, StateError, StateStore
+from .translate import IdentityTranslator, NllbTranslator
+
+
+def parser() -> argparse.ArgumentParser:
+    root = argparse.ArgumentParser(description="TRPG 每日劇本推薦 Bot")
+    root.add_argument("--config", default="config.yaml")
+    root.add_argument("--dry-run", action="store_true", help="產生預覽，不發送、不改正式歷史")
+    root.add_argument("--publish", action="store_true", help="正式發布至 Discord 論壇")
+    root.add_argument("--date", help="dry-run 測試日期（YYYY-MM-DD）")
+    sub = root.add_subparsers(dest="command")
+    sub.add_parser("validate-sources", help="只驗證真實來源是否可解析")
+    reconcile = sub.add_parser("reconcile", help="人工處理 pending/uncertain 項目")
+    reconcile.add_argument("--date", required=True)
+    reconcile.add_argument("--stable-id", required=True)
+    group = reconcile.add_mutually_exclusive_group(required=True)
+    group.add_argument("--delivered", action="store_true")
+    group.add_argument("--not-delivered", action="store_true")
+    reconcile.add_argument("--message-id")
+    reconcile.add_argument("--thread-id")
+    return root
+
+
+def make_translator(config: AppConfig):
+    if config.translation.backend == "identity":
+        return IdentityTranslator()
+    return NllbTranslator(config.translation.model, config.translation.revision)
+
+
+def make_sources(config: AppConfig):
+    sources = []
+    if config.sources.itch.enabled:
+        sources.append(ItchSource(config.sources.itch))
+    return sources
+
+
+def write_preview(report: PipelineReport, config: AppConfig) -> Path:
+    target = Path("artifacts/preview.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    output = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "degraded": report.degraded,
+        "counts": {
+            "discovered": report.discovered,
+            "enriched": report.enriched,
+            "selected": len(report.selected),
+            "free": sum(item.is_free for item in report.selected),
+            "paid": sum(not item.is_free for item in report.selected),
+        },
+        "source_errors": report.source_errors,
+        "rejected": report.rejected,
+        "forum_posts": [
+            {
+                "scenario": item.model_dump(mode="json"),
+                "discord_payload": build_payload(item, config.discord),
+            }
+            for item in report.selected
+        ],
+    }
+    target.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def append_step_summary(report: PipelineReport, preview: Path) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
+    lines = [
+        "## TRPG Bot dry-run",
+        "",
+        f"- 發現候選：{report.discovered}",
+        f"- 可確認劇本：{report.enriched}",
+        f"- 選取：{len(report.selected)}（免費 {sum(i.is_free for i in report.selected)}）",
+        f"- 預覽檔：`{preview}`",
+        f"- 狀態：{'未達配額' if report.degraded else '配額已滿足'}",
+    ]
+    with Path(summary_path).open("a", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+
+
+def validate_sources(config: AppConfig) -> int:
+    failures = 0
+    for source in make_sources(config):
+        try:
+            candidates = source.discover(config.max_candidates)
+        except SourceError as exc:
+            failures += 1
+            print(f"[失敗] {source.name}: {exc}", file=sys.stderr)
+            continue
+        scenarios = []
+        enrich_errors = []
+        checked = 0
+        for candidate in candidates:
+            checked += 1
+            try:
+                scenario = source.enrich(candidate)
+            except SourceError as exc:
+                enrich_errors.append(str(exc))
+                continue
+            if scenario is not None:
+                scenarios.append(scenario)
+            if len(scenarios) >= 5 and sum(item.is_free for item in scenarios) >= 2:
+                break
+        free_count = sum(item.is_free for item in scenarios)
+        if len(scenarios) < 5 or free_count < 2:
+            failures += 1
+            detail = enrich_errors[0] if enrich_errors else "候選全被分類或圖片規則排除"
+            print(
+                f"[失敗] {source.name}: RSS {len(candidates)} 筆；確認 {len(scenarios)} 本、"
+                f"免費 {free_count} 本，未達 5 本且至少 2 本免費：{detail}",
+                file=sys.stderr,
+            )
+            continue
+        print(
+            f"[成功] {source.name}: RSS {len(candidates)} 筆；"
+            f"檢查 {checked} 筆後實際確認 {len(scenarios)} 本劇本（免費 {free_count} 本）"
+        )
+    return 1 if failures else 0
+
+
+def run_pipeline(config: AppConfig, store: StateStore) -> PipelineReport:
+    pipeline = Pipeline(
+        config=config,
+        sources=make_sources(config),
+        translator=make_translator(config),
+        historical_keys=store.historical_keys(),
+    )
+    return pipeline.run()
+
+
+def publish(report: PipelineReport, config: AppConfig, store: StateStore, day: date) -> int:
+    if not config.publishing.enabled:
+        raise RuntimeError("config.yaml 的 publishing.enabled 尚未開啟")
+    daily_document = store.daily()
+    existing = daily_document.dates.get(day.isoformat())
+    if existing:
+        if any(item.status in {"pending", "uncertain"} for item in existing.items):
+            raise RuntimeError("當日有 pending/uncertain 項目，必須先 reconcile")
+        sent_count = sum(item.status == "sent" for item in existing.items)
+        sent_free = sum(item.status == "sent" and item.is_free for item in existing.items)
+    else:
+        sent_count = 0
+        sent_free = 0
+    remaining = max(0, config.daily_count - sent_count)
+    if remaining == 0:
+        print("今天已完成發布，不會重複建立論壇貼文。")
+        return 0
+    needed_free = max(0, config.min_free - sent_free)
+    free = [item for item in report.selected if item.is_free]
+    rest = [item for item in report.selected if not item.is_free]
+    items_to_send = free[:needed_free]
+    chosen_ids = {item.stable_id for item in items_to_send}
+    items_to_send.extend(
+        item
+        for item in report.selected
+        if item.stable_id not in chosen_ids
+        and len(items_to_send) < remaining
+        and (item.is_free or sum(not chosen.is_free for chosen in items_to_send) < config.max_paid)
+    )
+    items_to_send = items_to_send[:remaining]
+    if len(items_to_send) < remaining or sent_free + sum(item.is_free for item in items_to_send) < config.min_free:
+        raise RuntimeError("候選不足以補滿今天剩餘名額與免費配額，依規格停止正式發布")
+    webhook_url = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not webhook_url:
+        raise RuntimeError("缺少 DISCORD_WEBHOOK_URL secret")
+    sender = DiscordForumWebhook(webhook_url, config.discord)
+    git = GitStatePersistence(Path.cwd())
+    store.prepare_day(day, items_to_send)
+    git.commit_and_push(f"state: prepare {day.isoformat()} publish plan")
+
+    for item in items_to_send:
+        store.set_status(day, item.stable_id, "pending")
+        git.commit_and_push(f"state: mark {item.stable_id} pending")
+        try:
+            result = sender.publish(item)
+        except AmbiguousDiscordError as exc:
+            store.set_status(day, item.stable_id, "uncertain", error=str(exc))
+            git.commit_and_push(f"state: mark {item.stable_id} uncertain")
+            raise
+        store.set_status(day, item.stable_id, "sent", result=result)
+        store.append_history(item, result, datetime.now(UTC))
+        git.commit_and_push(f"state: record {item.stable_id} sent")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
+    try:
+        config = load_config(args.config)
+        store = StateStore(Path("data/history.json"), Path("data/daily_state.json"))
+        if args.command == "validate-sources":
+            return validate_sources(config)
+        if args.command == "reconcile":
+            store.reconcile(
+                date.fromisoformat(args.date),
+                args.stable_id,
+                delivered=args.delivered,
+                message_id=args.message_id,
+                thread_id=args.thread_id,
+            )
+            print("reconcile 已更新本機狀態；請檢查後提交並推送。")
+            return 0
+        if args.publish and args.date:
+            raise RuntimeError("--date 僅可用於 dry-run")
+
+        report = run_pipeline(config, store)
+        preview = write_preview(report, config)
+        append_step_summary(report, preview)
+        print(f"預覽已寫入 {preview}")
+        print(
+            f"候選 {report.discovered}；確認 {report.enriched}；選取 {len(report.selected)}；"
+            f"免費 {sum(item.is_free for item in report.selected)}"
+        )
+        if args.publish:
+            day = datetime.now(ZoneInfo(config.timezone)).date()
+            return publish(report, config, store, day)
+        return 2 if report.degraded else 0
+    except (RuntimeError, StateError, ValueError) as exc:
+        print(f"錯誤：{exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

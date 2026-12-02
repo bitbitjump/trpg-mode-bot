@@ -1,0 +1,9 @@
+# 由 pyproject.toml 鎖定直接相依套件。CI 使用 pip 安裝 .[test] 或 .[translate]。
+beautifulsoup4==4.12.3
+feedparser==6.0.11
+httpx==0.28.1
+langdetect==1.0.9
+opencc-python-reimplemented==0.1.7
+pydantic==2.10.6
+PyYAML==6.0.2
+
