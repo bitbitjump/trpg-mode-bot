@@ -37,6 +37,7 @@ EXCLUDED_TERMS = {
     "core rules",
     "community edition",
     "generator",
+    "game system",
     "oracle",
     "soundtrack",
     "solo rpg toolkit",
@@ -61,7 +62,13 @@ def _entry_id(entry: object, link: str) -> str:
 
 
 def looks_like_scenario(title: str, description: str, tags: list[str] | None = None) -> bool:
-    haystack = " ".join([title, description, *(tags or [])]).casefold()
+    specific_tags = [
+        tag
+        for tag in (tags or [])
+        if tag.casefold().strip()
+        in {"scenario", "module", "adventure module", "one-shot", "campaign", "シナリオ", "劇本"}
+    ]
+    haystack = " ".join([title, description, *specific_tags]).casefold()
     if any(term in haystack for term in EXCLUDED_TERMS):
         return False
     if any(term in haystack for term in SCENARIO_TERMS):

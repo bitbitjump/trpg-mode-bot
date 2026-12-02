@@ -46,6 +46,9 @@ def test_non_scenario_toolkit_is_excluded():
     assert not looks_like_scenario("MIRU", "A god hunting & hex crawling RPG adventure game")
     assert not looks_like_scenario("Perils Quick Start", "A fairy tale adventure game")
     assert looks_like_scenario("Mandelbrot Set", "A campaign kit for FIST")
+    assert not looks_like_scenario("Songs and Sagas", "Axes and Runes Role-Playing", ["Adventure"])
+    assert not looks_like_scenario("Hints and Hijinx", "The solo mystery game system")
+    assert looks_like_scenario("Unknown Title", "A strange release", ["Scenario"])
 
 
 def test_store_badges_are_not_part_of_original_title():
