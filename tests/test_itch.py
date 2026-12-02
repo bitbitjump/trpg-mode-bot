@@ -4,7 +4,7 @@ import httpx
 
 from trpg_bot.config import FeedConfig, ItchConfig
 from trpg_bot.models import PriceType
-from trpg_bot.sources.itch import ItchSource, looks_like_scenario
+from trpg_bot.sources.itch import ItchSource, _strip_store_badges, looks_like_scenario
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -43,4 +43,12 @@ def test_itch_rss_and_enrichment_use_real_ranking_order():
 def test_non_scenario_toolkit_is_excluded():
     assert not looks_like_scenario("Ultimate Toolkit", "An oracle and generator")
     assert looks_like_scenario("The Night House", "A one-shot mystery adventure")
+    assert not looks_like_scenario("MIRU", "A god hunting & hex crawling RPG adventure game")
+    assert not looks_like_scenario("Perils Quick Start", "A fairy tale adventure game")
+    assert looks_like_scenario("Mandelbrot Set", "A campaign kit for FIST")
+
+
+def test_store_badges_are_not_part_of_original_title():
+    assert _strip_store_badges("Mandelbrot Set [50% Off] [$5.00]") == "Mandelbrot Set"
+    assert _strip_store_badges("Free Mystery [Free]") == "Free Mystery"
 

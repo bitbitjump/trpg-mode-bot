@@ -15,7 +15,6 @@ from .base import SourceError
 
 USER_AGENT = "trpg-discord-bot/0.1 (+private non-commercial feed reader)"
 SCENARIO_TERMS = {
-    "adventure",
     "campaign",
     "dungeon",
     "heist",
@@ -35,10 +34,14 @@ EXCLUDED_TERMS = {
     "asset pack",
     "character sheet",
     "core rulebook",
+    "core rules",
+    "community edition",
     "generator",
     "oracle",
     "soundtrack",
     "solo rpg toolkit",
+    "quick start",
+    "quickstart",
     "素材",
     "角色卡",
     "規則書",
@@ -61,7 +64,24 @@ def looks_like_scenario(title: str, description: str, tags: list[str] | None = N
     haystack = " ".join([title, description, *(tags or [])]).casefold()
     if any(term in haystack for term in EXCLUDED_TERMS):
         return False
-    return any(term in haystack for term in SCENARIO_TERMS)
+    if any(term in haystack for term in SCENARIO_TERMS):
+        return True
+    if "adventure" in haystack and not re.search(
+        r"\b(?:analog |tabletop |role ?playing |rpg |fairy tale )?adventure game\b",
+        haystack,
+    ):
+        return True
+    return False
+
+
+def _strip_store_badges(title: str) -> str:
+    badge = r"\s*\[(?:Free|\d+% Off|[$£€¥]\s?\d+(?:[.,]\d+)?)\]"
+    previous = title
+    while True:
+        cleaned = re.sub(badge + r"\s*$", "", previous, flags=re.IGNORECASE).strip()
+        if cleaned == previous:
+            return cleaned
+        previous = cleaned
 
 
 class ItchSource:
@@ -139,10 +159,13 @@ class ItchSource:
             raise SourceError(f"無法取得作品頁 {candidate.canonical_url}: {exc}") from exc
 
         soup = BeautifulSoup(response.text, "html.parser")
-        title = _meta(soup, "og:title") or candidate.title_original
+        title = _strip_store_badges(_meta(soup, "og:title") or candidate.title_original)
         description = _meta(soup, "og:description") or candidate.description_original or ""
         image = _meta(soup, "og:image")
-        tags = [node.get_text(" ", strip=True) for node in soup.select("a.tag")]
+        tags = [
+            node.get_text(" ", strip=True)
+            for node in soup.select("a.tag, a.game_tag, .game_info_panel_widget a[href*='/tag-']")
+        ]
         if not looks_like_scenario(title, description, tags):
             return None
 
