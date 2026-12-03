@@ -1,7 +1,10 @@
 name: Daily TRPG recommendations
 
-# 正式排程在真實來源、翻譯和測試論壇驗收後才加入。
+# 已通過真實來源、繁中預覽與 Discord 論壇端對端驗收。
 on:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "Asia/Taipei"
   workflow_dispatch:
     inputs:
       mode:
