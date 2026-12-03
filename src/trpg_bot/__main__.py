@@ -18,7 +18,7 @@ from .translate import GeminiTranslator, IdentityTranslator, NllbTranslator
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(description="TRPG 每日劇本推薦 Bot")
+    root = argparse.ArgumentParser(description="trpg-mode-bot｜TRPG 每日劇本推薦")
     root.add_argument("--config", default="config.yaml")
     root.add_argument("--dry-run", action="store_true", help="產生預覽，不發送、不改正式歷史")
     root.add_argument("--publish", action="store_true", help="正式發布至 Discord 論壇")

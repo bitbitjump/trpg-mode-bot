@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "trpg-discord-bot"
+name = "trpg-mode-bot"
 version = "0.1.0"
 description = "每日將熱門 TRPG 劇本分享到 Discord 論壇頻道"
 readme = "README.md"

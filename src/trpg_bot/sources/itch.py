@@ -13,7 +13,7 @@ from ..config import ItchConfig
 from ..models import Candidate, PopularityEvidence, PriceType, Scenario
 from .base import SourceError
 
-USER_AGENT = "trpg-discord-bot/0.1 (+private non-commercial feed reader)"
+USER_AGENT = "trpg-mode-bot/0.1 (+private non-commercial feed reader)"
 SCENARIO_PATTERNS = (
     r"\bscenario\b",
     r"\bmodule\b",

@@ -1,4 +1,4 @@
-# TRPG 每日劇本推薦 Bot
+# trpg-mode-bot
 
 這個專案從 itch.io 的公開官方 RSS 候選中篩選可確認的 TRPG 劇本，依榜單順位、免費配額與永久歷史選出每日推薦，翻譯成繁體中文，再以 Discord Webhook 為每一本建立一篇獨立的論壇貼文。
 
@@ -75,7 +75,7 @@ discord:
 gh auth login
 git add .
 git commit -m "feat: implement TRPG Discord forum bot"
-gh repo create trpg-discord-bot --private --source=. --remote=origin --push
+gh repo create trpg-mode-bot --private --source=. --remote=origin --push
 gh workflow run daily.yml -f mode=dry-run
 gh run list --workflow daily.yml
 ```
