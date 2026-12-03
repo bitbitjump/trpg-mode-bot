@@ -14,6 +14,15 @@ sources:
     enabled: true
     timeout_seconds: 20
     feeds:
+      - url: https://itch.io/physical-games/free/tag-module.xml
+        price_type: free
+        ranking: popular_free_module
+      - url: https://itch.io/physical-games/free/tag-one-shot.xml
+        price_type: free
+        ranking: popular_free_one_shot
+      - url: https://itch.io/physical-games/free/tag-scenario.xml
+        price_type: free
+        ranking: popular_free_scenario
       - url: https://itch.io/physical-games/free/genre-adventure/tag-ttrpg.xml
         price_type: free
         ranking: popular_free_adventure
