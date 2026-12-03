@@ -43,8 +43,8 @@ def tag_key(name: str) -> str:
 def applied_tags(item: Scenario, config: DiscordConfig) -> list[str]:
     tags = list(config.default_tag_ids)
     price_tag = config.price_tag_ids.get(item.price_type.value)
-    system_tag = config.system_tag_ids.get(item.system or "")
-    for value in (price_tag, system_tag):
+    system_tags = [config.system_tag_ids.get(system) for system in (item.system or "").split(" / ")]
+    for value in (price_tag, *system_tags):
         if value and value not in tags:
             tags.append(value)
     tags = tags[:5]
@@ -157,10 +157,11 @@ class DiscordForumBot:
                     if len(matches) == 1:
                         candidates.append(matches[0])
                         break
-            if item.system and not self.config.system_tag_ids.get(item.system):
-                matches = names.get(tag_key(item.system), [])
-                if len(matches) == 1:
-                    candidates.append(matches[0])
+            for system in (item.system or "").split(" / "):
+                if system and not self.config.system_tag_ids.get(system):
+                    matches = names.get(tag_key(system), [])
+                    if len(matches) == 1:
+                        candidates.append(matches[0])
             # Source tags must not override the verified price or system classifications.
             for tag_id in candidates:
                 if tag_id not in tags:

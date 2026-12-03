@@ -49,7 +49,7 @@ dry-run 不發 Discord，也不修改正式歷史。預覽會寫到 `artifacts/p
 
 `auto_tags: true` 會依已確認的價格匹配「免費／付費／自由定價／限時免費」等既有名稱，再以遊戲系統名稱做完整比對（忽略大小寫、全半形及分隔符號）。不會用描述猜標籤，也不會建立新標籤。不同名稱可透過下方 ID 對應表明確指定；不自動使用管理員專屬標籤。論壇強制標籤卻無匹配時，整批在發送前停止。
 
-已讀取「劇本分享」論壇的七個現有系統標籤並設定 ID 對應：dnd、coc、dx3、cyberpunk、nc、戰錘40k、其它系統。系統僅由來源的明確系統標籤，或「for／compatible with／using 某系統」等文字辨識；賽博龐克題材不會被當成 Cyberpunk 規則系統。已確認的 Mothership、Cairn 等其他系統及明確標示 system-neutral 的劇本使用「其它系統」；不明或有衝突的系統不猜填。
+已讀取「劇本分享」論壇的七個現有系統標籤並設定 ID 對應：dnd、coc、dx3、cyberpunk、nc、戰錘40k、其它系統。系統僅由來源的明確系統標籤，或「for／compatible with／using 某系統」等文字辨識；賽博龐克題材不會被當成 Cyberpunk 規則系統。已確認的 Mothership、Cairn、Mörk Borg、Challengers of Vanth、Crackbrain 等其他系統及明確標示 system-neutral 的劇本使用「其它系統」；多系統會保留並去除重複標籤，不明的系統不猜填。
 
 以下命令只讀取頻道與標籤，不發布、不呼叫翻譯；也可在 Actions 選擇 `inspect-discord`：
 

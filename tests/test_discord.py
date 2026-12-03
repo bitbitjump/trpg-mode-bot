@@ -154,3 +154,11 @@ def test_forum_read_failure_is_safe(scenario_factory):
     with pytest.raises(DiscordError, match="無法讀取指定論壇"):
         sender.payload(scenario_factory(1))
 
+
+def test_multiple_systems_share_existing_other_tag_without_duplicates(scenario_factory):
+    sender = make_sender(forum_response(available_tags=[{"id": "other", "name": "其它系統"}]),
+                         DiscordConfig(system_tag_ids={"Mörk Borg": "other", "Crackbrain": "other"}))
+    item = scenario_factory(1)
+    item.system = "Crackbrain / Mörk Borg"
+    assert sender.payload(item)["applied_tags"] == ["other"]
+

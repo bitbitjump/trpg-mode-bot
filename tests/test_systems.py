@@ -17,7 +17,10 @@ from trpg_bot.systems import identify_system
     ("A cyberpunk setting.", ["cyberpunk"], None),
     ("Inspired by Call of Cthulhu.", [], None),
     ("An adventure for D&D-inspired games.", [], None),
-    ("A scenario for Mothership and compatible with Cairn.", [], None),
+    ("A scenario for Mothership and compatible with Cairn.", [], "Cairn / Mothership"),
+    ("A short scenario compatible with Mörk Borg", [], "Mörk Borg"),
+    ("An adventure for Challengers of Vanth!", ["MÖRK BORG"], "Challengers of Vanth / Mörk Borg"),
+    ("Uno scenario per Crackbrain.", ["crackbrain"], "Crackbrain"),
     ("Unknown system, NC is a location.", [], None),
 ])
 def test_identify_only_explicit_unambiguous_system(description, tags, expected):

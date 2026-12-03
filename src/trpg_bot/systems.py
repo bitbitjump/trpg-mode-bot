@@ -17,6 +17,9 @@ SYSTEM_ALIASES = {
     "Shadowdark": ("Shadowdark",),
     "Troika": ("Troika",),
     "Into the Odd": ("Into the Odd",),
+    "Mörk Borg": ("Mörk Borg", "Mork Borg"),
+    "Challengers of Vanth": ("Challengers of Vanth",),
+    "Crackbrain": ("Crackbrain",),
     "System-neutral": ("System neutral", "System agnostic"),
 }
 
@@ -46,4 +49,4 @@ def identify_system(description: str, tags: list[str]) -> str | None:
             r"\bsystem[- ](?:neutral|agnostic)\b", description, re.IGNORECASE
         ):
             matches.add(system)
-    return next(iter(matches)) if len(matches) == 1 else None
+    return " / ".join(sorted(matches)) if matches else None
