@@ -120,6 +120,11 @@ class DiscordForumBot:
             )
             response.raise_for_status()
             forum = response.json()
+        except httpx.HTTPStatusError as exc:
+            raise DiscordError(
+                f"無法讀取指定論壇（HTTP {exc.response.status_code}），"
+                "請確認 Token 有效、Bot 已加入伺服器並有檢視頻道權限"
+            ) from exc
         except (httpx.HTTPError, ValueError) as exc:
             raise DiscordError("無法讀取指定論壇，請確認 Bot 已加入伺服器並有檢視頻道權限") from exc
         if str(forum.get("id")) != self.channel_id or forum.get("type") != 15:
