@@ -2,7 +2,7 @@
 
 這個專案從 itch.io 的公開官方 RSS 候選中篩選可確認的 TRPG 劇本，依榜單順位、免費配額與永久歷史選出每日推薦，翻譯成繁體中文，再以 Discord Webhook 為每一本建立一篇獨立的論壇貼文。
 
-目前是「可做 dry-run、尚未開啟正式排程」的安全初版。正式發布被 `publishing.enabled: false` 擋住，必須先在 GitHub Actions 完成來源、CPU 翻譯與測試論壇驗收。
+目前是「可做 dry-run、尚未開啟正式排程」的安全初版。正式發布被 `publishing.enabled: false` 擋住，必須先在 GitHub Actions 完成 Gemini 翻譯與測試論壇驗收。
 
 ## 已實作
 
@@ -10,7 +10,8 @@
 - 排除規則書、素材包、角色卡與工具包；作品頁仍須有劇本語意及公開封面。
 - 每日最多 5 本、至少 2 本免費、最多 3 本付費；免費不足時不以付費補滿。
 - 以來源 ID、正規化 URL、作者＋作品名永久去重。
-- NLLB-200 CPU 翻譯（延遲載入），簡體中文則以 OpenCC 轉臺灣繁中。
+- Gemini API 結構化翻譯：名稱與簡介一起翻譯，限制為臺灣繁中、忠於原文且不得補寫。
+- API key 只由 GitHub Secret 注入；不在使用者電腦或 Git repository 儲存、下載模型。
 - Discord 論壇 `thread_name`、最多 5 個 `applied_tags`、`wait=true`、禁止 mentions。
 - 保存首則 Message ID 與 Forum Thread ID。
 - 原子 JSON 狀態；送出前標記 `pending` 並推送，逾時改成 `uncertain`，禁止自動重送。
@@ -28,14 +29,9 @@ python -m pip install '.[test]'
 python -m pytest
 ```
 
-需要實際翻譯時另外安裝 CPU 模型相依套件：
+本機不需要安裝或下載翻譯模型。若只做離線測試，執行 `python -m pytest` 即可；真實翻譯由 GitHub Actions 以 `GEMINI_API_KEY` 呼叫 Gemini API。
 
-```powershell
-python -m pip install '.[translate]'
-python -m trpg_bot --dry-run
-```
-
-首次執行會從 Hugging Face 下載固定在 commit `f8d333a` 的 NLLB 模型；它的授權是 CC-BY-NC-4.0，且模型卡不建議直接視為正式生產級服務。本專案只按「私人、非商業分享」假設配置；若用途不同，請先重新檢查授權。模型不支援或無法可靠翻譯的候選會被跳過，不會貼原文假裝已翻譯。
+目前預設 `gemini-3.1-flash-lite`。依 Google 現行定價頁，它提供免費 tier，但額度與政策可能變動；免費 tier 送出的內容可能用於改善 Google 產品。程式遇到額度用盡、API key 錯誤或無效結構化回應會停止，不會改用付費服務或貼出未翻譯內容。
 
 dry-run 不發 Discord，也不修改正式歷史。預覽會寫到 `artifacts/preview.json`，內容包含五篇論壇貼文的標題、embed、標籤 ID、封面 URL 與配額統計。未達 5 本或 2 本免費時程式回傳狀態碼 2，這是刻意的 degraded 結果。
 
@@ -45,6 +41,8 @@ dry-run 不發 Discord，也不修改正式歷史。預覽會寫到 `artifacts/p
 2. 開啟「編輯頻道 → 整合 → Webhooks」，建立 Webhook 並複製 URL。
 3. 不要把 URL 貼進聊天、`config.yaml`、Git commit 或命令歷史。
 4. 在 GitHub repository 的 Settings → Secrets and variables → Actions 新增 `DISCORD_WEBHOOK_URL`。
+
+翻譯另需在 [Google AI Studio API Keys](https://aistudio.google.com/apikey) 建立免費 tier API key，並在相同 GitHub Secrets 頁面新增 `GEMINI_API_KEY`。不要把任何 key 貼進聊天、程式碼、設定檔或命令歷史；也不要啟用 Cloud Billing，除非你日後明確決定使用付費 tier。
 
 如果論壇沒有強制標籤，保留以下設定即可：
 
@@ -134,7 +132,8 @@ GitHub 排程可能延遲。若 GitHub 帳號或 repository 不支援 timezone �
 - RSS 榜單順序可作平台內人氣依據，但不是跨平台的絕對全球人氣。
 - 目前只有 itch.io 經官方 RSS 文件確認；BOOTH、TALTO 等來源尚未啟用。
 - 外部 embed 圖片不保證成為 Discord 論壇列表封面。要用附件封面，必須先確認圖片再散布授權，再新增 multipart 上傳。
-- 尚未在標準 GitHub runner 實測 NLLB 的 20 分鐘限制、記憶體與翻譯品質；未通過前不可宣稱已正式完成。
+- Gemini 翻譯品質與免費額度尚需使用真實 `GEMINI_API_KEY` 在 Actions dry-run 驗收；未通過前不可啟用發布。
+- `pyproject.toml` 仍保留 NLLB 作為可選開發備援，但 daily workflow 不會安裝或下載它。
 
 ## 資料與安全
 

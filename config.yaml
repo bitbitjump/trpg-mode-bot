@@ -6,9 +6,9 @@ max_candidates: 150
 require_image: true
 translation_target: zh-TW
 translation:
-  backend: nllb
-  model: facebook/nllb-200-distilled-600M
-  revision: f8d333a
+  backend: gemini
+  model: gemini-3.1-flash-lite
+  revision: ""
 sources:
   itch:
     enabled: true

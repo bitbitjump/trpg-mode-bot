@@ -32,8 +32,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - name: Install application and CPU translation dependencies
-        run: python -m pip install --upgrade pip && python -m pip install '.[translate]'
+      - name: Install application
+        run: python -m pip install --upgrade pip && python -m pip install .
       - name: Configure Git identity for state commits
         if: github.event_name == 'schedule' || inputs.mode == 'publish'
         run: |
@@ -41,11 +41,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Run dry-run
         if: github.event_name != 'schedule' && inputs.mode != 'publish'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m trpg_bot --dry-run
       - name: Publish to Discord forum
         if: github.event_name == 'schedule' || inputs.mode == 'publish'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m trpg_bot --publish
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()

@@ -14,7 +14,7 @@ from .pipeline import Pipeline, PipelineReport
 from .sources import ItchSource
 from .sources.base import SourceError
 from .state import GitStatePersistence, StateError, StateStore
-from .translate import IdentityTranslator, NllbTranslator
+from .translate import GeminiTranslator, IdentityTranslator, NllbTranslator
 
 
 def parser() -> argparse.ArgumentParser:
@@ -39,6 +39,11 @@ def parser() -> argparse.ArgumentParser:
 def make_translator(config: AppConfig):
     if config.translation.backend == "identity":
         return IdentityTranslator()
+    if config.translation.backend == "gemini":
+        return GeminiTranslator(
+            os.environ.get("GEMINI_API_KEY", ""),
+            config.translation.model,
+        )
     return NllbTranslator(config.translation.model, config.translation.revision)
 
 

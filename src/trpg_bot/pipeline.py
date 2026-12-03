@@ -79,9 +79,8 @@ class Pipeline:
                         validate_remote_image(str(item.image_urls[0]), image_client)
                     language = item.language or detect_language(item.description_original)
                     item.language = language
-                    item.title_zh_tw = self.translator.translate(item.title_original, language)
-                    item.description_zh_tw = self.translator.translate(
-                        item.description_original, language
+                    item.title_zh_tw, item.description_zh_tw = self.translator.translate_scenario(
+                        item.title_original, item.description_original, language
                     )
                 except (TranslationError, UnsafeImage, httpx.HTTPError, ValueError) as exc:
                     rejected.append(f"{item.title_original}: 驗證失敗：{exc}")

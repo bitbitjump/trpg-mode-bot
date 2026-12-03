@@ -24,9 +24,9 @@ class SourcesConfig(BaseModel):
 
 
 class TranslationConfig(BaseModel):
-    backend: Literal["nllb", "identity"] = "nllb"
-    model: str = "facebook/nllb-200-distilled-600M"
-    revision: str = "f8d333a"
+    backend: Literal["gemini", "nllb", "identity"] = "gemini"
+    model: str = "gemini-3.1-flash-lite"
+    revision: str = ""
 
 
 class DiscordConfig(BaseModel):
