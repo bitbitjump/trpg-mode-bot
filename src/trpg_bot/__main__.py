@@ -11,8 +11,10 @@ from zoneinfo import ZoneInfo
 from .config import AppConfig, load_config
 from .discord import AmbiguousDiscordError, DiscordForumBot, build_payload
 from .pipeline import Pipeline, PipelineReport
+from .models import PriceType
 from .sources import ItchSource
 from .sources.booth import BoothSource
+from .sources.dicecho import DicechoSource
 from .sources.base import SourceError
 from .state import GitStatePersistence, StateError, StateStore
 from .translate import GeminiTranslator, IdentityTranslator, NllbTranslator
@@ -51,6 +53,8 @@ def make_translator(config: AppConfig):
 
 def make_sources(config: AppConfig):
     sources = []
+    if config.sources.dicecho and config.sources.dicecho.enabled:
+        sources.append(DicechoSource(config.sources.dicecho))
     if config.sources.booth and config.sources.booth.enabled:
         sources.append(BoothSource(config.sources.booth))
     if config.sources.itch.enabled:
@@ -71,7 +75,8 @@ def write_preview(
             "enriched": report.enriched,
             "selected": len(report.selected),
             "free": sum(item.is_free for item in report.selected),
-            "paid": sum(not item.is_free for item in report.selected),
+            "paid": sum(item.price_type == PriceType.PAID for item in report.selected),
+            "unknown_price": sum(item.price_type == PriceType.UNKNOWN for item in report.selected),
         },
         "source_errors": report.source_errors,
         "rejected": report.rejected,

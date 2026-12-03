@@ -4,7 +4,7 @@ min_free: 2
 max_paid: 3
 max_candidates: 150
 preferred_systems: ["CoC", "D&D", "DX3", "Cyberpunk", "NC", "Warhammer 40K"]
-preferred_sources: ["booth", "itch"]
+preferred_sources: ["dicecho", "booth", "itch"]
 require_image: true
 translation_target: zh-TW
 translation:
@@ -12,6 +12,10 @@ translation:
   model: gemini-3.5-flash-lite
   revision: ""
 sources:
+  dicecho:
+    enabled: true
+    timeout_seconds: 20
+    max_items: 12
   booth:
     enabled: true
     timeout_seconds: 20

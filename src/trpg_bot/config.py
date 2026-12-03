@@ -25,9 +25,16 @@ class BoothConfig(BaseModel):
     search_urls: list[str] = Field(default_factory=list)
 
 
+class DicechoConfig(BaseModel):
+    enabled: bool = False
+    timeout_seconds: float = Field(default=20, gt=0, le=60)
+    max_items: int = Field(default=12, ge=1, le=30)
+
+
 class SourcesConfig(BaseModel):
     itch: ItchConfig
     booth: BoothConfig | None = None
+    dicecho: DicechoConfig | None = None
 
 
 class TranslationConfig(BaseModel):
