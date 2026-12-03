@@ -52,6 +52,19 @@
       "shared_at": "2026-12-03T15:22:03.170316Z",
       "message_id": "1578068797221502997",
       "thread_id": "1578068797221502997"
+    },
+    {
+      "stable_id": "itch:017effc13dfa37f68ec58d3b",
+      "keys": [
+        "id:itch:017effc13dfa37f68ec58d3b",
+        "url:https://xoxarle.itch.io/il-mistero-murakami"
+      ],
+      "title_original": "Il Mistero Murakami",
+      "author_original": null,
+      "canonical_url": "https://xoxarle.itch.io/il-mistero-murakami",
+      "shared_at": "2026-12-03T15:22:06.577587Z",
+      "message_id": "1578068822261497987",
+      "thread_id": "1578068822261497987"
     }
   ]
 }

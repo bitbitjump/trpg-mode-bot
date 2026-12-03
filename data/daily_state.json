@@ -75,9 +75,9 @@
             "url:https://xoxarle.itch.io/il-mistero-murakami"
           ],
           "is_free": true,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578068822261497987",
+          "thread_id": "1578068822261497987",
           "error": null
         }
       ]
