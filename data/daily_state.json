@@ -45,9 +45,9 @@
             "url:https://norgad.itch.io/dead-weight"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578068783539683359",
+          "thread_id": "1578068783539683359",
           "error": null
         },
         {
