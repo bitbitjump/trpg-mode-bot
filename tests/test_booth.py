@@ -11,9 +11,9 @@ SEARCH = "https://booth.pm/ja/search/CoC"
 
 
 def make_source(*, price="0", variations=1, label="無料ダウンロード", title="CoCシナリオ「テスト」",
-                summary="CoCのシナリオです。"):
+                summary="CoCのシナリオです。", description="CoCシナリオ。https://twitter.com/author_test"):
     product = {"@type": "Product", "name": title,
-               "description": "CoCシナリオ。https://twitter.com/author_test",
+               "description": description,
                "brand": {"name": "作者の店"},
                "image": "https://booth.pximg.net/test.jpg",
                "offers": {"priceCurrency": "JPY", "price": price,
@@ -60,3 +60,11 @@ def test_paid_full_download_is_not_marked_free():
     source, candidate = make_source(price="500", label="カートに入れる")
     item = source.enrich(candidate)
     assert not item.is_free and item.currency == "JPY" and item.price_amount == 500
+
+
+def test_scenario_heading_does_not_match_trailer_file_name():
+    source, candidate = make_source(description=(
+        "CoCシナリオ\n・トレーラー画像\n使用規約\n▼シナリオ詳細\n舞台：近未来\n人数：2人"))
+    item = source.enrich(candidate)
+    assert item.description_original.startswith("▼シナリオ詳細")
+    assert "トレーラー画像" not in item.description_original

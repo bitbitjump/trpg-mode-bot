@@ -182,6 +182,9 @@ class GeminiTranslator:
         self, title: str, description: str, source_language: str | None = None
     ) -> tuple[str, str]:
         language = source_language or detect_language(description)
+        if language.casefold() in {"zh", "zh-cn", "zh-tw", "zh-hans", "zh-hant"}:
+            converter = OpenCC("s2twp")
+            return converter.convert(title), converter.convert(description)
         prompt = (
             f"來源語言：{language}\n"
             f"作品原文名稱：{title}\n"

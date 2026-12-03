@@ -131,3 +131,11 @@ def test_rejects_japanese_left_in_chinese_translation(description):
     with pytest.raises(TranslationError, match="日文|未翻譯"):
         GeminiTranslator("secret", client=client).translate_scenario(
             "Title", "これは日本語のシナリオです。", "ja")
+
+
+def test_chinese_source_is_converted_without_model_rewriting():
+    def no_api(request):
+        raise AssertionError("Chinese conversion must not call Gemini")
+    translator = GeminiTranslator("secret", client=httpx.Client(transport=httpx.MockTransport(no_api)))
+    title, text = translator.translate_scenario("剧本", "调查员收到一封信。", "zh-cn")
+    assert title == "劇本" and text == "調查員收到一封信。"

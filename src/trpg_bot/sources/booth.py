@@ -124,7 +124,7 @@ class BoothSource:
         meta = soup.select_one('meta[property="og:description"]')
         summary = meta.get("content", "") if meta else ""
         heading = re.search(
-            r"(?m)^[\s■▼◆◇●○・【〖#]*(?:あらすじ|トレーラー|シナリオ概要|概要|導入)[\s】〗:：]*",
+            r"(?m)^[ \t■▼◆◇●○【〖#]*(?:あらすじ|トレーラー|シナリオ詳細|シナリオ概要|概要|導入)[ \t】〗:：]*\r?$",
             description,
         )
         if heading:
