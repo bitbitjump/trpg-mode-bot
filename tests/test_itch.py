@@ -43,6 +43,7 @@ def test_itch_rss_and_enrichment_use_real_ranking_order():
 def test_non_scenario_toolkit_is_excluded():
     assert not looks_like_scenario("Ultimate Toolkit", "An oracle and generator")
     assert looks_like_scenario("The Night House", "A one-shot mystery adventure")
+    assert looks_like_scenario("Mountain Underground", "Weird one-shot for Into The Odd")
     assert not looks_like_scenario("MIRU", "A god hunting & hex crawling RPG adventure game")
     assert not looks_like_scenario("Perils Quick Start", "A fairy tale adventure game")
     assert not looks_like_scenario("Mandelbrot Set", "A campaign kit for FIST")
@@ -63,6 +64,9 @@ def test_non_scenario_toolkit_is_excluded():
         "Escape from Dino Island",
         "The one-shot game of survival, mystery, and prehistoric beasts",
         ["One-shot"],
+    )
+    assert not looks_like_scenario(
+        "Lasers & Feelings", "One page, one-shot, easily hackable rpg", ["One-shot"]
     )
 
 

@@ -17,7 +17,8 @@ USER_AGENT = "trpg-discord-bot/0.1 (+private non-commercial feed reader)"
 SCENARIO_PATTERNS = (
     r"\bscenario\b",
     r"\bmodule\b",
-    r"\bone[- ]shot\b",
+    r"\bone[- ]shot\s+for\b",
+    r"\bone[- ]shot(?:\s+\w+){0,3}\s+(?:adventure|scenario|module)\b",
     r"\b(?:adventure|dungeon|heist|mystery)\s+(?:for|compatible with|using)\b",
     r"\b(?:short|introductory|standalone|ready[- ]to[- ]play)\s+adventure\b",
     r"(?:劇本|模組|シナリオ)",
