@@ -7,7 +7,7 @@ from trpg_bot.config import DiscordConfig
 from trpg_bot.discord import (
     AmbiguousDiscordError,
     DiscordError,
-    DiscordForumWebhook,
+    DiscordForumBot,
     build_payload,
 )
 from trpg_bot.models import PriceType
@@ -34,18 +34,23 @@ def test_required_tags_fail_closed(scenario_factory):
         build_payload(scenario_factory(1), DiscordConfig(required_tags=True))
 
 
-def test_webhook_uses_wait_and_saves_channel_as_thread_id(scenario_factory):
+def test_bot_creates_forum_thread_and_saves_ids(scenario_factory):
     seen = {}
 
     def handler(request: httpx.Request) -> httpx.Response:
-        seen["query"] = request.url.query
-        return httpx.Response(200, json={"id": "message-1", "channel_id": "thread-1"})
+        seen["url"] = str(request.url)
+        seen["authorization"] = request.headers["Authorization"]
+        seen["body"] = request.read().decode("utf-8")
+        return httpx.Response(201, json={"id": "thread-1", "message": {"id": "message-1"}})
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
-    result = DiscordForumWebhook(
-        "https://discord.com/api/webhooks/1/token", DiscordConfig(), client
-    ).publish(scenario_factory(1))
-    assert b"wait=true" in seen["query"]
+    result = DiscordForumBot("secret-token", "123456789012345678", DiscordConfig(), client).publish(
+        scenario_factory(1)
+    )
+    assert seen["url"].endswith("/channels/123456789012345678/threads")
+    assert seen["authorization"] == "Bot secret-token"
+    assert '"name"' in seen["body"]
+    assert '"message"' in seen["body"]
     assert result.message_id == "message-1"
     assert result.thread_id == "thread-1"
 
@@ -60,8 +65,15 @@ def test_timeout_is_ambiguous_and_not_retried(scenario_factory):
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     with pytest.raises(AmbiguousDiscordError):
-        DiscordForumWebhook(
-            "https://discord.com/api/webhooks/1/token", DiscordConfig(), client
-        ).publish(scenario_factory(1))
+        DiscordForumBot("secret-token", "123456789012345678", DiscordConfig(), client).publish(
+            scenario_factory(1)
+        )
     assert calls == 1
+
+
+def test_bot_credentials_fail_closed():
+    with pytest.raises(DiscordError, match="DISCORD_BOT_TOKEN"):
+        DiscordForumBot("", "123456789012345678", DiscordConfig())
+    with pytest.raises(DiscordError, match="DISCORD_FORUM_CHANNEL_ID"):
+        DiscordForumBot("secret-token", "not-a-channel", DiscordConfig())
 

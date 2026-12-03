@@ -37,10 +37,11 @@ dry-run 不發 Discord，也不修改正式歷史。預覽會寫到 `artifacts/p
 
 ## Discord 論壇設定
 
-1. 在 Discord 伺服器建立「論壇」頻道，不是一般文字頻道。
-2. 開啟「編輯頻道 → 整合 → Webhooks」，建立 Webhook 並複製 URL。
-3. 不要把 URL 貼進聊天、`config.yaml`、Git commit 或命令歷史。
-4. 在 GitHub repository 的 Settings → Secrets and variables → Actions 新增 `DISCORD_WEBHOOK_URL`。
+1. 沿用 Discord Bot Application，將 Bot 邀請到伺服器；不需要建立 Webhook 或 Cloudflare Worker。
+2. 在目標「論壇」頻道授予 Bot **View Channel、Send Messages、Embed Links** 權限。Discord 的論壇發文 API 只檢查 `SEND_MESSAGES`，但 Bot 仍需能看到頻道與顯示 embed。
+3. 開啟 Discord 開發者模式，對目標論壇頻道按右鍵複製頻道 ID。
+4. 在 GitHub repository 的 Settings → Secrets and variables → Actions 新增 `DISCORD_BOT_TOKEN` 與 `DISCORD_FORUM_CHANNEL_ID`。
+5. 不要把 Token 貼進聊天、`config.yaml`、Git commit 或命令歷史。
 
 翻譯另需在 [Google AI Studio API Keys](https://aistudio.google.com/apikey) 建立免費 tier API key，並在相同 GitHub Secrets 頁面新增 `GEMINI_API_KEY`。不要把任何 key 貼進聊天、程式碼、設定檔或命令歷史；也不要啟用 Cloud Billing，除非你日後明確決定使用付費 tier。
 

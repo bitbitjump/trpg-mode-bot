@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .config import AppConfig, load_config
-from .discord import AmbiguousDiscordError, DiscordForumWebhook, build_payload
+from .discord import AmbiguousDiscordError, DiscordForumBot, build_payload
 from .pipeline import Pipeline, PipelineReport
 from .sources import ItchSource
 from .sources.base import SourceError
@@ -180,10 +180,11 @@ def publish(report: PipelineReport, config: AppConfig, store: StateStore, day: d
     items_to_send = items_to_send[:remaining]
     if len(items_to_send) < remaining or sent_free + sum(item.is_free for item in items_to_send) < config.min_free:
         raise RuntimeError("候選不足以補滿今天剩餘名額與免費配額，依規格停止正式發布")
-    webhook_url = os.environ.get("DISCORD_WEBHOOK_URL")
-    if not webhook_url:
-        raise RuntimeError("缺少 DISCORD_WEBHOOK_URL secret")
-    sender = DiscordForumWebhook(webhook_url, config.discord)
+    sender = DiscordForumBot(
+        os.environ.get("DISCORD_BOT_TOKEN", ""),
+        os.environ.get("DISCORD_FORUM_CHANNEL_ID", ""),
+        config.discord,
+    )
     git = GitStatePersistence(Path.cwd())
     store.prepare_day(day, items_to_send)
     git.commit_and_push(f"state: prepare {day.isoformat()} publish plan")

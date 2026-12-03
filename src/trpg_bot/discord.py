@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -76,19 +77,40 @@ def build_payload(item: Scenario, config: DiscordConfig) -> dict[str, Any]:
     }
 
 
-class DiscordForumWebhook:
+class DiscordForumBot:
     def __init__(
-        self, webhook_url: str, config: DiscordConfig, client: httpx.Client | None = None
+        self,
+        bot_token: str,
+        forum_channel_id: str,
+        config: DiscordConfig,
+        client: httpx.Client | None = None,
     ) -> None:
-        self.webhook_url = webhook_url
+        if not bot_token:
+            raise DiscordError("缺少 DISCORD_BOT_TOKEN secret")
+        if not re.fullmatch(r"\d{17,20}", forum_channel_id):
+            raise DiscordError("DISCORD_FORUM_CHANNEL_ID 必須是 17 至 20 位數字")
+        self.endpoint = f"https://discord.com/api/v10/channels/{forum_channel_id}/threads"
+        self.bot_token = bot_token
         self.config = config
         self.client = client or httpx.Client(timeout=30)
 
     def publish(self, item: Scenario) -> PublishResult:
-        payload = build_payload(item, self.config)
+        preview = build_payload(item, self.config)
+        payload = {
+            "name": preview["thread_name"],
+            "applied_tags": preview["applied_tags"],
+            "message": {
+                "allowed_mentions": preview["allowed_mentions"],
+                "embeds": preview["embeds"],
+            },
+        }
         for attempt in range(3):
             try:
-                response = self.client.post(self.webhook_url, params={"wait": "true"}, json=payload)
+                response = self.client.post(
+                    self.endpoint,
+                    headers={"Authorization": f"Bot {self.bot_token}"},
+                    json=payload,
+                )
             except (httpx.TimeoutException, httpx.NetworkError) as exc:
                 raise AmbiguousDiscordError(
                     "Discord 回應中斷，訊息可能已送達；請人工核對後 reconcile"
@@ -107,8 +129,8 @@ class DiscordForumWebhook:
                 )
             response.raise_for_status()
             data = response.json()
-            message_id = str(data.get("id", ""))
-            thread_id = str(data.get("channel_id", ""))
+            thread_id = str(data.get("id", ""))
+            message_id = str((data.get("message") or {}).get("id", ""))
             if not message_id or not thread_id:
                 raise DiscordError("Discord 回應缺少 message id 或 forum thread id")
             return PublishResult(message_id=message_id, thread_id=thread_id)
