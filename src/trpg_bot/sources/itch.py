@@ -54,16 +54,13 @@ def _entry_id(entry: object, link: str) -> str:
 
 
 def looks_like_scenario(title: str, description: str, tags: list[str] | None = None) -> bool:
-    specific_tags = [
-        tag
-        for tag in (tags or [])
-        if tag.casefold().strip()
-        in {"scenario", "module", "adventure module", "one-shot", "シナリオ", "劇本", "模組"}
-    ]
-    haystack = " ".join([title, description, *specific_tags]).casefold()
-    if any(term in haystack for term in EXCLUDED_TERMS):
+    content = " ".join([title, description]).casefold()
+    all_text = " ".join([content, *(tags or [])]).casefold()
+    if any(term in all_text for term in EXCLUDED_TERMS):
         return False
-    return bool(specific_tags or any(re.search(pattern, haystack) for pattern in SCENARIO_PATTERNS))
+    # itch 標籤由作者自由填寫；one-shot/module 也常被完整規則遊戲誤用。
+    # 因此標籤只能協助排除，不能單獨作為「可直接跑的劇本」證據。
+    return any(re.search(pattern, content) for pattern in SCENARIO_PATTERNS)
 
 
 def _strip_store_badges(title: str) -> str:
