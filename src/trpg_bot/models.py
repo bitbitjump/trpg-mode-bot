@@ -52,9 +52,11 @@ class Scenario(BaseModel):
     source_id: str
     canonical_url: HttpUrl
     alternate_urls: list[HttpUrl] = Field(default_factory=list)
+    author_social_urls: list[HttpUrl] = Field(default_factory=list)
     title_original: str
     title_zh_tw: str | None = None
     author_original: str | None = None
+    publisher_original: str | None = None
     system: str | None = None
     edition: str | None = None
     language: str | None = None

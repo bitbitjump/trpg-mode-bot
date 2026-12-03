@@ -5,14 +5,22 @@ from collections.abc import Iterable
 from .models import Scenario
 
 
-def ranking_key(item: Scenario) -> tuple[float, str]:
-    return (-item.popularity_evidence.percentile, item.stable_id)
+def ranking_key(item: Scenario, preferred_systems=(), preferred_sources=()) -> tuple:
+    systems = (item.system or "").split(" / ")
+    system_priority = min((preferred_systems.index(system) for system in systems
+                           if system in preferred_systems), default=len(preferred_systems))
+    source_priority = (preferred_sources.index(item.source) if item.source in preferred_sources
+                       else len(preferred_sources))
+    return (system_priority, source_priority, -item.popularity_evidence.percentile, item.stable_id)
 
 
 def select_scenarios(
-    candidates: Iterable[Scenario], *, daily_count: int = 5, min_free: int = 2, max_paid: int = 3
+    candidates: Iterable[Scenario], *, daily_count: int = 5, min_free: int = 2, max_paid: int = 3,
+    preferred_systems=(), preferred_sources=(),
 ) -> list[Scenario]:
-    ordered = sorted(candidates, key=ranking_key)
+    def key(item):
+        return ranking_key(item, preferred_systems, preferred_sources)
+    ordered = sorted(candidates, key=key)
     free = [item for item in ordered if item.is_free]
     paid = [item for item in ordered if not item.is_free]
 
@@ -31,4 +39,4 @@ def select_scenarios(
 
     if len(free) < min_free:
         chosen = free + paid[:max_paid]
-    return sorted(chosen[:daily_count], key=ranking_key)
+    return sorted(chosen[:daily_count], key=key)

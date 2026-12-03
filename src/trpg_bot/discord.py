@@ -60,11 +60,12 @@ def build_payload(item: Scenario, config: DiscordConfig) -> dict[str, Any]:
     title = safe_title(f"【{system}｜{price}】{translated_title}")
     description = (item.description_zh_tw or item.description_original)[:4096]
     fields = [
-        {"name": "作者", "value": (item.author_original or "未公開")[:1024], "inline": True},
+        {"name": "作者" if item.author_original or not item.publisher_original else "發布者／店鋪",
+         "value": (item.author_original or item.publisher_original or "未公開")[:1024], "inline": True},
         {"name": "系統", "value": system[:1024], "inline": True},
         {"name": "價格", "value": price, "inline": True},
         {
-            "name": "人氣依據",
+            "name": "排序依據",
             "value": (
                 f"{item.popularity_evidence.ranking} 第 "
                 f"{item.popularity_evidence.rank}/{item.popularity_evidence.total} 名"
@@ -72,6 +73,9 @@ def build_payload(item: Scenario, config: DiscordConfig) -> dict[str, Any]:
             "inline": False,
         },
     ]
+    if item.author_social_urls:
+        fields.append({"name": "作者公開社群", "value": "\n".join(
+            str(url) for url in item.author_social_urls[:3])[:1024], "inline": False})
     embed: dict[str, Any] = {
         "title": safe_title(f"{translated_title}（{item.title_original}）", 256),
         "url": str(item.canonical_url),

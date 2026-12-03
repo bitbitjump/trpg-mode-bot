@@ -12,6 +12,7 @@ from .config import AppConfig, load_config
 from .discord import AmbiguousDiscordError, DiscordForumBot, build_payload
 from .pipeline import Pipeline, PipelineReport
 from .sources import ItchSource
+from .sources.booth import BoothSource
 from .sources.base import SourceError
 from .state import GitStatePersistence, StateError, StateStore
 from .translate import GeminiTranslator, IdentityTranslator, NllbTranslator
@@ -50,6 +51,8 @@ def make_translator(config: AppConfig):
 
 def make_sources(config: AppConfig):
     sources = []
+    if config.sources.booth and config.sources.booth.enabled:
+        sources.append(BoothSource(config.sources.booth))
     if config.sources.itch.enabled:
         sources.append(ItchSource(config.sources.itch))
     return sources

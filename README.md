@@ -1,8 +1,16 @@
 # trpg-mode-bot
 
-這個專案從 itch.io 的公開官方 RSS 候選中篩選可確認的 TRPG 劇本，依榜單順位、免費配額與永久歷史選出每日推薦，翻譯成繁體中文，再以 Discord Bot 為每一本建立一篇獨立的論壇貼文。
+這個專案從 BOOTH 作者公開作品頁與 itch.io 官方 RSS 篩選可確認的 TRPG 劇本，優先 CoC、其次 D&D，依免費配額與永久歷史選出每日推薦，翻譯成繁體中文，再以 Discord Bot 為每一本建立一篇獨立的論壇貼文。
 
-目前是「可做 dry-run、尚未開啟正式排程」的安全初版。正式發布被 `publishing.enabled: false` 擋住，必須先在 GitHub Actions 完成 Gemini 翻譯與測試論壇驗收。
+手動發布已於 2026-12-03 完成五篇真實論壇貼文測試（四本免費、一本付費），已保存貼文 ID 與永久歷史。目前仍未開啟排程；新增的 CoC 優先來源須先通過真實預覽驗收。
+
+## 推薦偏好與 X／Twitter
+
+`preferred_systems: ["CoC", "D&D"]` 會先挑 CoC，再挑 D&D；不足才由其他系統補位。此偏好同時套用於翻譯候選與最終選單，不會覆蓋至少兩本免費、最多三本付費的限制。相同系統內優先 BOOTH 原作頁，再依公開來源清單順序；這不是 X 按讚數或跨平台人氣排名。
+
+BOOTH 透過公開搜尋頁發現 CoC 候選，逐本讀取 Product 結構化資料、價格、販售狀態與下載版本；目前只接受單一完整數位下載版本，混合版本、試閱、購買者贈品與素材頁會保守排除。只翻譯作品頁公開簡介，不下載劇本或圖片。發布者／店鋪名稱不冒充執筆作者。
+
+作品頁明列的作者 X／Twitter 連結會附在 Discord 貼文中，但不當成額外作品 URL 去重，也不冒稱已讀取作者推文。X 官方讀取 API 採付費計量，因此為維持零費用，**未啟用 X 自動搜尋或付費 API**。目前替代來源為作者的 BOOTH 公開作品頁；[X 官方定價](https://docs.x.com/x-api/getting-started/pricing)。
 
 ## 已實作
 
@@ -148,7 +156,7 @@ GitHub 排程可能延遲。若 GitHub 帳號或 repository 不支援 timezone �
 
 - itch.io 的 TTRPG 標籤同時包含完整遊戲、工具與劇本，關鍵字篩選故意保守，因此不保證單一來源每天都有足量合格劇本。
 - RSS 榜單順序可作平台內人氣依據，但不是跨平台的絕對全球人氣。
-- 目前只有 itch.io 經官方 RSS 文件確認；BOOTH、TALTO 等來源尚未啟用。
+- itch.io 使用官方 RSS；BOOTH 使用公開搜尋頁與 Product 結構化資料，頁面結構改變或存取失敗時會回報來源錯誤。TALTO 尚未啟用。
 - 外部 embed 圖片不保證成為 Discord 論壇列表封面。要用附件封面，必須先確認圖片再散布授權，再新增 multipart 上傳。
 - Gemini 翻譯品質與免費額度尚需使用真實 `GEMINI_API_KEY` 在 Actions dry-run 驗收；未通過前不可啟用發布。
 - `pyproject.toml` 仍保留 NLLB 作為可選開發備援，但 daily workflow 不會安裝或下載它。

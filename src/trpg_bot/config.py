@@ -19,8 +19,15 @@ class ItchConfig(BaseModel):
     feeds: list[FeedConfig]
 
 
+class BoothConfig(BaseModel):
+    enabled: bool = False
+    timeout_seconds: float = Field(default=20, gt=0, le=60)
+    search_urls: list[str] = Field(default_factory=list)
+
+
 class SourcesConfig(BaseModel):
     itch: ItchConfig
+    booth: BoothConfig | None = None
 
 
 class TranslationConfig(BaseModel):
@@ -49,6 +56,8 @@ class AppConfig(BaseModel):
     min_free: int = Field(default=2, ge=0)
     max_paid: int = Field(default=3, ge=0)
     max_candidates: int = Field(default=150, ge=5, le=500)
+    preferred_systems: list[str] = Field(default_factory=list)
+    preferred_sources: list[str] = Field(default_factory=list)
     require_image: bool = True
     translation_target: Literal["zh-TW"] = "zh-TW"
     translation: TranslationConfig = Field(default_factory=TranslationConfig)

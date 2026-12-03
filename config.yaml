@@ -3,6 +3,8 @@ daily_count: 5
 min_free: 2
 max_paid: 3
 max_candidates: 150
+preferred_systems: ["CoC", "D&D"]
+preferred_sources: ["booth", "itch"]
 require_image: true
 translation_target: zh-TW
 translation:
@@ -10,10 +12,28 @@ translation:
   model: gemini-3.5-flash-lite
   revision: ""
 sources:
+  booth:
+    enabled: true
+    timeout_seconds: 20
+    search_urls:
+      - https://booth.pm/ja/search/CoC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA?max_price=0
+      - https://booth.pm/ja/search/CoC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA
   itch:
     enabled: true
     timeout_seconds: 20
     feeds:
+      - url: https://itch.io/physical-games/free/tag-call-of-cthulhu.xml
+        price_type: free
+        ranking: popular_free_coc
+      - url: https://itch.io/physical-games/top-sellers/tag-call-of-cthulhu.xml
+        price_type: paid
+        ranking: top_sellers_coc
+      - url: https://itch.io/physical-games/free/tag-dungeons-and-dragons/tag-module.xml
+        price_type: free
+        ranking: popular_free_dnd_module
+      - url: https://itch.io/physical-games/top-sellers/tag-dungeons-and-dragons/tag-module.xml
+        price_type: paid
+        ranking: top_sellers_dnd_module
       - url: https://itch.io/physical-games/free/tag-module.xml
         price_type: free
         ranking: popular_free_module

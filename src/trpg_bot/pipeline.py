@@ -68,6 +68,8 @@ class Pipeline:
             daily_count=self.config.daily_count * 3,
             min_free=self.config.min_free,
             max_paid=self.config.max_paid * 3,
+            preferred_systems=self.config.preferred_systems,
+            preferred_sources=self.config.preferred_sources,
         )
         translated: list[Scenario] = []
         with httpx.Client(timeout=20, follow_redirects=True) as image_client:
@@ -92,6 +94,8 @@ class Pipeline:
             daily_count=self.config.daily_count,
             min_free=self.config.min_free,
             max_paid=self.config.max_paid,
+            preferred_systems=self.config.preferred_systems,
+            preferred_sources=self.config.preferred_sources,
         )
         return PipelineReport(
             selected=selected,

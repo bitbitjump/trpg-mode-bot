@@ -58,6 +58,8 @@ def _entry_id(entry: object, link: str) -> str:
 
 
 def looks_like_scenario(title: str, description: str, tags: list[str] | None = None) -> bool:
+    if re.search(r"\b(?:handouts? pack|pre-gen characters? pack)\b", title, re.IGNORECASE):
+        return False
     content = " ".join([title, description]).casefold()
     all_text = " ".join([content, *(tags or [])]).casefold()
     if any(term in all_text for term in EXCLUDED_TERMS):
