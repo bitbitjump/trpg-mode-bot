@@ -31,6 +31,8 @@ EXCLUDED_TERMS = {
     "generator",
     "game system",
     "oracle",
+    "one shot game",
+    "one-shot game",
     "soundtrack",
     "solo rpg toolkit",
     "quick start",

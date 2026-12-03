@@ -59,6 +59,11 @@ def test_non_scenario_toolkit_is_excluded():
     assert not looks_like_scenario(
         "Songs and Sagas", "Axes and Runes Role-Playing", ["One-shot"]
     )
+    assert not looks_like_scenario(
+        "Escape from Dino Island",
+        "The one-shot game of survival, mystery, and prehistoric beasts",
+        ["One-shot"],
+    )
 
 
 def test_store_badges_are_not_part_of_original_title():
