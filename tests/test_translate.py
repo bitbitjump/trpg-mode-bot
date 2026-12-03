@@ -139,3 +139,16 @@ def test_chinese_source_is_converted_without_model_rewriting():
     translator = GeminiTranslator("secret", client=httpx.Client(transport=httpx.MockTransport(no_api)))
     title, text = translator.translate_scenario("剧本", "调查员收到一封信。", "zh-cn")
     assert title == "劇本" and text == "調查員收到一封信。"
+
+
+def test_untranslated_output_gets_one_quality_retry():
+    calls = []
+    def handler(request):
+        calls.append(json.loads(request.content))
+        text = "これは日本語のシナリオです。" if len(calls) == 1 else "這是一篇日文劇本的介紹。"
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(
+            {"title_zh_tw": "劇本", "description_zh_tw": text})}]}}]})
+    translator = GeminiTranslator("secret", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    _, text = translator.translate_scenario("Title", "これは日本語のシナリオです。", "ja")
+    assert len(calls) == 2 and text.startswith("這是")
+    assert "品質重試" in calls[1]["contents"][0]["parts"][0]["text"]
