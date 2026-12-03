@@ -58,6 +58,7 @@ def test_gemini_translates_title_and_description_together():
     assert "真實書籍" in description
     assert seen["api_key"] == "secret-key"
     assert seen["body"]["generationConfig"]["responseMimeType"] == "application/json"
+    assert seen["body"]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "MINIMAL"}
 
 
 def test_gemini_missing_key_and_invalid_response_fail_closed():
@@ -69,3 +70,29 @@ def test_gemini_missing_key_and_invalid_response_fail_closed():
     )
     with pytest.raises(TranslationError, match="結構化翻譯"):
         GeminiTranslator("secret-key", client=client).translate_scenario("Title", "Description", "en")
+
+
+def test_gemini_retries_temporary_503(monkeypatch):
+    attempts = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        if attempts < 3:
+            return httpx.Response(503)
+        translated = json.dumps(
+            {"title_zh_tw": "夜屋", "description_zh_tw": "一個恐怖劇本。"},
+            ensure_ascii=False,
+        )
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": translated}]}}]},
+        )
+
+    monkeypatch.setattr("trpg_bot.translate.time.sleep", lambda seconds: None)
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    title, _ = GeminiTranslator("secret-key", client=client).translate_scenario(
+        "Night House", "A horror scenario", "en"
+    )
+    assert title == "夜屋"
+    assert attempts == 3

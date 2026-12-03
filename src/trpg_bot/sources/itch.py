@@ -14,22 +14,14 @@ from ..models import Candidate, PopularityEvidence, PriceType, Scenario
 from .base import SourceError
 
 USER_AGENT = "trpg-discord-bot/0.1 (+private non-commercial feed reader)"
-SCENARIO_TERMS = {
-    "campaign",
-    "dungeon",
-    "heist",
-    "module",
-    "murder mystery",
-    "mystery",
-    "one shot",
-    "one-shot",
-    "scenario",
-    "怪談",
-    "シナリオ",
-    "キャンペーン",
-    "劇本",
-    "模組",
-}
+SCENARIO_PATTERNS = (
+    r"\bscenario\b",
+    r"\bmodule\b",
+    r"\bone[- ]shot\b",
+    r"\b(?:adventure|dungeon|heist|mystery)\s+(?:for|compatible with|using)\b",
+    r"\b(?:short|introductory|standalone|ready[- ]to[- ]play)\s+adventure\b",
+    r"(?:劇本|模組|シナリオ)",
+)
 EXCLUDED_TERMS = {
     "asset pack",
     "character sheet",
@@ -66,19 +58,12 @@ def looks_like_scenario(title: str, description: str, tags: list[str] | None = N
         tag
         for tag in (tags or [])
         if tag.casefold().strip()
-        in {"scenario", "module", "adventure module", "one-shot", "campaign", "シナリオ", "劇本"}
+        in {"scenario", "module", "adventure module", "one-shot", "シナリオ", "劇本", "模組"}
     ]
     haystack = " ".join([title, description, *specific_tags]).casefold()
     if any(term in haystack for term in EXCLUDED_TERMS):
         return False
-    if any(term in haystack for term in SCENARIO_TERMS):
-        return True
-    if "adventure" in haystack and not re.search(
-        r"\b(?:analog |tabletop |role ?playing |rpg |fairy tale )?adventure game\b",
-        haystack,
-    ):
-        return True
-    return False
+    return bool(specific_tags or any(re.search(pattern, haystack) for pattern in SCENARIO_PATTERNS))
 
 
 def _strip_store_badges(title: str) -> str:

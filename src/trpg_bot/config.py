@@ -25,7 +25,7 @@ class SourcesConfig(BaseModel):
 
 class TranslationConfig(BaseModel):
     backend: Literal["gemini", "nllb", "identity"] = "gemini"
-    model: str = "gemini-3.1-flash-lite"
+    model: str = "gemini-3.5-flash-lite"
     revision: str = ""
 
 

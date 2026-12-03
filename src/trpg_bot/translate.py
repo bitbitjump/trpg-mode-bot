@@ -165,7 +165,7 @@ class GeminiTranslator:
     def __init__(
         self,
         api_key: str,
-        model_name: str = "gemini-3.1-flash-lite",
+        model_name: str = "gemini-3.5-flash-lite",
         client: httpx.Client | None = None,
     ) -> None:
         if not api_key:
@@ -208,6 +208,7 @@ class GeminiTranslator:
                 "temperature": 0.1,
                 "candidateCount": 1,
                 "maxOutputTokens": 2048,
+                "thinkingConfig": {"thinkingLevel": "MINIMAL"},
                 "responseMimeType": "application/json",
                 "responseJsonSchema": {
                     "type": "object",
@@ -225,7 +226,8 @@ class GeminiTranslator:
             f"{self.model_name}:generateContent"
         )
         response: httpx.Response | None = None
-        for attempt in range(3):
+        retryable_statuses = {429, 500, 502, 503, 504}
+        for attempt in range(5):
             try:
                 response = self.client.post(
                     endpoint,
@@ -233,13 +235,13 @@ class GeminiTranslator:
                     json=payload,
                 )
             except (httpx.TimeoutException, httpx.NetworkError) as exc:
-                if attempt == 2:
+                if attempt == 4:
                     raise TranslationError(f"Gemini 網路錯誤：{exc}") from exc
                 time.sleep(2**attempt)
                 continue
-            if response.status_code == 429 and attempt < 2:
-                retry_after = float(response.headers.get("retry-after", "1"))
-                time.sleep(min(max(retry_after, 0), 10))
+            if response.status_code in retryable_statuses and attempt < 4:
+                retry_after = float(response.headers.get("retry-after", str(2**attempt)))
+                time.sleep(min(max(retry_after, 1), 10))
                 continue
             break
         if response is None:
@@ -248,6 +250,8 @@ class GeminiTranslator:
             raise TranslationError("Gemini API key 無效、無權限或地區不支援")
         if response.status_code == 429:
             raise TranslationError("Gemini 免費額度或速率限制已用盡")
+        if response.status_code in {500, 502, 503, 504}:
+            raise TranslationError(f"Gemini 服務暫時無法使用（HTTP {response.status_code}）")
         try:
             response.raise_for_status()
         except httpx.HTTPStatusError as exc:

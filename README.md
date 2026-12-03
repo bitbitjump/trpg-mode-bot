@@ -31,7 +31,7 @@ python -m pytest
 
 本機不需要安裝或下載翻譯模型。若只做離線測試，執行 `python -m pytest` 即可；真實翻譯由 GitHub Actions 以 `GEMINI_API_KEY` 呼叫 Gemini API。
 
-目前預設 `gemini-3.1-flash-lite`。依 Google 現行定價頁，它提供免費 tier，但額度與政策可能變動；免費 tier 送出的內容可能用於改善 Google 產品。程式遇到額度用盡、API key 錯誤或無效結構化回應會停止，不會改用付費服務或貼出未翻譯內容。
+目前預設穩定版 `gemini-3.5-flash-lite`，並對 429/503 等暫時錯誤採有限次數的指數退避重試。依 Google 現行定價頁，它提供免費 tier，但額度與政策可能變動；免費 tier 送出的內容可能用於改善 Google 產品。程式遇到額度用盡、API key 錯誤或無效結構化回應會停止，不會改用付費服務或貼出未翻譯內容。
 
 dry-run 不發 Discord，也不修改正式歷史。預覽會寫到 `artifacts/preview.json`，內容包含五篇論壇貼文的標題、embed、標籤 ID、封面 URL 與配額統計。未達 5 本或 2 本免費時程式回傳狀態碼 2，這是刻意的 degraded 結果。
 
