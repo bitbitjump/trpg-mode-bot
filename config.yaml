@@ -64,5 +64,5 @@ discord:
     "Challengers of Vanth": "1577013978310246471"
     "Crackbrain": "1577013978310246471"
 publishing:
-  enabled: false
+  enabled: true
 
