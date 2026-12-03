@@ -63,3 +63,27 @@ def test_reconcile_delivered_also_adds_history(tmp_path, scenario_factory):
     )
     assert store.history().items[0].stable_id == item.stable_id
 
+
+@pytest.mark.parametrize("status", ["pending", "uncertain"])
+def test_unresolved_items_cannot_be_resent_on_another_day(tmp_path, scenario_factory, status):
+    store, _, _ = make_store(tmp_path)
+    item = scenario_factory(1)
+    day = date(2026, 12, 2)
+    store.prepare_day(day, [item])
+    store.set_status(day, item.stable_id, status)
+    assert f"id:{item.stable_id}" in store.historical_keys()
+    with pytest.raises(StateError, match="跨日"):
+        store.prepare_day(date(2026, 12, 3), [item])
+    store.reconcile(day, item.stable_id, delivered=False)
+    assert f"id:{item.stable_id}" not in store.historical_keys()
+
+
+def test_sent_daily_entry_prevents_duplicates_if_history_write_was_interrupted(tmp_path, scenario_factory):
+    store, _, _ = make_store(tmp_path)
+    item = scenario_factory(1)
+    day = date(2026, 12, 2)
+    store.prepare_day(day, [item])
+    store.set_status(day, item.stable_id, "sent", result=PublishResult(message_id="m", thread_id="t"))
+    assert not store.history().items
+    assert f"id:{item.stable_id}" in store.historical_keys()
+

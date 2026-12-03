@@ -95,10 +95,18 @@ class StateStore:
         return _read_json(self.daily_path, DailyStateDocument)
 
     def historical_keys(self) -> set[str]:
-        return {key for item in self.history().items for key in item.keys}
+        keys = {key for item in self.history().items for key in item.keys}
+        keys.update(
+            key for record in self.daily().dates.values() for item in record.items
+            if item.status in {"pending", "uncertain", "sent"} for key in item.keys
+        )
+        return keys
 
     def prepare_day(self, day: date, items: list[Scenario]) -> DailyRecord:
         document = self.daily()
+        if any(item.status in {"pending", "uncertain"}
+               for record in document.dates.values() for item in record.items):
+            raise StateError("存在尚未確認送達的 pending/uncertain 項目，跨日也必須先 reconcile")
         key = day.isoformat()
         existing = document.dates.get(key)
         if existing:
