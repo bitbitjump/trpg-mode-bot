@@ -264,5 +264,11 @@ class GeminiTranslator:
             raise TranslationError("Gemini 回應缺少有效的結構化翻譯") from exc
         if not result.title_zh_tw.strip() or not result.description_zh_tw.strip():
             raise TranslationError("Gemini 回傳空白翻譯")
-        return result.title_zh_tw.strip(), result.description_zh_tw.strip()
+        translated_description = result.description_zh_tw.strip()
+        if language.casefold() not in {"zh", "zh-cn", "zh-tw", "zh-hans", "zh-hant"}:
+            if translated_description.casefold() == description.strip().casefold():
+                raise TranslationError("Gemini 簡介未翻譯")
+            if not re.search(r"[\u3400-\u9fff]", translated_description):
+                raise TranslationError("Gemini 簡介缺少繁體中文內容")
+        return result.title_zh_tw.strip(), translated_description
 

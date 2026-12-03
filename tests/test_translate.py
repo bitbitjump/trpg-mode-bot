@@ -96,3 +96,26 @@ def test_gemini_retries_temporary_503(monkeypatch):
     )
     assert title == "夜屋"
     assert attempts == 3
+
+
+@pytest.mark.parametrize(
+    "translated_description",
+    ["A scenario for Death In Space.", "Scenario for Death In Space."],
+)
+def test_gemini_rejects_untranslated_non_chinese_description(translated_description):
+    translated = json.dumps(
+        {"title_zh_tw": "VESSEL 314", "description_zh_tw": translated_description},
+        ensure_ascii=False,
+    )
+    client = httpx.Client(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200,
+                json={"candidates": [{"content": {"parts": [{"text": translated}]}}]},
+            )
+        )
+    )
+    with pytest.raises(TranslationError, match="未翻譯|繁體中文"):
+        GeminiTranslator("secret-key", client=client).translate_scenario(
+            "VESSEL 314", "A scenario for Death In Space.", "en"
+        )
