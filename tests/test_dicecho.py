@@ -26,7 +26,7 @@ def source_fixture(monkeypatch, description="調查員收到一封信。", place
             return httpx.Response(200, text=f'<a href="/zh-Hant/scenario/{ITEM_ID}">劇本</a>')
         return httpx.Response(200, text=html)
     return DicechoSource(DicechoConfig(enabled=True),
-                         httpx.Client(transport=httpx.MockTransport(handler))))
+                         httpx.Client(transport=httpx.MockTransport(handler)))
 
 
 def test_dicecho_public_metadata_and_booth_cross_source_dedup(monkeypatch):

@@ -266,9 +266,13 @@ class GeminiTranslator:
             raise TranslationError("Gemini 回傳空白翻譯")
         translated_description = result.description_zh_tw.strip()
         if language.casefold() not in {"zh", "zh-cn", "zh-tw", "zh-hans", "zh-hant"}:
-            if translated_description.casefold() == description.strip().casefold():
+            if re.sub(r"\s+", "", translated_description).casefold() == re.sub(r"\s+", "", description).casefold():
                 raise TranslationError("Gemini 簡介未翻譯")
             if not re.search(r"[\u3400-\u9fff]", translated_description):
                 raise TranslationError("Gemini 簡介缺少繁體中文內容")
+            kana = len(re.findall(r"[\u3040-\u30ff]", translated_description))
+            han = len(re.findall(r"[\u3400-\u9fff]", translated_description))
+            if kana >= 8 and kana > (kana + han) * 0.2:
+                raise TranslationError("Gemini 簡介仍以日文為主，未完成繁中翻譯")
         return result.title_zh_tw.strip(), translated_description
 

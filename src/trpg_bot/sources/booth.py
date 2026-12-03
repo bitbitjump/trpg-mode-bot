@@ -124,11 +124,13 @@ class BoothSource:
         meta = soup.select_one('meta[property="og:description"]')
         summary = meta.get("content", "") if meta else ""
         heading = re.search(
-            r"(?m)^[\s■▼【〖#]*(?:あらすじ|トレーラー|シナリオ概要|概要|導入)[\s】〗:：]*",
+            r"(?m)^[\s■▼◆◇●○・【〖#]*(?:あらすじ|トレーラー|シナリオ概要|概要|導入)[\s】〗:：]*",
             description,
         )
         if heading:
             summary = description[heading.start():heading.start() + 1600].strip()
+        elif re.search(r"改訂内容|【改訂|【更新", summary[:350]):
+            return None
         useful = re.search(r"あらすじ|トレーラー|概要|舞台|人数|時間|探索者|物語|導入", summary)
         if not useful and re.search(r"copyright|二次創作物|規約|改訂|誤字", summary, re.IGNORECASE):
             return None

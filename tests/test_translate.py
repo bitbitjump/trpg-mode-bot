@@ -119,3 +119,15 @@ def test_gemini_rejects_untranslated_non_chinese_description(translated_descript
         GeminiTranslator("secret-key", client=client).translate_scenario(
             "VESSEL 314", "A scenario for Death In Space.", "en"
         )
+
+
+@pytest.mark.parametrize("description", [
+    "これは 日本語の シナリオです。", "探索者たちはこのシナリオを遊ぶことができます。",
+])
+def test_rejects_japanese_left_in_chinese_translation(description):
+    translated = json.dumps({"title_zh_tw": "測試", "description_zh_tw": description})
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(
+        200, json={"candidates": [{"content": {"parts": [{"text": translated}]}}]})))
+    with pytest.raises(TranslationError, match="日文|未翻譯"):
+        GeminiTranslator("secret", client=client).translate_scenario(
+            "Title", "これは日本語のシナリオです。", "ja")
