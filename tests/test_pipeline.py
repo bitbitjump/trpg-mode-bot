@@ -66,7 +66,7 @@ def test_pipeline_applies_history_translation_and_quota(scenario_factory):
 
 
 def test_report_uses_configured_free_quota(scenario_factory):
-    items = [scenario_factory(i) for i in range(5)]
+    items = [scenario_factory(i) for i in range(1, 6)]
     report = PipelineReport(items, 5, 5, target_count=5, min_free=0)
     assert not report.degraded
     report.min_free = 2

@@ -30,7 +30,7 @@ def test_partial_batch_is_allowed_without_sending_extra_items(tmp_path, monkeypa
     config.publishing.enabled = True
     config.min_free = 2
     config.max_paid = 3
-    items = [scenario_factory(i, free=True) for i in range(3)]
+    items = [scenario_factory(i, free=True) for i in range(1, 4)]
     result = publish(PipelineReport(items, 3, 3), config, store, date(2026, 12, 4), Sender())
     assert result == 0
     assert len(sent) == 3 and len(store.history().items) == 3
