@@ -12,6 +12,7 @@ on:
         options:
           - dry-run
           - publish
+          - inspect-discord
 
 concurrency:
   group: trpg-daily-publish
@@ -40,10 +41,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Run dry-run
-        if: github.event_name != 'schedule' && inputs.mode != 'publish'
+        if: github.event_name != 'schedule' && inputs.mode == 'dry-run'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_FORUM_CHANNEL_ID: ${{ secrets.DISCORD_FORUM_CHANNEL_ID }}
         run: python -m trpg_bot --dry-run
+      - name: Inspect forum and tags (read only)
+        if: inputs.mode == 'inspect-discord'
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_FORUM_CHANNEL_ID: ${{ secrets.DISCORD_FORUM_CHANNEL_ID }}
+        run: python -m trpg_bot inspect-discord
       - name: Publish to Discord forum
         if: github.event_name == 'schedule' || inputs.mode == 'publish'
         env:

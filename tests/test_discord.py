@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+import json
 
 import httpx
 import pytest
@@ -11,6 +11,18 @@ from trpg_bot.discord import (
     build_payload,
 )
 from trpg_bot.models import PriceType
+
+
+CHANNEL_ID = "123456789012345678"
+
+
+def forum_response(**overrides):
+    data = {"id": CHANNEL_ID, "guild_id": "guild", "type": 15, "flags": 0,
+            "available_tags": [{"id": "free", "name": "免費", "moderated": False},
+                               {"id": "paid", "name": "付費", "moderated": False},
+                               {"id": "coc", "name": "CoC 7th", "moderated": False}]}
+    data.update(overrides)
+    return httpx.Response(200, json=data)
 
 
 def test_payload_creates_distinct_forum_thread_and_disables_mentions(scenario_factory):
@@ -38,6 +50,8 @@ def test_bot_creates_forum_thread_and_saves_ids(scenario_factory):
     seen = {}
 
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return forum_response()
         seen["url"] = str(request.url)
         seen["authorization"] = request.headers["Authorization"]
         seen["body"] = request.read().decode("utf-8")
@@ -45,12 +59,13 @@ def test_bot_creates_forum_thread_and_saves_ids(scenario_factory):
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     result = DiscordForumBot("secret-token", "123456789012345678", DiscordConfig(), client).publish(
-        scenario_factory(1)
+        scenario_factory(1, free=True)
     )
     assert seen["url"].endswith("/channels/123456789012345678/threads")
     assert seen["authorization"] == "Bot secret-token"
     assert '"name"' in seen["body"]
     assert '"message"' in seen["body"]
+    assert json.loads(seen["body"])["applied_tags"] == ["free"]
     assert result.message_id == "message-1"
     assert result.thread_id == "thread-1"
 
@@ -60,6 +75,8 @@ def test_timeout_is_ambiguous_and_not_retried(scenario_factory):
 
     def handler(request: httpx.Request) -> httpx.Response:
         nonlocal calls
+        if request.method == "GET":
+            return forum_response()
         calls += 1
         raise httpx.ReadTimeout("unknown", request=request)
 
@@ -76,4 +93,64 @@ def test_bot_credentials_fail_closed():
         DiscordForumBot("", "123456789012345678", DiscordConfig())
     with pytest.raises(DiscordError, match="DISCORD_FORUM_CHANNEL_ID"):
         DiscordForumBot("secret-token", "not-a-channel", DiscordConfig())
+
+
+def make_sender(response, config=None):
+    return DiscordForumBot("secret-token", CHANNEL_ID, config or DiscordConfig(),
+                           httpx.Client(transport=httpx.MockTransport(lambda request: response)))
+
+
+def test_live_tags_use_verified_price_and_exact_system(scenario_factory):
+    sender = make_sender(forum_response(flags=16))
+    free = scenario_factory(1, free=True)
+    free.system = "ＣｏＣ 7th"
+    assert sender.payload(free)["applied_tags"] == ["free", "coc"]
+    paid = scenario_factory(2, free=False)
+    paid.tags = ["免費"]
+    assert sender.payload(paid)["applied_tags"] == ["paid"]
+    free.price_type = PriceType.PWYW_ZERO
+    assert sender.payload(free)["applied_tags"] == ["free", "coc"]
+
+
+@pytest.mark.parametrize("data", [{"type": 0}, {"id": "another-channel"}, {"guild_id": "other"}])
+def test_wrong_channel_or_guild_is_rejected(data):
+    sender = make_sender(forum_response(**data), DiscordConfig(guild_id="guild"))
+    with pytest.raises(DiscordError):
+        sender.inspect_forum()
+
+
+def test_fixed_channel_cannot_be_overridden():
+    with pytest.raises(DiscordError, match="固定論壇"):
+        DiscordForumBot("token", CHANNEL_ID, DiscordConfig(forum_channel_id="999999999999999999"))
+
+
+def test_required_unmatched_or_moderated_tags_stop_before_post(scenario_factory):
+    for tags in ([], [{"id": "free", "name": "免費", "moderated": True}]):
+        sender = make_sender(forum_response(flags=16, available_tags=tags))
+        with pytest.raises(DiscordError, match="要求標籤"):
+            sender.payload(scenario_factory(1, free=True))
+
+
+def test_deleted_or_foreign_manual_tag_is_rejected(scenario_factory):
+    sender = make_sender(forum_response(), DiscordConfig(default_tag_ids=["deleted"]))
+    with pytest.raises(DiscordError, match="標籤已移除"):
+        sender.payload(scenario_factory(1))
+
+
+def test_ambiguous_names_are_not_guessed_and_tag_limit_is_five(scenario_factory):
+    sender = make_sender(forum_response(flags=16, available_tags=[
+        {"id": "a", "name": "免費"}, {"id": "b", "name": "免费"},
+        {"id": "c", "name": "免費"}]))
+    item = scenario_factory(1, free=True)
+    assert sender.payload(item)["applied_tags"] == ["b"]
+    sender = make_sender(forum_response(available_tags=[
+        {"id": str(i), "name": str(i)} for i in range(5)
+    ]), DiscordConfig(default_tag_ids=[str(i) for i in range(5)]))
+    assert len(sender.payload(item)["applied_tags"]) == 5
+
+
+def test_forum_read_failure_is_safe(scenario_factory):
+    sender = make_sender(httpx.Response(403, json={"message": "Missing Access"}))
+    with pytest.raises(DiscordError, match="無法讀取指定論壇"):
+        sender.payload(scenario_factory(1))
 

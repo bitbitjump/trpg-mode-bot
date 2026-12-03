@@ -25,6 +25,7 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--date", help="dry-run 測試日期（YYYY-MM-DD）")
     sub = root.add_subparsers(dest="command")
     sub.add_parser("validate-sources", help="只驗證真實來源是否可解析")
+    sub.add_parser("inspect-discord", help="只讀取固定論壇與既有標籤，不發送")
     reconcile = sub.add_parser("reconcile", help="人工處理 pending/uncertain 項目")
     reconcile.add_argument("--date", required=True)
     reconcile.add_argument("--stable-id", required=True)
@@ -54,7 +55,9 @@ def make_sources(config: AppConfig):
     return sources
 
 
-def write_preview(report: PipelineReport, config: AppConfig) -> Path:
+def write_preview(
+    report: PipelineReport, config: AppConfig, sender: DiscordForumBot | None = None
+) -> Path:
     target = Path("artifacts/preview.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     output = {
@@ -72,7 +75,7 @@ def write_preview(report: PipelineReport, config: AppConfig) -> Path:
         "forum_posts": [
             {
                 "scenario": item.model_dump(mode="json"),
-                "discord_payload": build_payload(item, config.discord),
+                "discord_payload": sender.payload(item) if sender else build_payload(item, config.discord),
             }
             for item in report.selected
         ],
@@ -148,7 +151,10 @@ def run_pipeline(config: AppConfig, store: StateStore) -> PipelineReport:
     return pipeline.run()
 
 
-def publish(report: PipelineReport, config: AppConfig, store: StateStore, day: date) -> int:
+def publish(
+    report: PipelineReport, config: AppConfig, store: StateStore, day: date,
+    sender: DiscordForumBot | None = None,
+) -> int:
     if not config.publishing.enabled:
         raise RuntimeError("config.yaml 的 publishing.enabled 尚未開啟")
     daily_document = store.daily()
@@ -180,11 +186,13 @@ def publish(report: PipelineReport, config: AppConfig, store: StateStore, day: d
     items_to_send = items_to_send[:remaining]
     if len(items_to_send) < remaining or sent_free + sum(item.is_free for item in items_to_send) < config.min_free:
         raise RuntimeError("候選不足以補滿今天剩餘名額與免費配額，依規格停止正式發布")
-    sender = DiscordForumBot(
+    sender = sender or DiscordForumBot(
         os.environ.get("DISCORD_BOT_TOKEN", ""),
-        os.environ.get("DISCORD_FORUM_CHANNEL_ID", ""),
+        os.environ.get("DISCORD_FORUM_CHANNEL_ID") or config.discord.forum_channel_id,
         config.discord,
     )
+    for item in items_to_send:
+        sender.payload(item)  # Validate every tag before creating permanent pending state.
     git = GitStatePersistence(Path.cwd())
     store.prepare_day(day, items_to_send)
     git.commit_and_push(f"state: prepare {day.isoformat()} publish plan")
@@ -224,8 +232,21 @@ def main(argv: list[str] | None = None) -> int:
         if args.publish and args.date:
             raise RuntimeError("--date 僅可用於 dry-run")
 
+        sender = None
+        if args.command == "inspect-discord" or args.publish or os.environ.get("DISCORD_BOT_TOKEN"):
+            sender = DiscordForumBot(
+                os.environ.get("DISCORD_BOT_TOKEN", ""),
+                os.environ.get("DISCORD_FORUM_CHANNEL_ID") or config.discord.forum_channel_id,
+                config.discord,
+            )
+            forum = sender.inspect_forum()
+            if args.command == "inspect-discord":
+                print(json.dumps({key: forum.get(key) for key in
+                                  ("id", "guild_id", "name", "type", "flags", "available_tags")},
+                                 ensure_ascii=False, indent=2))
+                return 0
         report = run_pipeline(config, store)
-        preview = write_preview(report, config)
+        preview = write_preview(report, config, sender)
         append_step_summary(report, preview)
         print(f"預覽已寫入 {preview}")
         print(
@@ -234,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.publish:
             day = datetime.now(ZoneInfo(config.timezone)).date()
-            return publish(report, config, store, day)
+            return publish(report, config, store, day, sender)
         return 2 if report.degraded else 0
     except (RuntimeError, StateError, ValueError) as exc:
         print(f"錯誤：{exc}", file=sys.stderr)

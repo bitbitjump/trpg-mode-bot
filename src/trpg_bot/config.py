@@ -30,6 +30,9 @@ class TranslationConfig(BaseModel):
 
 
 class DiscordConfig(BaseModel):
+    forum_channel_id: str = ""
+    guild_id: str = ""
+    auto_tags: bool = True
     required_tags: bool = False
     default_tag_ids: list[str] = Field(default_factory=list)
     price_tag_ids: dict[str, str] = Field(default_factory=dict)

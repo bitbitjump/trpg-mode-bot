@@ -1,6 +1,6 @@
 # trpg-mode-bot
 
-這個專案從 itch.io 的公開官方 RSS 候選中篩選可確認的 TRPG 劇本，依榜單順位、免費配額與永久歷史選出每日推薦，翻譯成繁體中文，再以 Discord Webhook 為每一本建立一篇獨立的論壇貼文。
+這個專案從 itch.io 的公開官方 RSS 候選中篩選可確認的 TRPG 劇本，依榜單順位、免費配額與永久歷史選出每日推薦，翻譯成繁體中文，再以 Discord Bot 為每一本建立一篇獨立的論壇貼文。
 
 目前是「可做 dry-run、尚未開啟正式排程」的安全初版。正式發布被 `publishing.enabled: false` 擋住，必須先在 GitHub Actions 完成 Gemini 翻譯與測試論壇驗收。
 
@@ -12,7 +12,7 @@
 - 以來源 ID、正規化 URL、作者＋作品名永久去重。
 - Gemini API 結構化翻譯：名稱與簡介一起翻譯，限制為臺灣繁中、忠於原文且不得補寫。
 - API key 只由 GitHub Secret 注入；不在使用者電腦或 Git repository 儲存、下載模型。
-- Discord 論壇 `thread_name`、最多 5 個 `applied_tags`、`wait=true`、禁止 mentions。
+- 固定 Discord 論壇；預覽使用 `thread_name`，Bot API 使用 `name`，最多 5 個 `applied_tags`，禁止 mentions。
 - 保存首則 Message ID 與 Forum Thread ID。
 - 原子 JSON 狀態；送出前標記 `pending` 並推送，逾時改成 `uncertain`，禁止自動重送。
 - pytest 離線測試、CI，以及手動 dry-run / publish GitHub Actions。
@@ -40,20 +40,35 @@ dry-run 不發 Discord，也不修改正式歷史。預覽會寫到 `artifacts/p
 1. 沿用 Discord Bot Application，將 Bot 邀請到伺服器；不需要建立 Webhook 或 Cloudflare Worker。
 2. 在目標「論壇」頻道授予 Bot **View Channel、Send Messages、Embed Links** 權限。Discord 的論壇發文 API 只檢查 `SEND_MESSAGES`，但 Bot 仍需能看到頻道與顯示 embed。
 3. 開啟 Discord 開發者模式，對目標論壇頻道按右鍵複製頻道 ID。
-4. 在 GitHub repository 的 Settings → Secrets and variables → Actions 新增 `DISCORD_BOT_TOKEN` 與 `DISCORD_FORUM_CHANNEL_ID`。
+4. 在 GitHub repository 的 Settings → Secrets and variables → Actions 新增 `DISCORD_BOT_TOKEN`。論壇 ID 固定在 `config.yaml` 的 `discord.forum_channel_id`；可選的 `DISCORD_FORUM_CHANNEL_ID` secret 若不同則會停止，避免誤發。
 5. 不要把 Token 貼進聊天、`config.yaml`、Git commit 或命令歷史。
 
 翻譯另需在 [Google AI Studio API Keys](https://aistudio.google.com/apikey) 建立免費 tier API key，並在相同 GitHub Secrets 頁面新增 `GEMINI_API_KEY`。不要把任何 key 貼進聊天、程式碼、設定檔或命令歷史；也不要啟用 Cloud Billing，除非你日後明確決定使用付費 tier。
 
-如果論壇沒有強制標籤，保留以下設定即可：
+目前固定發布至 [劇本論壇](https://discord.com/channels/1576853504570691615/1577004992768901200)。每次連線會確認頻道類型、頻道 ID 及伺服器 ID，並讀取該論壇最新的 `available_tags` 與強制標籤規則。
+
+`auto_tags: true` 會依已確認的價格匹配「免費／付費／自由定價／限時免費」等既有名稱，再以遊戲系統名稱做完整比對（忽略大小寫、全半形及分隔符號）。不會用描述猜標籤，也不會建立新標籤。不同名稱可透過下方 ID 對應表明確指定；不自動使用管理員專屬標籤。論壇強制標籤卻無匹配時，整批在發送前停止。
+
+以下命令只讀取頻道與標籤，不發布、不呼叫翻譯；也可在 Actions 選擇 `inspect-discord`：
+
+```powershell
+python -m trpg_bot inspect-discord
+```
+
+GitHub Actions dry-run 也會檢查真實論壇，將實際標籤 ID 寫入預覽；本機沒有 Bot Token 時僅做離線預覽。
+
+設定範例：
 
 ```yaml
 discord:
+  forum_channel_id: "1577004992768901200"
+  guild_id: "1576853504570691615"
+  auto_tags: true
   required_tags: false
   default_tag_ids: []
 ```
 
-如果論壇要求標籤，`applied_tags` 必須填「既有標籤的 snowflake ID」，不是顯示名稱。可由伺服器管理員使用 Discord API `GET /channels/{forum_channel_id}` 查看回應中的 `available_tags`；只在設定階段使用具備 View Channel 權限的 Bot token，且不要把 token 放進本專案。把取得的 ID 填入：
+自動比對無法涵蓋論壇自訂名稱時，可把 `inspect-discord` 查到的既有 ID 填入明確對應表。發送前會驗證 ID 屬於固定論壇且非管理員專屬標籤：
 
 ```yaml
 discord:
@@ -138,10 +153,10 @@ GitHub 排程可能延遲。若 GitHub 帳號或 repository 不支援 timezone �
 
 ## 資料與安全
 
-`data/history.json` 永久保存成功發布紀錄；`data/daily_state.json` 保存當日發送狀態。狀態檔損壞會直接停止，不會重建空檔後冒險重發。圖片只使用來源允許的遠端公開 URL，不存進 Git；Webhook URL 只從環境變數讀取，日誌不輸出秘密。
+`data/history.json` 永久保存成功發布紀錄；`data/daily_state.json` 保存當日發送狀態。狀態檔損壞會直接停止，不會重建空檔後冒險重發。圖片只使用來源允許的遠端公開 URL，不存進 Git；Bot Token 只從環境變數讀取，日誌不輸出秘密。
 
 官方技術依據：
 
 - [itch.io RSS 文件](https://itch.io/docs/api/overview)
-- [Discord Execute Webhook](https://docs.discord.com/developers/resources/webhook#execute-webhook)
+- [Discord Channel 與 Forum Tag API](https://docs.discord.com/developers/resources/channel)
 - [GitHub Actions workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)

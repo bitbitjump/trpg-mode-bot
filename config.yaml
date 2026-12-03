@@ -36,6 +36,9 @@ sources:
         price_type: paid
         ranking: top_sellers
 discord:
+  forum_channel_id: "1577004992768901200"
+  guild_id: "1576853504570691615"
+  auto_tags: true
   required_tags: false
   default_tag_ids: []
   price_tag_ids:

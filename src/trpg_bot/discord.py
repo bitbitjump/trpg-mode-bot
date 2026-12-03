@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import time
+import unicodedata
 from typing import Any
 
 import httpx
@@ -26,6 +27,17 @@ PRICE_LABELS = {
     PriceType.PAID: "付費",
     PriceType.UNKNOWN: "價格未確認",
 }
+
+PRICE_TAG_NAMES = {
+    PriceType.FREE: ("免費", "免费", "free"),
+    PriceType.PWYW_ZERO: ("自由定價", "自由定价", "pwyw", "免費", "免费", "free"),
+    PriceType.TEMPORARY_FREE: ("限時免費", "限时免费", "免費", "免费", "free"),
+    PriceType.PAID: ("付費", "付费", "收費", "收费", "paid"),
+}
+
+
+def tag_key(name: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKC", name).casefold() if c.isalnum())
 
 
 def applied_tags(item: Scenario, config: DiscordConfig) -> list[str]:
@@ -89,13 +101,75 @@ class DiscordForumBot:
             raise DiscordError("缺少 DISCORD_BOT_TOKEN secret")
         if not re.fullmatch(r"\d{17,20}", forum_channel_id):
             raise DiscordError("DISCORD_FORUM_CHANNEL_ID 必須是 17 至 20 位數字")
+        if config.forum_channel_id and forum_channel_id != config.forum_channel_id:
+            raise DiscordError("環境變數頻道與固定論壇不同，停止發送")
+        self.channel_id = forum_channel_id
+        self.channel_url = f"https://discord.com/api/v10/channels/{forum_channel_id}"
         self.endpoint = f"https://discord.com/api/v10/channels/{forum_channel_id}/threads"
         self.bot_token = bot_token
         self.config = config
         self.client = client or httpx.Client(timeout=30)
+        self.forum: dict[str, Any] | None = None
+
+    def inspect_forum(self) -> dict[str, Any]:
+        if self.forum is not None:
+            return self.forum
+        try:
+            response = self.client.get(
+                self.channel_url, headers={"Authorization": f"Bot {self.bot_token}"}
+            )
+            response.raise_for_status()
+            forum = response.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            raise DiscordError("無法讀取指定論壇，請確認 Bot 已加入伺服器並有檢視頻道權限") from exc
+        if str(forum.get("id")) != self.channel_id or forum.get("type") != 15:
+            raise DiscordError("目標不是指定的 Discord 論壇頻道，停止發送")
+        if self.config.guild_id and str(forum.get("guild_id")) != self.config.guild_id:
+            raise DiscordError("論壇不屬於指定伺服器，停止發送")
+        self.forum = forum
+        return forum
+
+    def payload(self, item: Scenario) -> dict[str, Any]:
+        forum = self.inspect_forum()
+        available = {str(tag["id"]): tag for tag in forum.get("available_tags", [])}
+        resolved = self.config.model_copy(deep=True)
+        resolved.required_tags = False
+        tags = applied_tags(item, resolved)
+        for tag_id in tags:
+            if tag_id not in available or available[tag_id].get("moderated"):
+                raise DiscordError("設定的標籤已移除、不屬於此論壇，或僅供管理員使用")
+        if self.config.auto_tags:
+            names: dict[str, list[str]] = {}
+            for tag_id, tag in available.items():
+                if not tag.get("moderated"):
+                    names.setdefault(tag_key(tag["name"]), []).append(tag_id)
+            # Exact normalized matches only; no guessing from descriptions or partial names.
+            price_names = PRICE_TAG_NAMES.get(item.price_type, ())
+            candidates: list[str] = []
+            if not self.config.price_tag_ids.get(item.price_type.value):
+                for name in price_names:
+                    matches = names.get(tag_key(name), [])
+                    if len(matches) == 1:
+                        candidates.append(matches[0])
+                        break
+            if item.system and not self.config.system_tag_ids.get(item.system):
+                matches = names.get(tag_key(item.system), [])
+                if len(matches) == 1:
+                    candidates.append(matches[0])
+            # Source tags must not override the verified price or system classifications.
+            for tag_id in candidates:
+                if tag_id not in tags:
+                    tags.append(tag_id)
+        tags = tags[:5]
+        if (self.config.required_tags or int(forum.get("flags", 0)) & 16) and not tags:
+            raise DiscordError("此論壇要求標籤，但劇本沒有可確認的對應標籤，停止發送")
+        resolved.default_tag_ids = tags
+        resolved.price_tag_ids = {}
+        resolved.system_tag_ids = {}
+        return build_payload(item, resolved)
 
     def publish(self, item: Scenario) -> PublishResult:
-        preview = build_payload(item, self.config)
+        preview = self.payload(item)
         payload = {
             "name": preview["thread_name"],
             "applied_tags": preview["applied_tags"],
