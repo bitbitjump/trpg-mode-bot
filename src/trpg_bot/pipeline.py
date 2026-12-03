@@ -20,10 +20,13 @@ class PipelineReport:
     enriched: int
     source_errors: list[str] = field(default_factory=list)
     rejected: list[str] = field(default_factory=list)
+    target_count: int = 5
+    min_free: int = 2
 
     @property
     def degraded(self) -> bool:
-        return len(self.selected) < 5 or sum(item.is_free for item in self.selected) < 2
+        return (len(self.selected) < self.target_count or
+                sum(item.is_free for item in self.selected) < self.min_free)
 
 
 class Pipeline:
@@ -103,4 +106,6 @@ class Pipeline:
             enriched=len(scenarios),
             source_errors=errors,
             rejected=rejected,
+            target_count=self.config.daily_count,
+            min_free=self.config.min_free,
         )

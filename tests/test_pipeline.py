@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 from trpg_bot.config import AppConfig, FeedConfig, ItchConfig, SourcesConfig, TranslationConfig
 from trpg_bot.models import Candidate, PopularityEvidence, PriceType
-from trpg_bot.pipeline import Pipeline
+from trpg_bot.pipeline import Pipeline, PipelineReport
 from trpg_bot.translate import IdentityTranslator
 
 
@@ -63,4 +63,12 @@ def test_pipeline_applies_history_translation_and_quota(scenario_factory):
     assert len(report.selected) == 5
     assert sum(item.is_free for item in report.selected) == 2
     assert all(item.description_zh_tw for item in report.selected)
+
+
+def test_report_uses_configured_free_quota(scenario_factory):
+    items = [scenario_factory(i) for i in range(5)]
+    report = PipelineReport(items, 5, 5, target_count=5, min_free=0)
+    assert not report.degraded
+    report.min_free = 2
+    assert report.degraded
 

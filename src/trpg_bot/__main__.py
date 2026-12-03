@@ -192,8 +192,11 @@ def publish(
         and (item.is_free or sum(not chosen.is_free for chosen in items_to_send) < config.max_paid)
     )
     items_to_send = items_to_send[:remaining]
-    if len(items_to_send) < remaining or sent_free + sum(item.is_free for item in items_to_send) < config.min_free:
-        raise RuntimeError("候選不足以補滿今天剩餘名額與免費配額，依規格停止正式發布")
+    if sent_free + sum(item.is_free for item in items_to_send) < config.min_free:
+        raise RuntimeError("候選不足以滿足免費配額，停止正式發布")
+    if not items_to_send:
+        print("沒有合格的新劇本，今天不發送。")
+        return 2
     sender = sender or DiscordForumBot(
         os.environ.get("DISCORD_BOT_TOKEN", ""),
         os.environ.get("DISCORD_FORUM_CHANNEL_ID") or config.discord.forum_channel_id,
