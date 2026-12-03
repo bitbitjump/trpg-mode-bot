@@ -46,7 +46,20 @@ discord:
     pwyw_zero: ""
     temporary_free: ""
     paid: ""
-  system_tag_ids: {}
+  system_tag_ids:
+    "D&D": "1577012343181803520"
+    "CoC": "1577012394855759942"
+    "DX3": "1577012477252604126"
+    "Cyberpunk": "1577012580214382783"
+    "NC": "1577012629795242155"
+    "Warhammer 40K": "1577012699999768656"
+    "Mothership": "1577013978310246471"
+    "Cairn": "1577013978310246471"
+    "Mausritter": "1577013978310246471"
+    "Shadowdark": "1577013978310246471"
+    "Troika": "1577013978310246471"
+    "Into the Odd": "1577013978310246471"
+    "System-neutral": "1577013978310246471"
 publishing:
   enabled: false
 

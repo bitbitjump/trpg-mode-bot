@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 from ..config import ItchConfig
 from ..models import Candidate, PopularityEvidence, PriceType, Scenario
+from ..systems import identify_system
 from .base import SourceError
 
 USER_AGENT = "trpg-mode-bot/0.1 (+private non-commercial feed reader)"
@@ -179,6 +180,11 @@ class ItchSource:
             canonical_url=candidate.canonical_url,
             title_original=title,
             author_original=author,
+            system=identify_system(
+                description + " " + " ".join(
+                    node.get_text(" ", strip=True) for node in soup.select(".formatted_description")
+                ), tags,
+            ),
             description_original=description,
             tags=tags,
             price_type=candidate.price_type,
