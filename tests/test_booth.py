@@ -10,7 +10,8 @@ from trpg_bot.sources.booth import BoothSource
 SEARCH = "https://booth.pm/ja/search/CoC"
 
 
-def make_source(*, price="0", variations=1, label="無料ダウンロード", title="CoCシナリオ「テスト」"):
+def make_source(*, price="0", variations=1, label="無料ダウンロード", title="CoCシナリオ「テスト」",
+                summary="CoCのシナリオです。"):
     product = {"@type": "Product", "name": title,
                "description": "CoCシナリオ。https://twitter.com/author_test",
                "brand": {"name": "作者の店"},
@@ -18,7 +19,7 @@ def make_source(*, price="0", variations=1, label="無料ダウンロード", ti
                "offers": {"priceCurrency": "JPY", "price": price,
                           "availability": "https://schema.org/InStock"}}
     html = ('<script type="application/ld+json">' + json.dumps(product) + '</script>'
-            '<meta property="og:description" content="CoCのシナリオです。">'
+            f'<meta property="og:description" content="{summary}">'
             '<ul id="variations">' +
             f'<li class="variation-item">ダウンロード商品 {label}</li>' * variations + '</ul>')
     def handler(request):
@@ -47,6 +48,8 @@ def test_public_booth_product_verifies_price_and_preserves_social_provenance():
     {"variations": 2}, {"label": "購入者用 無料ダウンロード"},
     {"label": "体験版 無料ダウンロード"}, {"label": "カートに入れる"},
     {"title": "CoCシナリオ部屋素材"}, {"price": "NaN"}, {"price": "-1"},
+    {"label": "無料ダウンロード scenario_sample.pdf"},
+    {"summary": "シナリオ規約。Copyright 2026 二次創作物。"},
 ])
 def test_ambiguous_free_variants_are_excluded(options):
     source, candidate = make_source(**options)

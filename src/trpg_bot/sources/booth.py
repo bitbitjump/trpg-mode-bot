@@ -90,7 +90,10 @@ class BoothSource:
             return None
         if "シナリオ" not in evidence:
             return None
-        if re.search(r"(?:素材|立ち絵|部屋|トレーラー|サンプル|体験版)", title):
+        sample_pattern = r"(?<![A-Za-z])(?:sample|demo|trial|preview)(?![A-Za-z])"
+        if re.search(r"(?:素材|立ち絵|部屋|トレーラー|サンプル|体験版)", title) or re.search(
+            sample_pattern, title, re.IGNORECASE
+        ):
             return None
         # A zero-price add-on, locked bonus or trial must never imply a free full scenario.
         # Mixed variants are deliberately excluded until they can be verified individually.
@@ -100,7 +103,7 @@ class BoothSource:
         variation = variants[0].get_text(" ", strip=True)
         if "ダウンロード商品" not in variation or re.search(
             r"(?:購入者|パスワード|サンプル|体験版|素材のみ|本文なし)", variation
-        ):
+        ) or re.search(sample_pattern, variation, re.IGNORECASE):
             return None
         offers = product.get("offers")
         if not isinstance(offers, dict) or offers.get("priceCurrency") != "JPY":
@@ -120,6 +123,15 @@ class BoothSource:
             return None
         meta = soup.select_one('meta[property="og:description"]')
         summary = meta.get("content", "") if meta else ""
+        heading = re.search(
+            r"(?m)^[\s■▼【〖#]*(?:あらすじ|トレーラー|シナリオ概要|概要|導入)[\s】〗:：]*",
+            description,
+        )
+        if heading:
+            summary = description[heading.start():heading.start() + 1600].strip()
+        useful = re.search(r"あらすじ|トレーラー|概要|舞台|人数|時間|探索者|物語|導入", summary)
+        if not useful and re.search(r"copyright|二次創作物|規約|改訂|誤字", summary, re.IGNORECASE):
+            return None
         if not summary:
             return None
         social = list(dict.fromkeys(re.findall(

@@ -2,6 +2,9 @@ name: CI
 
 on:
   push:
+    paths-ignore:
+      - 'data/history.json'
+      - 'data/daily_state.json'
   pull_request:
 
 permissions:

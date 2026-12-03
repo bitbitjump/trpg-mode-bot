@@ -1,4 +1,6 @@
 from pathlib import Path
+import json
+from decimal import Decimal
 
 import httpx
 
@@ -73,4 +75,19 @@ def test_non_scenario_toolkit_is_excluded():
 def test_store_badges_are_not_part_of_original_title():
     assert _strip_store_badges("Mandelbrot Set [50% Off] [$5.00]") == "Mandelbrot Set"
     assert _strip_store_badges("Free Mystery [Free]") == "Free Mystery"
+
+
+def test_live_product_price_overrides_old_feed_price():
+    feed = (FIXTURES / "itch_feed.xml").read_bytes()
+    page = (FIXTURES / "itch_page.html").read_text(encoding="utf-8")
+    page += '<script type="application/ld+json">' + json.dumps({
+        "@type": "Product", "offers": {"price": "5.00", "priceCurrency": "USD", "seller": {"name": "Publisher"}}
+    }) + '</script>'
+    source = ItchSource(ItchConfig(feeds=[FeedConfig(
+        url="https://itch.io/feed.xml", price_type="free", ranking="test")]),
+        httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(
+            200, content=feed if request.url.path.endswith(".xml") else page.encode()))))
+    item = source.enrich(source.discover(5)[0])
+    assert item.price_type == PriceType.PAID
+    assert item.price_amount == Decimal("5.00") and item.currency == "USD"
 

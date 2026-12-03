@@ -162,3 +162,13 @@ def test_multiple_systems_share_existing_other_tag_without_duplicates(scenario_f
     item.system = "Crackbrain / Mörk Borg"
     assert sender.payload(item)["applied_tags"] == ["other"]
 
+
+def test_payload_shows_verified_price_and_acquisition_source(scenario_factory):
+    from decimal import Decimal
+    item = scenario_factory(1)
+    item.price_amount = Decimal("400")
+    item.currency = "JPY"
+    fields = {field["name"]: field["value"] for field in build_payload(item, DiscordConfig())["embeds"][0]["fields"]}
+    assert fields["價格"] == "付費｜JPY 400"
+    assert fields["取得／購買"] == str(item.canonical_url)
+

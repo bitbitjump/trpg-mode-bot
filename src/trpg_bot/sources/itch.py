@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from datetime import UTC, datetime
+from decimal import Decimal, InvalidOperation
 from html import unescape
 
 import feedparser
@@ -176,12 +178,33 @@ class ItchSource:
             return None
 
         now = datetime.now(UTC)
+        price_amount = None
+        currency = None
+        publisher = None
+        price_type = candidate.price_type
+        for node in soup.select('script[type="application/ld+json"]'):
+            try:
+                product = json.loads(node.get_text())
+                if not isinstance(product, dict) or product.get("@type") != "Product":
+                    continue
+                offer = product.get("offers", {})
+                amount = Decimal(str(offer.get("price")))
+                if not amount.is_finite() or amount < 0 or not offer.get("priceCurrency"):
+                    continue
+                price_amount = amount
+                currency = offer["priceCurrency"]
+                price_type = PriceType.FREE if amount == 0 else PriceType.PAID
+                publisher = (offer.get("seller") or {}).get("name")
+                break
+            except (ValueError, TypeError, InvalidOperation, AttributeError):
+                continue
         return Scenario(
             source=candidate.source,
             source_id=candidate.source_id,
             canonical_url=candidate.canonical_url,
             title_original=title,
             author_original=author,
+            publisher_original=publisher,
             system=identify_system(
                 description + " " + " ".join(
                     node.get_text(" ", strip=True) for node in soup.select(".formatted_description")
@@ -189,7 +212,9 @@ class ItchSource:
             ),
             description_original=description,
             tags=tags,
-            price_type=candidate.price_type,
+            price_type=price_type,
+            price_amount=price_amount,
+            currency=currency,
             price_verified_at=now,
             image_urls=image_urls,
             image_permission="remote_embed",

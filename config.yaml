@@ -3,7 +3,7 @@ daily_count: 5
 min_free: 2
 max_paid: 3
 max_candidates: 150
-preferred_systems: ["CoC", "D&D"]
+preferred_systems: ["CoC", "D&D", "DX3", "Cyberpunk", "NC", "Warhammer 40K"]
 preferred_sources: ["booth", "itch"]
 require_image: true
 translation_target: zh-TW

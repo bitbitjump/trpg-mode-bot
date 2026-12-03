@@ -55,6 +55,13 @@ def applied_tags(item: Scenario, config: DiscordConfig) -> list[str]:
 
 def build_payload(item: Scenario, config: DiscordConfig) -> dict[str, Any]:
     price = PRICE_LABELS[item.price_type]
+    price_detail = price
+    if item.price_amount is not None and item.currency:
+        price_detail += f"｜{item.currency} {item.price_amount}"
+    elif item.price_type == PriceType.PAID:
+        price_detail += "｜金額請見來源頁面"
+    elif item.price_type == PriceType.UNKNOWN:
+        price_detail += "；請以來源頁面為準"
     system = item.system or "未公開"
     translated_title = item.title_zh_tw or item.title_original
     title = safe_title(f"【{system}｜{price}】{translated_title}")
@@ -63,7 +70,8 @@ def build_payload(item: Scenario, config: DiscordConfig) -> dict[str, Any]:
         {"name": "作者" if item.author_original or not item.publisher_original else "發布者／店鋪",
          "value": (item.author_original or item.publisher_original or "未公開")[:1024], "inline": True},
         {"name": "系統", "value": system[:1024], "inline": True},
-        {"name": "價格", "value": price, "inline": True},
+        {"name": "價格", "value": price_detail, "inline": True},
+        {"name": "取得／購買", "value": str(item.canonical_url), "inline": False},
         {
             "name": "排序依據",
             "value": (
