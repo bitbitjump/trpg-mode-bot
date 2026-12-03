@@ -1,5 +1,86 @@
 {
   "schema_version": 1,
-  "dates": {}
+  "dates": {
+    "2026-12-03": {
+      "planned_count": 5,
+      "free_count": 4,
+      "items": [
+        {
+          "stable_id": "itch:621a031a8bb3acabbb4ff3b8",
+          "title": "Mountain Underground",
+          "author_original": null,
+          "canonical_url": "https://colmnorrish.itch.io/mountain-underground",
+          "keys": [
+            "id:itch:621a031a8bb3acabbb4ff3b8",
+            "url:https://colmnorrish.itch.io/mountain-underground"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:42b3379a5892cb91872b1c57",
+          "title": "Ecdysis",
+          "author_original": null,
+          "canonical_url": "https://tania-herrero.itch.io/ecdysis",
+          "keys": [
+            "id:itch:42b3379a5892cb91872b1c57",
+            "url:https://tania-herrero.itch.io/ecdysis"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:5bdc26b342153cac8352a812",
+          "title": "Dead Weight",
+          "author_original": null,
+          "canonical_url": "https://norgad.itch.io/dead-weight",
+          "keys": [
+            "id:itch:5bdc26b342153cac8352a812",
+            "url:https://norgad.itch.io/dead-weight"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:102d6c91cb8a7a2242659186",
+          "title": "The Tomb of Anubis-re-Boötes",
+          "author_original": null,
+          "canonical_url": "https://geekrampage.itch.io/the-temple-of-anubis-re-boo",
+          "keys": [
+            "id:itch:102d6c91cb8a7a2242659186",
+            "url:https://geekrampage.itch.io/the-temple-of-anubis-re-boo"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:017effc13dfa37f68ec58d3b",
+          "title": "Il Mistero Murakami",
+          "author_original": null,
+          "canonical_url": "https://xoxarle.itch.io/il-mistero-murakami",
+          "keys": [
+            "id:itch:017effc13dfa37f68ec58d3b",
+            "url:https://xoxarle.itch.io/il-mistero-murakami"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
+    }
+  }
 }
-
