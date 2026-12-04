@@ -78,6 +78,19 @@
       "shared_at": "2026-12-04T11:58:24.949078Z",
       "message_id": "1578379948698243173",
       "thread_id": "1578379948698243173"
+    },
+    {
+      "stable_id": "booth:2042164",
+      "keys": [
+        "id:booth:2042164",
+        "url:https://booth.pm/ja/items/2042164"
+      ],
+      "title_original": "「ふたりぼっちの冒険譚」CoCシナリオ",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2042164",
+      "shared_at": "2026-12-04T11:58:27.770673Z",
+      "message_id": "1578379960681242747",
+      "thread_id": "1578379960681242747"
     }
   ]
 }
