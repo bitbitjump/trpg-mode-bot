@@ -81,6 +81,90 @@
           "error": null
         }
       ]
+    },
+    "2026-12-04": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:1036688",
+          "title": "【CoCシナリオ】ヴェルネの天使は死を歌う【SPLL:E109148】",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1036688",
+          "keys": [
+            "id:booth:1036688",
+            "url:https://booth.pm/ja/items/1036688"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2042164",
+          "title": "「ふたりぼっちの冒険譚」CoCシナリオ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2042164",
+          "keys": [
+            "id:booth:2042164",
+            "url:https://booth.pm/ja/items/2042164"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:69f9b15b7c4fbeabdaeb96ca",
+          "title": "山中无盈月",
+          "author_original": "九八恐人中",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/69f9b15b7c4fbeabdaeb96ca",
+          "keys": [
+            "id:dicecho:69f9b15b7c4fbeabdaeb96ca",
+            "url:https://www.dicecho.com/zh-Hant/scenario/69f9b15b7c4fbeabdaeb96ca",
+            "work:九八恐人中:山中无盈月"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:69a58e28aaee5ab2dd481f02",
+          "title": "日夜行人",
+          "author_original": "大象的耳朵",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/69a58e28aaee5ab2dd481f02",
+          "keys": [
+            "id:dicecho:69a58e28aaee5ab2dd481f02",
+            "url:https://www.dicecho.com/zh-Hant/scenario/69a58e28aaee5ab2dd481f02",
+            "work:大象的耳朵:日夜行人"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:69f5b75e6d49cc5d13dfef54",
+          "title": "公若渡河",
+          "author_original": "江涔",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/69f5b75e6d49cc5d13dfef54",
+          "keys": [
+            "id:dicecho:69f5b75e6d49cc5d13dfef54",
+            "url:https://www.dicecho.com/zh-Hant/scenario/69f5b75e6d49cc5d13dfef54",
+            "work:江涔:公若渡河"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
