@@ -127,9 +127,9 @@
             "work:九八恐人中:山中无盈月"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578379972278624460",
+          "thread_id": "1578379972278624460",
           "error": null
         },
         {
