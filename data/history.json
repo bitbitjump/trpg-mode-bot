@@ -105,6 +105,20 @@
       "shared_at": "2026-12-04T11:58:30.611916Z",
       "message_id": "1578379972278624460",
       "thread_id": "1578379972278624460"
+    },
+    {
+      "stable_id": "dicecho:69a58e28aaee5ab2dd481f02",
+      "keys": [
+        "id:dicecho:69a58e28aaee5ab2dd481f02",
+        "url:https://www.dicecho.com/zh-Hant/scenario/69a58e28aaee5ab2dd481f02",
+        "work:大象的耳朵:日夜行人"
+      ],
+      "title_original": "日夜行人",
+      "author_original": "大象的耳朵",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/69a58e28aaee5ab2dd481f02",
+      "shared_at": "2026-12-04T11:58:33.676200Z",
+      "message_id": "1578379984194773048",
+      "thread_id": "1578379984194773048"
     }
   ]
 }

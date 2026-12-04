@@ -143,9 +143,9 @@
             "work:大象的耳朵:日夜行人"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578379984194773048",
+          "thread_id": "1578379984194773048",
           "error": null
         },
         {
