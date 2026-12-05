@@ -165,6 +165,90 @@
           "error": null
         }
       ]
+    },
+    "2026-12-05": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:1005235",
+          "title": "【CoCシナリオ】「好きです、○○さん」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1005235",
+          "keys": [
+            "id:booth:1005235",
+            "url:https://booth.pm/ja/items/1005235"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1398022",
+          "title": "【CoCシナリオ】天使の七日",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1398022",
+          "keys": [
+            "id:booth:1398022",
+            "url:https://booth.pm/ja/items/1398022"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:69f5b75e6d49cc5d13dfef54",
+          "title": "公若渡河",
+          "author_original": "江涔",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/69f5b75e6d49cc5d13dfef54",
+          "keys": [
+            "id:dicecho:69f5b75e6d49cc5d13dfef54",
+            "url:https://www.dicecho.com/zh-Hant/scenario/69f5b75e6d49cc5d13dfef54",
+            "work:江涔:公若渡河"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6a7dd7fa1bb1f7abf71aed52",
+          "title": "荣光不灭",
+          "author_original": "海產龍",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6a7dd7fa1bb1f7abf71aed52",
+          "keys": [
+            "id:dicecho:6a7dd7fa1bb1f7abf71aed52",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6a7dd7fa1bb1f7abf71aed52",
+            "work:海產龍:荣光不灭"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b1225004a651dece4220f6a",
+          "title": "走阴",
+          "author_original": "875030094 故陵",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b1225004a651dece4220f6a",
+          "keys": [
+            "id:dicecho:6b1225004a651dece4220f6a",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b1225004a651dece4220f6a",
+            "work:875030094 故陵:走阴"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
