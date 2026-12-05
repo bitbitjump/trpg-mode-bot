@@ -119,6 +119,19 @@
       "shared_at": "2026-12-04T11:58:33.676200Z",
       "message_id": "1578379984194773048",
       "thread_id": "1578379984194773048"
+    },
+    {
+      "stable_id": "booth:1005235",
+      "keys": [
+        "id:booth:1005235",
+        "url:https://booth.pm/ja/items/1005235"
+      ],
+      "title_original": "【CoCシナリオ】「好きです、○○さん」",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1005235",
+      "shared_at": "2026-12-05T05:05:13.009046Z",
+      "message_id": "1578638351634796597",
+      "thread_id": "1578638351634796597"
     }
   ]
 }
