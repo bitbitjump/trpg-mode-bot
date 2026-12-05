@@ -243,9 +243,9 @@
             "work:875030094 故陵:走阴"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578638400825598105",
+          "thread_id": "1578638400825598105",
           "error": null
         }
       ]

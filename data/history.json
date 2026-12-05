@@ -173,6 +173,20 @@
       "shared_at": "2026-12-05T05:05:21.826430Z",
       "message_id": "1578638387622191125",
       "thread_id": "1578638387622191125"
+    },
+    {
+      "stable_id": "dicecho:6b1225004a651dece4220f6a",
+      "keys": [
+        "id:dicecho:6b1225004a651dece4220f6a",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6b1225004a651dece4220f6a",
+        "work:875030094 故陵:走阴"
+      ],
+      "title_original": "走阴",
+      "author_original": "875030094 故陵",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b1225004a651dece4220f6a",
+      "shared_at": "2026-12-05T05:05:24.671316Z",
+      "message_id": "1578638400825598105",
+      "thread_id": "1578638400825598105"
     }
   ]
 }
