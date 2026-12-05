@@ -211,9 +211,9 @@
             "work:江涔:公若渡河"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578638375521489048",
+          "thread_id": "1578638375521489048",
           "error": null
         },
         {

@@ -145,6 +145,20 @@
       "shared_at": "2026-12-05T05:05:15.867991Z",
       "message_id": "1578638363479777372",
       "thread_id": "1578638363479777372"
+    },
+    {
+      "stable_id": "dicecho:69f5b75e6d49cc5d13dfef54",
+      "keys": [
+        "id:dicecho:69f5b75e6d49cc5d13dfef54",
+        "url:https://www.dicecho.com/zh-Hant/scenario/69f5b75e6d49cc5d13dfef54",
+        "work:江涔:公若渡河"
+      ],
+      "title_original": "公若渡河",
+      "author_original": "江涔",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/69f5b75e6d49cc5d13dfef54",
+      "shared_at": "2026-12-05T05:05:18.801061Z",
+      "message_id": "1578638375521489048",
+      "thread_id": "1578638375521489048"
     }
   ]
 }
