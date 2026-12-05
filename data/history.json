@@ -132,6 +132,19 @@
       "shared_at": "2026-12-05T05:05:13.009046Z",
       "message_id": "1578638351634796597",
       "thread_id": "1578638351634796597"
+    },
+    {
+      "stable_id": "booth:1398022",
+      "keys": [
+        "id:booth:1398022",
+        "url:https://booth.pm/ja/items/1398022"
+      ],
+      "title_original": "【CoCシナリオ】天使の七日",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1398022",
+      "shared_at": "2026-12-05T05:05:15.867991Z",
+      "message_id": "1578638363479777372",
+      "thread_id": "1578638363479777372"
     }
   ]
 }
