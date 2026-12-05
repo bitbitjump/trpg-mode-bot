@@ -159,6 +159,20 @@
       "shared_at": "2026-12-05T05:05:18.801061Z",
       "message_id": "1578638375521489048",
       "thread_id": "1578638375521489048"
+    },
+    {
+      "stable_id": "dicecho:6a7dd7fa1bb1f7abf71aed52",
+      "keys": [
+        "id:dicecho:6a7dd7fa1bb1f7abf71aed52",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6a7dd7fa1bb1f7abf71aed52",
+        "work:海產龍:荣光不灭"
+      ],
+      "title_original": "荣光不灭",
+      "author_original": "海產龍",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6a7dd7fa1bb1f7abf71aed52",
+      "shared_at": "2026-12-05T05:05:21.826430Z",
+      "message_id": "1578638387622191125",
+      "thread_id": "1578638387622191125"
     }
   ]
 }
