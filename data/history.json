@@ -213,6 +213,20 @@
       "shared_at": "2026-12-06T04:45:05.072070Z",
       "message_id": "1578995673242800149",
       "thread_id": "1578995673242800149"
+    },
+    {
+      "stable_id": "dicecho:6ae7de248dc8e3a6c9d228ec",
+      "keys": [
+        "id:dicecho:6ae7de248dc8e3a6c9d228ec",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6ae7de248dc8e3a6c9d228ec",
+        "work:朔望月:赤潮之上"
+      ],
+      "title_original": "赤潮之上",
+      "author_original": "朔望月",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6ae7de248dc8e3a6c9d228ec",
+      "shared_at": "2026-12-06T04:45:07.495946Z",
+      "message_id": "1578995683292352566",
+      "thread_id": "1578995683292352566"
     }
   ]
 }

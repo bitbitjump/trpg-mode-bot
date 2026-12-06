@@ -295,9 +295,9 @@
             "work:朔望月:赤潮之上"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1578995683292352566",
+          "thread_id": "1578995683292352566",
           "error": null
         },
         {
