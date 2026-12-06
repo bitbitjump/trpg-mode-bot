@@ -187,6 +187,19 @@
       "shared_at": "2026-12-05T05:05:24.671316Z",
       "message_id": "1578638400825598105",
       "thread_id": "1578638400825598105"
+    },
+    {
+      "stable_id": "booth:1213335",
+      "keys": [
+        "id:booth:1213335",
+        "url:https://booth.pm/ja/items/1213335"
+      ],
+      "title_original": "【CoCシナリオ】アンチテェゼ・ポジション",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1213335",
+      "shared_at": "2026-12-06T04:45:02.671956Z",
+      "message_id": "1578995660890579045",
+      "thread_id": "1578995660890579045"
     }
   ]
 }
