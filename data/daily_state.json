@@ -249,6 +249,89 @@
           "error": null
         }
       ]
+    },
+    "2026-12-06": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:1213335",
+          "title": "【CoCシナリオ】アンチテェゼ・ポジション",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1213335",
+          "keys": [
+            "id:booth:1213335",
+            "url:https://booth.pm/ja/items/1213335"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1136688",
+          "title": "【CoC6版/インセイン】海面下52ヘルツ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1136688",
+          "keys": [
+            "id:booth:1136688",
+            "url:https://booth.pm/ja/items/1136688"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6ae7de248dc8e3a6c9d228ec",
+          "title": "赤潮之上",
+          "author_original": "朔望月",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6ae7de248dc8e3a6c9d228ec",
+          "keys": [
+            "id:dicecho:6ae7de248dc8e3a6c9d228ec",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6ae7de248dc8e3a6c9d228ec",
+            "work:朔望月:赤潮之上"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:607f99ff082ac000286d95ba",
+          "title": "猩红文档",
+          "author_original": "Alan Bligh",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/607f99ff082ac000286d95ba",
+          "keys": [
+            "id:dicecho:607f99ff082ac000286d95ba",
+            "url:https://www.dicecho.com/zh-Hant/scenario/607f99ff082ac000286d95ba",
+            "work:alan bligh:猩红文档"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1712065",
+          "title": "海も枯れるまで  【クトゥルフ神話TRPG】 ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1712065",
+          "keys": [
+            "id:booth:1712065",
+            "url:https://booth.pm/ja/items/1712065"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
