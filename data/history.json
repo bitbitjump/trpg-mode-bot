@@ -200,6 +200,19 @@
       "shared_at": "2026-12-06T04:45:02.671956Z",
       "message_id": "1578995660890579045",
       "thread_id": "1578995660890579045"
+    },
+    {
+      "stable_id": "booth:1136688",
+      "keys": [
+        "id:booth:1136688",
+        "url:https://booth.pm/ja/items/1136688"
+      ],
+      "title_original": "【CoC6版/インセイン】海面下52ヘルツ",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1136688",
+      "shared_at": "2026-12-06T04:45:05.072070Z",
+      "message_id": "1578995673242800149",
+      "thread_id": "1578995673242800149"
     }
   ]
 }
