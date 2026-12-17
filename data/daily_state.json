@@ -332,6 +332,90 @@
           "error": null
         }
       ]
+    },
+    "2026-12-17": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:1175325",
+          "title": "【CoCシナリオ】空の色すら知らない",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1175325",
+          "keys": [
+            "id:booth:1175325",
+            "url:https://booth.pm/ja/items/1175325"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2769462",
+          "title": "【CoCシナリオ】化け猫騒動絡繰り屋敷",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2769462",
+          "keys": [
+            "id:booth:2769462",
+            "url:https://booth.pm/ja/items/2769462"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b1e7a15002b87c88b644dbe",
+          "title": "怀抱秘密的妻子",
+          "author_original": "ねこかぶり本舗",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b1e7a15002b87c88b644dbe",
+          "keys": [
+            "id:dicecho:6b1e7a15002b87c88b644dbe",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b1e7a15002b87c88b644dbe",
+            "work:ねこかぶり本舗:怀抱秘密的妻子"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6007fcc8bb660b024e511714",
+          "title": "追书人",
+          "author_original": "John Sullivan",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e511714",
+          "keys": [
+            "id:dicecho:6007fcc8bb660b024e511714",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e511714",
+            "work:john sullivan:追书人"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b21562e7a3bdfad4b4ef533",
+          "title": "夏末残响",
+          "author_original": "kuro",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b21562e7a3bdfad4b4ef533",
+          "keys": [
+            "id:dicecho:6b21562e7a3bdfad4b4ef533",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b21562e7a3bdfad4b4ef533",
+            "work:kuro:夏末残响"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
