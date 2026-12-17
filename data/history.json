@@ -281,6 +281,20 @@
       "shared_at": "2026-12-17T10:19:53.210234Z",
       "message_id": "1583066193923678373",
       "thread_id": "1583066193923678373"
+    },
+    {
+      "stable_id": "dicecho:6b21562e7a3bdfad4b4ef533",
+      "keys": [
+        "id:dicecho:6b21562e7a3bdfad4b4ef533",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6b21562e7a3bdfad4b4ef533",
+        "work:kuro:夏末残响"
+      ],
+      "title_original": "夏末残响",
+      "author_original": "kuro",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b21562e7a3bdfad4b4ef533",
+      "shared_at": "2026-12-17T10:19:56.024319Z",
+      "message_id": "1583066206892724225",
+      "thread_id": "1583066206892724225"
     }
   ]
 }
