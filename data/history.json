@@ -227,6 +227,19 @@
       "shared_at": "2026-12-06T04:45:07.495946Z",
       "message_id": "1578995683292352566",
       "thread_id": "1578995683292352566"
+    },
+    {
+      "stable_id": "booth:1175325",
+      "keys": [
+        "id:booth:1175325",
+        "url:https://booth.pm/ja/items/1175325"
+      ],
+      "title_original": "【CoCシナリオ】空の色すら知らない",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1175325",
+      "shared_at": "2026-12-17T10:19:45.039752Z",
+      "message_id": "1583066161346510979",
+      "thread_id": "1583066161346510979"
     }
   ]
 }
