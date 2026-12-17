@@ -70,3 +70,12 @@ jobs:
           path: artifacts/preview.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Preserve delivery state for recovery
+        if: failure() && (github.event_name == 'schedule' || inputs.mode == 'publish')
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: trpg-state-recovery
+          path: |
+            data/history.json
+            data/daily_state.json
+          retention-days: 30

@@ -95,6 +95,23 @@ def test_bot_credentials_fail_closed():
         DiscordForumBot("secret-token", "not-a-channel", DiscordConfig())
 
 
+@pytest.mark.parametrize("body", [b"not json", b"{}", b'{"id":"thread"}', b"null"])
+def test_success_without_delivery_ids_remains_uncertain(body, scenario_factory):
+    posts = []
+
+    def handler(request):
+        if request.method == "GET":
+            return forum_response()
+        posts.append(request)
+        return httpx.Response(201, content=body)
+
+    sender = DiscordForumBot("token", CHANNEL_ID, DiscordConfig(),
+                             httpx.Client(transport=httpx.MockTransport(handler)))
+    with pytest.raises(AmbiguousDiscordError):
+        sender.publish(scenario_factory(1))
+    assert len(posts) == 1
+
+
 def make_sender(response, config=None):
     return DiscordForumBot("secret-token", CHANNEL_ID, config or DiscordConfig(),
                            httpx.Client(transport=httpx.MockTransport(lambda request: response)))

@@ -203,7 +203,7 @@ class DiscordForumBot:
                     headers={"Authorization": f"Bot {self.bot_token}"},
                     json=payload,
                 )
-            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+            except httpx.RequestError as exc:
                 raise AmbiguousDiscordError(
                     "Discord 回應中斷，訊息可能已送達；請人工核對後 reconcile"
                 ) from exc
@@ -220,10 +220,13 @@ class DiscordForumBot:
                     f"Discord 伺服器錯誤（HTTP {response.status_code}），禁止盲目重送"
                 )
             response.raise_for_status()
-            data = response.json()
-            thread_id = str(data.get("id", ""))
-            message_id = str((data.get("message") or {}).get("id", ""))
+            try:
+                data = response.json()
+                thread_id = str(data.get("id") or "")
+                message_id = str((data.get("message") or {}).get("id") or "")
+            except (ValueError, AttributeError, TypeError) as exc:
+                raise AmbiguousDiscordError("Discord 成功回應無法解析，禁止盲目重送") from exc
             if not message_id or not thread_id:
-                raise DiscordError("Discord 回應缺少 message id 或 forum thread id")
+                raise AmbiguousDiscordError("Discord 回應缺少 message id 或 forum thread id，禁止盲目重送")
             return PublishResult(message_id=message_id, thread_id=thread_id)
         raise DiscordError("Discord rate limit 重試次數已用盡")

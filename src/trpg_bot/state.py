@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -103,10 +104,8 @@ class StateStore:
         return keys
 
     def prepare_day(self, day: date, items: list[Scenario]) -> DailyRecord:
+        self.assert_resolved()
         document = self.daily()
-        if any(item.status in {"pending", "uncertain"}
-               for record in document.dates.values() for item in record.items):
-            raise StateError("存在尚未確認送達的 pending/uncertain 項目，跨日也必須先 reconcile")
         key = day.isoformat()
         existing = document.dates.get(key)
         if existing:
@@ -148,6 +147,18 @@ class StateStore:
         document.dates[key] = record
         _atomic_write(self.daily_path, document)
         return record
+
+    def assert_resolved(self) -> None:
+        unresolved = [
+            f"{day} {item.stable_id}（{item.title}，{item.status}）"
+            for day, record in self.daily().dates.items()
+            for item in record.items if item.status in {"pending", "uncertain"}
+        ]
+        if unresolved:
+            raise StateError(
+                "存在尚未確認送達的項目，跨日也必須先 reconcile；禁止自動重送："
+                + "；".join(unresolved)
+            )
 
     def set_status(
         self,
@@ -240,26 +251,56 @@ class GitStatePersistence:
     def __init__(self, repository: Path) -> None:
         self.repository = repository
 
-    def commit_and_push(self, message: str) -> None:
-        commands = [
-            ["git", "add", "data/history.json", "data/daily_state.json"],
-            ["git", "commit", "-m", message],
-            ["git", "push"],
-        ]
-        for command in commands:
-            process = subprocess.run(
-                command,
+    def _git(self, *args: str) -> subprocess.CompletedProcess[str]:
+        try:
+            return subprocess.run(
+                ["git", *args],
                 cwd=self.repository,
                 text=True,
                 capture_output=True,
                 check=False,
+                timeout=120,
             )
-            if command[1] == "commit" and process.returncode != 0 and "nothing to commit" in (
-                process.stdout + process.stderr
-            ).casefold():
-                continue
-            if process.returncode != 0:
-                raise StateError(
-                    f"狀態無法持久化（{' '.join(command)}）："
-                    f"{(process.stderr or process.stdout).strip()}"
-                )
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess(["git", *args], 124, "", "Git 指令逾時")
+
+    def _checked(self, *args: str) -> str:
+        process = self._git(*args)
+        if process.returncode:
+            raise StateError(
+                f"狀態無法持久化（git {args[0]}）："
+                f"{(process.stderr or process.stdout).strip()}"
+            )
+        return process.stdout.strip()
+
+    def commit_and_push(self, message: str) -> None:
+        self._checked("add", "data/history.json", "data/daily_state.json")
+        # A clean index needs no commit, but the existing HEAD still needs to be durable.
+        changed = self._git("diff", "--cached", "--quiet")
+        if changed.returncode == 1:
+            self._checked("commit", "-m", message)
+        elif changed.returncode != 0:
+            raise StateError("無法檢查待保存的 Git 狀態")
+        checkpoint = self._checked("rev-parse", "HEAD")
+        branch = self._checked("symbolic-ref", "--short", "HEAD")
+        ref = f"refs/heads/{branch}"
+        last_error = ""
+        for attempt in range(3):
+            pushed = self._git("push", "origin", f"HEAD:{ref}")
+            if pushed.returncode == 0:
+                return
+            last_error = (pushed.stderr or pushed.stdout).strip()
+            # A rejected/timeout response can arrive AFTER GitHub accepted the commit.
+            # Check the server before retrying; never replay the Discord request.
+            fetched = self._git("fetch", "--no-tags", "origin", ref)
+            if fetched.returncode == 0:
+                if self._git("merge-base", "--is-ancestor", checkpoint, "FETCH_HEAD").returncode == 0:
+                    return
+                if self._git("merge-base", "--is-ancestor", "FETCH_HEAD", checkpoint).returncode != 0:
+                    raise StateError(
+                        "遠端分支已有其他變更，停止發布；不自動合併或覆寫去重狀態。"
+                        f"本機狀態 commit：{checkpoint}"
+                    )
+            if attempt < 2:
+                time.sleep(2 ** (attempt + 1))
+        raise StateError(f"狀態推送及遠端核對失敗，停止發布：{last_error}")

@@ -144,6 +144,12 @@ python -m trpg_bot reconcile --date 2026-12-02 --stable-id itch:ID --not-deliver
 
 檢查 JSON 後提交並推送狀態。已送達的 reconcile 會同步加入永久歷史。
 
+狀態推送失敗時，程式會先讀回遠端 commit，確認 GitHub 是否其實已接受，再有限次重試（最多三次推送）。若遠端已有分歧則停止，不自動合併或覆寫去重狀態。這些重試只保存狀態，不會重送 Discord 請求。
+
+HTTP 4xx 明確拒絕的貼文記為 `failed`；逾時、5xx 或成功回應缺少貼文 ID 則保留 `uncertain`，必須核對後才能繼續。正式發布遇到未解決項目，會在抓取來源及翻譯前停止，並在 Actions 摘要列出日期與劇本 ID。失敗執行另外保存 `trpg-state-recovery` artifact（30 天），供核對尚未推送的狀態與貼文 ID；不可直接以 artifact 覆蓋較新的永久紀錄。
+
+2026-12-17 修復紀錄：12/6 的 GitHub 推送回報失敗，但遠端已保存 pending commit `a32005b`，造成後續每日排程被安全鎖擋住。[該次執行日誌](https://github.com/bitbitjump/trpg-mode-bot/actions/runs/47609482901)確認程式在 Discord POST 前退出，因此將該筆待發項目標記為未送達；既有 17 篇成功貼文與永久去重紀錄保留。
+
 ## 每日 08:00（已啟用）
 
 `.github/workflows/daily.yml` 已設定以下雲端排程，並保留手動 dry-run／publish／inspect-discord：

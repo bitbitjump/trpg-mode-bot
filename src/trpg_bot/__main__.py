@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .config import AppConfig, load_config
-from .discord import AmbiguousDiscordError, DiscordForumBot, build_payload
+from .discord import AmbiguousDiscordError, DiscordError, DiscordForumBot, build_payload
 from .pipeline import Pipeline, PipelineReport
 from .models import PriceType
 from .sources import ItchSource
@@ -165,6 +165,7 @@ def publish(
 ) -> int:
     if not config.publishing.enabled:
         raise RuntimeError("config.yaml 的 publishing.enabled 尚未開啟")
+    store.assert_resolved()
     daily_document = store.daily()
     existing = daily_document.dates.get(day.isoformat())
     if existing:
@@ -217,6 +218,11 @@ def publish(
             store.set_status(day, item.stable_id, "uncertain", error=str(exc))
             git.commit_and_push(f"state: mark {item.stable_id} uncertain")
             raise
+        except DiscordError as exc:
+            # A definitive rejection (e.g. HTTP 403) did not create a thread.
+            store.set_status(day, item.stable_id, "failed", error=str(exc))
+            git.commit_and_push(f"state: record {item.stable_id} rejected")
+            raise
         store.set_status(day, item.stable_id, "sent", result=result)
         store.append_history(item, result, datetime.now(UTC))
         git.commit_and_push(f"state: record {item.stable_id} sent")
@@ -242,6 +248,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.publish and args.date:
             raise RuntimeError("--date 僅可用於 dry-run")
+        if args.publish:
+            # Fail before source crawling and translation when recovery is required.
+            store.assert_resolved()
 
         sender = None
         if args.command == "inspect-discord" or args.publish or os.environ.get("DISCORD_BOT_TOKEN"):
@@ -270,6 +279,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2 if report.degraded else 0
     except (RuntimeError, StateError, ValueError) as exc:
         print(f"錯誤：{exc}", file=sys.stderr)
+        if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with Path(summary_path).open("a", encoding="utf-8") as handle:
+                handle.write(f"\n## 發布已停止\n\n{exc}\n\n"
+                             "請核對執行日誌與狀態；可能已送達的項目不可直接重送。\n")
         return 1
 
 

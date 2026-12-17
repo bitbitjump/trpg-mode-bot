@@ -311,10 +311,10 @@
             "work:alan bligh:猩红文档"
           ],
           "is_free": false,
-          "status": "pending",
+          "status": "failed",
           "message_id": null,
           "thread_id": null,
-          "error": null
+          "error": "已核對 Actions run 47609482901：pending 狀態推送失敗即退出，尚未呼叫 Discord POST；確認未送達。"
         },
         {
           "stable_id": "booth:1712065",
