@@ -240,6 +240,19 @@
       "shared_at": "2026-12-17T10:19:45.039752Z",
       "message_id": "1583066161346510979",
       "thread_id": "1583066161346510979"
+    },
+    {
+      "stable_id": "booth:2769462",
+      "keys": [
+        "id:booth:2769462",
+        "url:https://booth.pm/ja/items/2769462"
+      ],
+      "title_original": "【CoCシナリオ】化け猫騒動絡繰り屋敷",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2769462",
+      "shared_at": "2026-12-17T10:19:47.606536Z",
+      "message_id": "1583066172293652633",
+      "thread_id": "1583066172293652633"
     }
   ]
 }
