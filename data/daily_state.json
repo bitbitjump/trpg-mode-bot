@@ -394,9 +394,9 @@
             "work:john sullivan:追书人"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1583066193923678373",
+          "thread_id": "1583066193923678373",
           "error": null
         },
         {

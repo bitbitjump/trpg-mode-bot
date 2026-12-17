@@ -267,6 +267,20 @@
       "shared_at": "2026-12-17T10:19:50.046135Z",
       "message_id": "1583066182666424322",
       "thread_id": "1583066182666424322"
+    },
+    {
+      "stable_id": "dicecho:6007fcc8bb660b024e511714",
+      "keys": [
+        "id:dicecho:6007fcc8bb660b024e511714",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e511714",
+        "work:john sullivan:追书人"
+      ],
+      "title_original": "追书人",
+      "author_original": "John Sullivan",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e511714",
+      "shared_at": "2026-12-17T10:19:53.210234Z",
+      "message_id": "1583066193923678373",
+      "thread_id": "1583066193923678373"
     }
   ]
 }
