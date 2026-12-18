@@ -416,6 +416,89 @@
           "error": null
         }
       ]
+    },
+    "2026-12-18": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:2164059",
+          "title": "CoCシナリオ『獣のディーヴァ』",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2164059",
+          "keys": [
+            "id:booth:2164059",
+            "url:https://booth.pm/ja/items/2164059"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2235336",
+          "title": "【CoCシナリオ】白々明けに 我が牙と舞え　SPLL:E109043",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2235336",
+          "keys": [
+            "id:booth:2235336",
+            "url:https://booth.pm/ja/items/2235336"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b1f831301f40cd73827de35",
+          "title": "死星",
+          "author_original": "库库鲁扎",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b1f831301f40cd73827de35",
+          "keys": [
+            "id:dicecho:6b1f831301f40cd73827de35",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b1f831301f40cd73827de35",
+            "work:库库鲁扎:死星"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b1e8ff0a535415d8ee0eaa6",
+          "title": "蜉蝣归息",
+          "author_original": "星河苦杏仁茶",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b1e8ff0a535415d8ee0eaa6",
+          "keys": [
+            "id:dicecho:6b1e8ff0a535415d8ee0eaa6",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b1e8ff0a535415d8ee0eaa6",
+            "work:星河苦杏仁茶:蜉蝣归息"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1712065",
+          "title": "海も枯れるまで  【クトゥルフ神話TRPG】 ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1712065",
+          "keys": [
+            "id:booth:1712065",
+            "url:https://booth.pm/ja/items/1712065"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
