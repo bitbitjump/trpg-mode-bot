@@ -295,6 +295,19 @@
       "shared_at": "2026-12-17T10:19:56.024319Z",
       "message_id": "1583066206892724225",
       "thread_id": "1583066206892724225"
+    },
+    {
+      "stable_id": "booth:2164059",
+      "keys": [
+        "id:booth:2164059",
+        "url:https://booth.pm/ja/items/2164059"
+      ],
+      "title_original": "CoCシナリオ『獣のディーヴァ』",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2164059",
+      "shared_at": "2026-12-18T03:04:58.547739Z",
+      "message_id": "1583319134769389729",
+      "thread_id": "1583319134769389729"
     }
   ]
 }
