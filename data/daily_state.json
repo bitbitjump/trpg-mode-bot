@@ -478,9 +478,9 @@
             "work:星河苦杏仁茶:蜉蝣归息"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1583319167304605830",
+          "thread_id": "1583319167304605830",
           "error": null
         },
         {
