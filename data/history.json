@@ -321,6 +321,20 @@
       "shared_at": "2026-12-18T03:05:00.854385Z",
       "message_id": "1583319143715700758",
       "thread_id": "1583319143715700758"
+    },
+    {
+      "stable_id": "dicecho:6b1f831301f40cd73827de35",
+      "keys": [
+        "id:dicecho:6b1f831301f40cd73827de35",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6b1f831301f40cd73827de35",
+        "work:库库鲁扎:死星"
+      ],
+      "title_original": "死星",
+      "author_original": "库库鲁扎",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b1f831301f40cd73827de35",
+      "shared_at": "2026-12-18T03:05:03.557737Z",
+      "message_id": "1583319154587598916",
+      "thread_id": "1583319154587598916"
     }
   ]
 }
