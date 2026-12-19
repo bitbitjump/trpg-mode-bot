@@ -362,6 +362,19 @@
       "shared_at": "2026-12-18T03:05:08.963106Z",
       "message_id": "1583319178574561371",
       "thread_id": "1583319178574561371"
+    },
+    {
+      "stable_id": "booth:893654",
+      "keys": [
+        "id:booth:893654",
+        "url:https://booth.pm/ja/items/893654"
+      ],
+      "title_original": "【CoC6版】夏葬",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/893654",
+      "shared_at": "2026-12-19T03:00:59.566291Z",
+      "message_id": "1583680518753493074",
+      "thread_id": "1583680518753493074"
     }
   ]
 }
