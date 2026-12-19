@@ -416,6 +416,19 @@
       "shared_at": "2026-12-19T03:01:06.373205Z",
       "message_id": "1583680548423995416",
       "thread_id": "1583680548423995416"
+    },
+    {
+      "stable_id": "booth:3900315",
+      "keys": [
+        "id:booth:3900315",
+        "url:https://booth.pm/ja/items/3900315"
+      ],
+      "title_original": "【CoC6版】暑と寒 SPLL:E107996",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3900315",
+      "shared_at": "2026-12-19T03:01:08.746209Z",
+      "message_id": "1583680558150459435",
+      "thread_id": "1583680558150459435"
     }
   ]
 }
