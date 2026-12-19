@@ -499,6 +499,89 @@
           "error": null
         }
       ]
+    },
+    "2026-12-19": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:893654",
+          "title": "【CoC6版】夏葬",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/893654",
+          "keys": [
+            "id:booth:893654",
+            "url:https://booth.pm/ja/items/893654"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3124835",
+          "title": "CoCシナリオ『OPEN』",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3124835",
+          "keys": [
+            "id:booth:3124835",
+            "url:https://booth.pm/ja/items/3124835"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:60cc4ba322ae4f0028c1f427",
+          "title": "雪山密室",
+          "author_original": "Wizard of OZ",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/60cc4ba322ae4f0028c1f427",
+          "keys": [
+            "id:dicecho:60cc4ba322ae4f0028c1f427",
+            "url:https://www.dicecho.com/zh-Hant/scenario/60cc4ba322ae4f0028c1f427",
+            "work:wizard of oz:雪山密室"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b253ed8f5578f44b4d48e50",
+          "title": "苍柏山逸闻",
+          "author_original": "ane-",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b253ed8f5578f44b4d48e50",
+          "keys": [
+            "id:dicecho:6b253ed8f5578f44b4d48e50",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b253ed8f5578f44b4d48e50",
+            "work:ane:苍柏山逸闻"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3900315",
+          "title": "【CoC6版】暑と寒 SPLL:E107996",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3900315",
+          "keys": [
+            "id:booth:3900315",
+            "url:https://booth.pm/ja/items/3900315"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
