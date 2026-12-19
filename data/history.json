@@ -402,6 +402,20 @@
       "shared_at": "2026-12-19T03:01:04.183787Z",
       "message_id": "1583680539225882818",
       "thread_id": "1583680539225882818"
+    },
+    {
+      "stable_id": "dicecho:6b253ed8f5578f44b4d48e50",
+      "keys": [
+        "id:dicecho:6b253ed8f5578f44b4d48e50",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6b253ed8f5578f44b4d48e50",
+        "work:ane:苍柏山逸闻"
+      ],
+      "title_original": "苍柏山逸闻",
+      "author_original": "ane-",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b253ed8f5578f44b4d48e50",
+      "shared_at": "2026-12-19T03:01:06.373205Z",
+      "message_id": "1583680548423995416",
+      "thread_id": "1583680548423995416"
     }
   ]
 }

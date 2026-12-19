@@ -561,9 +561,9 @@
             "work:ane:苍柏山逸闻"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1583680548423995416",
+          "thread_id": "1583680548423995416",
           "error": null
         },
         {
