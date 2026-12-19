@@ -545,9 +545,9 @@
             "work:wizard of oz:雪山密室"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1583680539225882818",
+          "thread_id": "1583680539225882818",
           "error": null
         },
         {

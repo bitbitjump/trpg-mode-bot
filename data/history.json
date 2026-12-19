@@ -388,6 +388,20 @@
       "shared_at": "2026-12-19T03:01:01.895212Z",
       "message_id": "1583680529759469599",
       "thread_id": "1583680529759469599"
+    },
+    {
+      "stable_id": "dicecho:60cc4ba322ae4f0028c1f427",
+      "keys": [
+        "id:dicecho:60cc4ba322ae4f0028c1f427",
+        "url:https://www.dicecho.com/zh-Hant/scenario/60cc4ba322ae4f0028c1f427",
+        "work:wizard of oz:雪山密室"
+      ],
+      "title_original": "雪山密室",
+      "author_original": "Wizard of OZ",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/60cc4ba322ae4f0028c1f427",
+      "shared_at": "2026-12-19T03:01:04.183787Z",
+      "message_id": "1583680539225882818",
+      "thread_id": "1583680539225882818"
     }
   ]
 }
