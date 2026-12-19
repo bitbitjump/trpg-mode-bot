@@ -375,6 +375,19 @@
       "shared_at": "2026-12-19T03:00:59.566291Z",
       "message_id": "1583680518753493074",
       "thread_id": "1583680518753493074"
+    },
+    {
+      "stable_id": "booth:3124835",
+      "keys": [
+        "id:booth:3124835",
+        "url:https://booth.pm/ja/items/3124835"
+      ],
+      "title_original": "CoCシナリオ『OPEN』",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3124835",
+      "shared_at": "2026-12-19T03:01:01.895212Z",
+      "message_id": "1583680529759469599",
+      "thread_id": "1583680529759469599"
     }
   ]
 }
