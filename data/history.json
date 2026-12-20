@@ -442,6 +442,19 @@
       "shared_at": "2026-12-20T02:46:09.019426Z",
       "message_id": "1584039172316987525",
       "thread_id": "1584039172316987525"
+    },
+    {
+      "stable_id": "booth:1005136",
+      "keys": [
+        "id:booth:1005136",
+        "url:https://booth.pm/ja/items/1005136"
+      ],
+      "title_original": "【CoCシナリオ】思牙にも懸ける",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1005136",
+      "shared_at": "2026-12-20T02:46:11.385503Z",
+      "message_id": "1584039182450430086",
+      "thread_id": "1584039182450430086"
     }
   ]
 }
