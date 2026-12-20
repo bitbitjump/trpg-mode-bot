@@ -469,6 +469,19 @@
       "shared_at": "2026-12-20T02:46:13.523743Z",
       "message_id": "1584039191870709781",
       "thread_id": "1584039191870709781"
+    },
+    {
+      "stable_id": "booth:3296842",
+      "keys": [
+        "id:booth:3296842",
+        "url:https://booth.pm/ja/items/3296842"
+      ],
+      "title_original": "【CoCシナリオ】伽圉",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3296842",
+      "shared_at": "2026-12-20T02:46:15.743619Z",
+      "message_id": "1584039200993316876",
+      "thread_id": "1584039200993316876"
     }
   ]
 }
