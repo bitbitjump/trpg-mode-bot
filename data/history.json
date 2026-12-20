@@ -429,6 +429,19 @@
       "shared_at": "2026-12-19T03:01:08.746209Z",
       "message_id": "1583680558150459435",
       "thread_id": "1583680558150459435"
+    },
+    {
+      "stable_id": "booth:2499056",
+      "keys": [
+        "id:booth:2499056",
+        "url:https://booth.pm/ja/items/2499056"
+      ],
+      "title_original": "cocシナリオ「COLOR AUTHORIZE」",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2499056",
+      "shared_at": "2026-12-20T02:46:09.019426Z",
+      "message_id": "1584039172316987525",
+      "thread_id": "1584039172316987525"
     }
   ]
 }
