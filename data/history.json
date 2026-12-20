@@ -455,6 +455,20 @@
       "shared_at": "2026-12-20T02:46:11.385503Z",
       "message_id": "1584039182450430086",
       "thread_id": "1584039182450430086"
+    },
+    {
+      "stable_id": "dicecho:607f44aa082ac000286d953c",
+      "keys": [
+        "id:dicecho:607f44aa082ac000286d953c",
+        "url:https://www.dicecho.com/zh-Hant/scenario/607f44aa082ac000286d953c",
+        "work:alan bligh:死光"
+      ],
+      "title_original": "死光",
+      "author_original": "Alan Bligh",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/607f44aa082ac000286d953c",
+      "shared_at": "2026-12-20T02:46:13.523743Z",
+      "message_id": "1584039191870709781",
+      "thread_id": "1584039191870709781"
     }
   ]
 }

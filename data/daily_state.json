@@ -628,9 +628,9 @@
             "work:alan bligh:死光"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1584039191870709781",
+          "thread_id": "1584039191870709781",
           "error": null
         },
         {
