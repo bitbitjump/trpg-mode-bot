@@ -582,6 +582,88 @@
           "error": null
         }
       ]
+    },
+    "2026-12-20": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:2499056",
+          "title": "cocシナリオ「COLOR AUTHORIZE」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2499056",
+          "keys": [
+            "id:booth:2499056",
+            "url:https://booth.pm/ja/items/2499056"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1005136",
+          "title": "【CoCシナリオ】思牙にも懸ける",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1005136",
+          "keys": [
+            "id:booth:1005136",
+            "url:https://booth.pm/ja/items/1005136"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:607f44aa082ac000286d953c",
+          "title": "死光",
+          "author_original": "Alan Bligh",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/607f44aa082ac000286d953c",
+          "keys": [
+            "id:dicecho:607f44aa082ac000286d953c",
+            "url:https://www.dicecho.com/zh-Hant/scenario/607f44aa082ac000286d953c",
+            "work:alan bligh:死光"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3296842",
+          "title": "【CoCシナリオ】伽圉",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3296842",
+          "keys": [
+            "id:booth:3296842",
+            "url:https://booth.pm/ja/items/3296842"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2823582",
+          "title": "【CoCシナリオ6版】「問:死の定義を教えてください」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2823582",
+          "keys": [
+            "id:booth:2823582",
+            "url:https://booth.pm/ja/items/2823582"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
