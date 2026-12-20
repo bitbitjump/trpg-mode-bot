@@ -482,6 +482,19 @@
       "shared_at": "2026-12-20T02:46:15.743619Z",
       "message_id": "1584039200993316876",
       "thread_id": "1584039200993316876"
+    },
+    {
+      "stable_id": "booth:2823582",
+      "keys": [
+        "id:booth:2823582",
+        "url:https://booth.pm/ja/items/2823582"
+      ],
+      "title_original": "【CoCシナリオ6版】「問:死の定義を教えてください」",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2823582",
+      "shared_at": "2026-12-20T02:46:17.867108Z",
+      "message_id": "1584039209755476162",
+      "thread_id": "1584039209755476162"
     }
   ]
 }

@@ -658,9 +658,9 @@
             "url:https://booth.pm/ja/items/2823582"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1584039209755476162",
+          "thread_id": "1584039209755476162",
           "error": null
         }
       ]
