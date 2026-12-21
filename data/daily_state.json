@@ -664,6 +664,88 @@
           "error": null
         }
       ]
+    },
+    "2026-12-21": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:2362425",
+          "title": "【CoC】クリィムソォダ【クトゥルフと帝国】",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2362425",
+          "keys": [
+            "id:booth:2362425",
+            "url:https://booth.pm/ja/items/2362425"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1715120",
+          "title": "【非公開】CoCロシアンマフィアシナリオ「狼を養うは脚」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1715120",
+          "keys": [
+            "id:booth:1715120",
+            "url:https://booth.pm/ja/items/1715120"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6a892c0db306d5f67b5ccbf0",
+          "title": "鱼！鱼！鱼！hî-hî-hî  ",
+          "author_original": "莫妮卡博士的魔鬼欲望机器",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6a892c0db306d5f67b5ccbf0",
+          "keys": [
+            "id:dicecho:6a892c0db306d5f67b5ccbf0",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6a892c0db306d5f67b5ccbf0",
+            "work:莫妮卡博士的魔鬼欲望机器:鱼 鱼 鱼 hî hî hî"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3083345",
+          "title": "【CoC6】お、捨てKPCだ。可哀想に…（中文版追加）",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3083345",
+          "keys": [
+            "id:booth:3083345",
+            "url:https://booth.pm/ja/items/3083345"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2249739",
+          "title": "CoCシナリオ「エンジェル・デビル・インプロパー」※240429更新",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2249739",
+          "keys": [
+            "id:booth:2249739",
+            "url:https://booth.pm/ja/items/2249739"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
