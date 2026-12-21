@@ -521,6 +521,20 @@
       "shared_at": "2026-12-21T03:03:21.684753Z",
       "message_id": "1584405892118347848",
       "thread_id": "1584405892118347848"
+    },
+    {
+      "stable_id": "dicecho:6a892c0db306d5f67b5ccbf0",
+      "keys": [
+        "id:dicecho:6a892c0db306d5f67b5ccbf0",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6a892c0db306d5f67b5ccbf0",
+        "work:莫妮卡博士的魔鬼欲望机器:鱼 鱼 鱼 hî hî hî"
+      ],
+      "title_original": "鱼！鱼！鱼！hî-hî-hî  ",
+      "author_original": "莫妮卡博士的魔鬼欲望机器",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6a892c0db306d5f67b5ccbf0",
+      "shared_at": "2026-12-21T03:03:24.293721Z",
+      "message_id": "1584405902759567482",
+      "thread_id": "1584405902759567482"
     }
   ]
 }

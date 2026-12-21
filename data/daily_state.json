@@ -710,9 +710,9 @@
             "work:莫妮卡博士的魔鬼欲望机器:鱼 鱼 鱼 hî hî hî"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1584405902759567482",
+          "thread_id": "1584405902759567482",
           "error": null
         },
         {
