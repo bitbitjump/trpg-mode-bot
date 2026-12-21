@@ -535,6 +535,19 @@
       "shared_at": "2026-12-21T03:03:24.293721Z",
       "message_id": "1584405902759567482",
       "thread_id": "1584405902759567482"
+    },
+    {
+      "stable_id": "booth:3083345",
+      "keys": [
+        "id:booth:3083345",
+        "url:https://booth.pm/ja/items/3083345"
+      ],
+      "title_original": "【CoC6】お、捨てKPCだ。可哀想に…（中文版追加）",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3083345",
+      "shared_at": "2026-12-21T03:03:27.493094Z",
+      "message_id": "1584405914935369760",
+      "thread_id": "1584405914935369760"
     }
   ]
 }
