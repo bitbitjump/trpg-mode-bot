@@ -587,6 +587,19 @@
       "shared_at": "2026-12-22T04:48:42.639542Z",
       "message_id": "1584794792158699531",
       "thread_id": "1584794792158699531"
+    },
+    {
+      "stable_id": "booth:2117487",
+      "keys": [
+        "id:booth:2117487",
+        "url:https://booth.pm/ja/items/2117487"
+      ],
+      "title_original": "CoCTRPG 「塔葬の国」",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2117487",
+      "shared_at": "2026-12-22T04:48:45.512350Z",
+      "message_id": "1584794804129239071",
+      "thread_id": "1584794804129239071"
     }
   ]
 }
