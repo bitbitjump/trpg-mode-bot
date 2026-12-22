@@ -746,6 +746,87 @@
           "error": null
         }
       ]
+    },
+    "2026-12-22": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:2485520",
+          "title": "【非公開】CoCロシアンマフィアシナリオ「狼は森を見る」「然して、狼ならば吠えろ」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2485520",
+          "keys": [
+            "id:booth:2485520",
+            "url:https://booth.pm/ja/items/2485520"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1484688",
+          "title": "心願は清夏に【CoC】",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1484688",
+          "keys": [
+            "id:booth:1484688",
+            "url:https://booth.pm/ja/items/1484688"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2117487",
+          "title": "CoCTRPG 「塔葬の国」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2117487",
+          "keys": [
+            "id:booth:2117487",
+            "url:https://booth.pm/ja/items/2117487"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3077189",
+          "title": "CoCシナリオ「確信的イナモラメント」中文翻訳付属",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3077189",
+          "keys": [
+            "id:booth:3077189",
+            "url:https://booth.pm/ja/items/3077189"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2231728",
+          "title": "CoCタイマンキャンペーン 「久遠の呼び声」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2231728",
+          "keys": [
+            "id:booth:2231728",
+            "url:https://booth.pm/ja/items/2231728"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
