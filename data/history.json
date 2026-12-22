@@ -574,6 +574,19 @@
       "shared_at": "2026-12-22T04:48:39.804216Z",
       "message_id": "1584794779244568689",
       "thread_id": "1584794779244568689"
+    },
+    {
+      "stable_id": "booth:1484688",
+      "keys": [
+        "id:booth:1484688",
+        "url:https://booth.pm/ja/items/1484688"
+      ],
+      "title_original": "心願は清夏に【CoC】",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1484688",
+      "shared_at": "2026-12-22T04:48:42.639542Z",
+      "message_id": "1584794792158699531",
+      "thread_id": "1584794792158699531"
     }
   ]
 }
