@@ -827,6 +827,88 @@
           "error": null
         }
       ]
+    },
+    "2026-12-23": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:5028236",
+          "title": "【CoC6版】「　シアワセ　」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/5028236",
+          "keys": [
+            "id:booth:5028236",
+            "url:https://booth.pm/ja/items/5028236"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:572522",
+          "title": "クトゥルフ神話TRPG     「汝の名は」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/572522",
+          "keys": [
+            "id:booth:572522",
+            "url:https://booth.pm/ja/items/572522"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b2a4cf719bb5eab96113e56",
+          "title": "三粒药",
+          "author_original": "糯米MISAO 糯米八块钱一斤",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b2a4cf719bb5eab96113e56",
+          "keys": [
+            "id:dicecho:6b2a4cf719bb5eab96113e56",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b2a4cf719bb5eab96113e56",
+            "work:糯米misao 糯米八块钱一斤:三粒药"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3403034",
+          "title": "CoCシナリオ『Paranormal Crime』",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3403034",
+          "keys": [
+            "id:booth:3403034",
+            "url:https://booth.pm/ja/items/3403034"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3366133",
+          "title": "クトゥルフ神話TRPGシナリオ【DOGMA】",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3366133",
+          "keys": [
+            "id:booth:3366133",
+            "url:https://booth.pm/ja/items/3366133"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
