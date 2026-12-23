@@ -652,6 +652,20 @@
       "shared_at": "2026-12-23T03:58:15.629276Z",
       "message_id": "1585144483522023466",
       "thread_id": "1585144483522023466"
+    },
+    {
+      "stable_id": "dicecho:6b2a4cf719bb5eab96113e56",
+      "keys": [
+        "id:dicecho:6b2a4cf719bb5eab96113e56",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6b2a4cf719bb5eab96113e56",
+        "work:糯米misao 糯米八块钱一斤:三粒药"
+      ],
+      "title_original": "三粒药",
+      "author_original": "糯米MISAO 糯米八块钱一斤",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b2a4cf719bb5eab96113e56",
+      "shared_at": "2026-12-23T03:58:17.993662Z",
+      "message_id": "1585144493609586689",
+      "thread_id": "1585144493609586689"
     }
   ]
 }

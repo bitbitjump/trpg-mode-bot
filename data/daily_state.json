@@ -873,9 +873,9 @@
             "work:糯米misao 糯米八块钱一斤:三粒药"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1585144493609586689",
+          "thread_id": "1585144493609586689",
           "error": null
         },
         {
