@@ -666,6 +666,19 @@
       "shared_at": "2026-12-23T03:58:17.993662Z",
       "message_id": "1585144493609586689",
       "thread_id": "1585144493609586689"
+    },
+    {
+      "stable_id": "booth:3403034",
+      "keys": [
+        "id:booth:3403034",
+        "url:https://booth.pm/ja/items/3403034"
+      ],
+      "title_original": "CoCシナリオ『Paranormal Crime』",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3403034",
+      "shared_at": "2026-12-23T03:58:21.146668Z",
+      "message_id": "1585144503591768296",
+      "thread_id": "1585144503591768296"
     }
   ]
 }
