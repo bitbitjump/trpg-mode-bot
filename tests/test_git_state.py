@@ -113,3 +113,32 @@ def test_git_timeout_is_reported_as_failure(tmp_path, monkeypatch):
     result = GitStatePersistence(tmp_path)._git("push")
     assert result.returncode == 124
 
+
+@pytest.mark.parametrize("state_changed", [True, False])
+def test_lost_ack_does_not_accept_newer_remote_delivery_state(repository, monkeypatch, state_changed):
+    persistence, work, remote = repository
+    original = persistence._git
+
+    def concurrent_write(*args):
+        result = original(*args)
+        if args[0] == "push" and result.returncode == 0:
+            other = work.parent / "newer"
+            git(work.parent, "clone", str(remote), str(other))
+            git(other, "config", "user.name", "Other")
+            git(other, "config", "user.email", "other@example.com")
+            target = other / ("data/daily_state.json" if state_changed else "README.md")
+            target.write_text('{"newer":true}\n')
+            git(other, "add", str(target))
+            git(other, "commit", "-m", "new remote change")
+            git(other, "push")
+            return subprocess.CompletedProcess(args, 1, "", "acknowledgement lost")
+        return result
+
+    monkeypatch.setattr(persistence, "_git", concurrent_write)
+    if state_changed:
+        with pytest.raises(StateError, match="遠端去重狀態已變更"):
+            persistence.commit_and_push("pending")
+    else:
+        persistence.commit_and_push("pending")
+    assert git(remote, "rev-list", "--count", "main") == "3"
+

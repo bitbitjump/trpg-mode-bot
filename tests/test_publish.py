@@ -166,3 +166,99 @@ def test_same_day_resume_respects_total_system_and_paid_limits(tmp_path, monkeyp
     assert any(item.system == "D&D" for item in calls)
     assert publish(report, config, store, day, Sender()) == 0
     assert len(calls) == 2
+
+
+@pytest.fixture
+def publishing_context(tmp_path, monkeypatch):
+    history, daily = tmp_path / "history.json", tmp_path / "daily.json"
+    history.write_text('{"schema_version":1,"items":[]}')
+    daily.write_text('{"schema_version":1,"dates":{}}')
+    monkeypatch.setattr("trpg_bot.__main__.GitStatePersistence.commit_and_push", lambda *args: None)
+    config = load_config()
+    config.max_per_system = None
+    return StateStore(history, daily), config
+
+
+def test_publish_rechecks_history_aliases_and_duplicate_candidates(publishing_context, scenario_factory):
+    from datetime import UTC, datetime
+
+    store, config = publishing_context
+    old = scenario_factory(1)
+    store.append_history(old, PublishResult(message_id="old-m", thread_id="old-t"), datetime.now(UTC))
+    alias = scenario_factory(2)
+    alias.alternate_urls = [old.canonical_url]
+    first, second = scenario_factory(3, free=True), scenario_factory(4, free=True)
+    duplicate = scenario_factory(5, free=True)
+    duplicate.canonical_url = first.canonical_url
+    calls = []
+
+    class Sender:
+        def payload(self, item):
+            return {}
+
+        def publish(self, item):
+            calls.append(item.stable_id)
+            return PublishResult(message_id=item.source_id, thread_id=item.source_id)
+
+    report = PipelineReport([alias, first, duplicate, second], 4, 4)
+    assert publish(report, config, store, date(2026, 12, 24), Sender()) == 0
+    assert calls == [first.stable_id, second.stable_id]
+
+
+def test_paid_work_is_not_attempted_before_free_works(publishing_context, scenario_factory):
+    store, config = publishing_context
+    paid = scenario_factory(1)
+    paid.system = "CoC"
+    free = [scenario_factory(i, free=True) for i in (2, 3)]
+    free[0].system, free[1].system = "D&D", "DX3"
+    calls = []
+
+    class Sender:
+        def payload(self, item):
+            return {}
+
+        def publish(self, item):
+            calls.append(item)
+            raise AmbiguousDiscordError("connection lost")
+
+    with pytest.raises(AmbiguousDiscordError):
+        publish(PipelineReport([paid, *free], 3, 3), config, store, date(2026, 12, 24), Sender())
+    assert len(calls) == 1 and calls[0].is_free
+
+
+def test_completed_day_skips_discord_sources_and_translation(tmp_path, monkeypatch, scenario_factory):
+    from datetime import UTC, datetime
+    from trpg_bot.__main__ import main
+
+    config = load_config()
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "data").mkdir()
+    history, daily = tmp_path / "data/history.json", tmp_path / "data/daily_state.json"
+    history.write_text('{"schema_version":1,"items":[]}')
+    daily.write_text('{"schema_version":1,"dates":{}}')
+    store = StateStore(history, daily)
+    day = date(2026, 12, 24)
+    items = [scenario_factory(i, free=True) for i in range(1, 4)]
+    store.prepare_day(day, items)
+    for item in items:
+        store.set_status(day, item.stable_id, "sent", result=PublishResult(message_id=item.source_id, thread_id=item.source_id))
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 24, 12, tzinfo=UTC).astimezone(tz)
+
+    monkeypatch.setattr("trpg_bot.__main__.datetime", Clock)
+    monkeypatch.setattr("trpg_bot.__main__.load_config", lambda path: config)
+    monkeypatch.setattr("trpg_bot.__main__.DiscordForumBot", lambda *args: pytest.fail("No Discord call"))
+    monkeypatch.setattr("trpg_bot.__main__.run_pipeline", lambda *args: pytest.fail("No crawling/translation"))
+    assert main(["--publish"]) == 0
+
+
+def test_conflicting_modes_stop_before_reading_config_or_sending(monkeypatch):
+    from trpg_bot.__main__ import main
+
+    monkeypatch.setattr("trpg_bot.__main__.load_config", lambda path: pytest.fail("No side effects"))
+    with pytest.raises(SystemExit) as error:
+        main(["--dry-run", "--publish"])
+    assert error.value.code == 2

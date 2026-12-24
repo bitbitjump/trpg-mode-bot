@@ -108,44 +108,29 @@ class StateStore:
         self.assert_resolved()
         document = self.daily()
         key = day.isoformat()
+        updates = {
+            item.stable_id: DailyItem(
+                stable_id=item.stable_id, title=item.title_original,
+                author_original=item.author_original, canonical_url=str(item.canonical_url),
+                keys=sorted(scenario_keys(item)), is_free=item.is_free, system=item.system,
+            ) for item in items
+        }
         existing = document.dates.get(key)
         if existing:
-            unresolved = [item for item in existing.items if item.status in {"pending", "uncertain"}]
-            if unresolved:
-                raise StateError("當日存在 pending/uncertain 項目，必須先人工 reconcile")
             known = {item.stable_id for item in existing.items}
-            existing.items.extend(
-                DailyItem(
-                    stable_id=item.stable_id,
-                    title=item.title_original,
-                    author_original=item.author_original,
-                    canonical_url=str(item.canonical_url),
-                    keys=sorted(scenario_keys(item)),
-                    is_free=item.is_free,
-                    system=item.system,
-                )
-                for item in items
-                if item.stable_id not in known
-            )
+            existing.items = [
+                item if item.status == "sent" else updates.get(item.stable_id, item)
+                for item in existing.items
+            ]
+            existing.items.extend(item for stable_id, item in updates.items() if stable_id not in known)
             existing.planned_count = len(existing.items)
             existing.free_count = sum(item.is_free for item in existing.items)
             _atomic_write(self.daily_path, document)
             return existing
         record = DailyRecord(
-            planned_count=len(items),
-            free_count=sum(item.is_free for item in items),
-            items=[
-                DailyItem(
-                    stable_id=item.stable_id,
-                    title=item.title_original,
-                    author_original=item.author_original,
-                    canonical_url=str(item.canonical_url),
-                    keys=sorted(scenario_keys(item)),
-                    is_free=item.is_free,
-                    system=item.system,
-                )
-                for item in items
-            ],
+            planned_count=len(updates),
+            free_count=sum(item.is_free for item in updates.values()),
+            items=list(updates.values()),
         )
         document.dates[key] = record
         _atomic_write(self.daily_path, document)
@@ -179,6 +164,13 @@ class StateStore:
         target = next((item for item in record.items if item.stable_id == stable_id), None)
         if not target:
             raise StateError(f"發布計畫中找不到 {stable_id}")
+        if target.status == "sent" and (
+            status != "sent" or result is None
+            or (result.message_id, result.thread_id) != (target.message_id, target.thread_id)
+        ):
+            raise StateError("已送達紀錄不可撤銷或更換貼文 ID")
+        if status == "sent" and (not result or not result.message_id or not result.thread_id):
+            raise StateError("標記已送達時必須提供 message ID 與 thread ID")
         target.status = status
         target.error = error
         if result:
@@ -215,6 +207,10 @@ class StateStore:
     ) -> None:
         if delivered and (not message_id or not thread_id):
             raise StateError("標記已送達時必須提供 message ID 與 thread ID")
+        # Also protect a delivery saved in history if the daily write was interrupted.
+        confirmed = next((item for item in self.history().items if item.stable_id == stable_id), None)
+        if confirmed and (not delivered or (message_id, thread_id) != (confirmed.message_id, confirmed.thread_id)):
+            raise StateError("永久歷史中已送達的紀錄不可撤銷或更換貼文 ID")
         result = (
             PublishResult(message_id=message_id or "", thread_id=thread_id or "")
             if delivered
@@ -298,7 +294,13 @@ class GitStatePersistence:
             fetched = self._git("fetch", "--no-tags", "origin", ref)
             if fetched.returncode == 0:
                 if self._git("merge-base", "--is-ancestor", checkpoint, "FETCH_HEAD").returncode == 0:
-                    return
+                    same_state = self._git(
+                        "diff", "--quiet", checkpoint, "FETCH_HEAD", "--",
+                        "data/history.json", "data/daily_state.json",
+                    )
+                    if same_state.returncode == 0:
+                        return
+                    raise StateError("遠端去重狀態已變更，停止發布；不可沿用本機舊狀態")
                 if self._git("merge-base", "--is-ancestor", "FETCH_HEAD", checkpoint).returncode != 0:
                     raise StateError(
                         "遠端分支已有其他變更，停止發布；不自動合併或覆寫去重狀態。"

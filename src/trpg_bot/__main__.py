@@ -10,6 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .config import AppConfig, load_config
+from .dedup import deduplicate
 from .discord import AmbiguousDiscordError, DiscordError, DiscordForumBot, build_payload
 from .pipeline import Pipeline, PipelineReport
 from .models import PriceType
@@ -25,8 +26,9 @@ from .translate import GeminiTranslator, IdentityTranslator, NllbTranslator
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description="trpg-mode-bot｜TRPG 每日劇本推薦")
     root.add_argument("--config", default="config.yaml")
-    root.add_argument("--dry-run", action="store_true", help="產生預覽，不發送、不改正式歷史")
-    root.add_argument("--publish", action="store_true", help="正式發布至 Discord 論壇")
+    mode = root.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="產生預覽，不發送、不改正式歷史")
+    mode.add_argument("--publish", action="store_true", help="正式發布至 Discord 論壇")
     root.add_argument("--date", help="dry-run 測試日期（YYYY-MM-DD）")
     sub = root.add_subparsers(dest="command")
     sub.add_parser("validate-sources", help="只驗證真實來源是否可解析")
@@ -191,7 +193,10 @@ def publish(
     )
     sent_ids = {item.stable_id for item in existing.items if item.status == "sent"} if existing else set()
     items_to_send = select_scenarios(
-        [item for item in report.selected if item.stable_id not in sent_ids],
+        deduplicate(
+            [item for item in report.selected if item.stable_id not in sent_ids],
+            store.historical_keys(),
+        ),
         daily_count=remaining, min_free=needed_free,
         max_paid=max(0, config.max_paid - (sent_count - sent_free)),
         preferred_systems=config.preferred_systems, preferred_sources=config.preferred_sources,
@@ -202,6 +207,8 @@ def publish(
     if not items_to_send:
         print("沒有合格的新劇本，今天不發送。")
         return 2
+    # Complete the free quota first, even when a paid work ranks higher by system.
+    items_to_send.sort(key=lambda item: not item.is_free)
     sender = sender or DiscordForumBot(
         os.environ.get("DISCORD_BOT_TOKEN", ""),
         os.environ.get("DISCORD_FORUM_CHANNEL_ID") or config.discord.forum_channel_id,
@@ -255,6 +262,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.publish:
             # Fail before source crawling and translation when recovery is required.
             store.assert_resolved()
+            store.history()
+            day = datetime.now(ZoneInfo(config.timezone)).date()
+            record = store.daily().dates.get(day.isoformat())
+            if record and sum(item.status == "sent" for item in record.items) >= config.daily_count:
+                print("今天已達發布上限，不會抓取來源、翻譯或重複建立貼文。")
+                return 0
 
         sender = None
         if args.command == "inspect-discord" or args.publish or os.environ.get("DISCORD_BOT_TOKEN"):

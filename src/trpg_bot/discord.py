@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import math
 import time
 import unicodedata
 from typing import Any
@@ -91,6 +92,16 @@ def build_payload(item: Scenario, config: DiscordConfig) -> dict[str, Any]:
         "fields": fields,
         "footer": {"text": "資料以來源頁面為準；請支持原作者。"},
     }
+    if any(len(field["name"]) > 256 or len(field["value"]) > 1024 for field in fields):
+        # In particular, never shorten an acquisition URL into a broken link.
+        raise DiscordError("Discord 資訊欄位超過長度限制，停止發送")
+    overhead = len(embed["title"]) + len(embed["footer"]["text"]) + sum(
+        len(field["name"]) + len(field["value"]) for field in fields
+    )
+    budget = min(4096, 6000 - overhead)
+    if budget <= 0:
+        raise DiscordError("Discord 資訊欄位合計超過長度限制，停止發送")
+    embed["description"] = description[:budget]
     if item.image_urls:
         embed["image"] = {"url": str(item.image_urls[0])}
     return {
@@ -208,8 +219,13 @@ class DiscordForumBot:
                     "Discord 回應中斷，訊息可能已送達；請人工核對後 reconcile"
                 ) from exc
             if response.status_code == 429 and attempt < 2:
-                retry_after = float(response.json().get("retry_after", 1))
-                time.sleep(min(max(retry_after, 0), 10))
+                try:
+                    retry_after = float(response.json().get("retry_after", 1))
+                except (ValueError, TypeError, AttributeError) as exc:
+                    raise DiscordError("Discord 速率限制回應格式無效，本次請求未送達") from exc
+                if not math.isfinite(retry_after) or not 0 <= retry_after <= 30:
+                    raise DiscordError("Discord 速率限制等待值無效或超過 30 秒，停止本次發布")
+                time.sleep(retry_after)
                 continue
             if 400 <= response.status_code < 500:
                 raise DiscordError(

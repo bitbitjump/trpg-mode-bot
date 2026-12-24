@@ -152,3 +152,11 @@ def test_untranslated_output_gets_one_quality_retry():
     _, text = translator.translate_scenario("Title", "これは日本語のシナリオです。", "ja")
     assert len(calls) == 2 and text.startswith("這是")
     assert "品質重試" in calls[1]["contents"][0]["parts"][0]["text"]
+
+
+def test_chinese_place_name_does_not_bypass_english_translation():
+    assert detect_language("An investigation scenario for a group of detectives exploring the forgotten temples of 東京.") == "en"
+
+
+def test_chinese_description_with_trpg_terms_stays_chinese():
+    assert detect_language("這是一篇使用 Call of Cthulhu 規則的劇本，調查員將探索一棟荒廢老屋。") == "zh-tw"

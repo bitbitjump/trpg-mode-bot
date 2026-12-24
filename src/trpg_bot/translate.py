@@ -57,7 +57,11 @@ def detect_language(text: str) -> str:
         return "ja"
     if re.search(r"[\uac00-\ud7af]", text):
         return "ko"
-    if re.search(r"[\u3400-\u9fff]", text):
+    # A Chinese proper noun inside an English sentence must not skip translation.
+    prose = re.sub(r"https?://\S+", "", text)
+    han = len(re.findall(r"[\u3400-\u9fff]", prose))
+    latin = len(re.findall(r"[A-Za-z]", prose))
+    if han and han * 2 >= latin:
         converted = OpenCC("s2twp").convert(text)
         return "zh-cn" if converted != text else "zh-tw"
     try:

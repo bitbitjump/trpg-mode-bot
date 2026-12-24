@@ -87,3 +87,53 @@ def test_sent_daily_entry_prevents_duplicates_if_history_write_was_interrupted(t
     assert not store.history().items
     assert f"id:{item.stable_id}" in store.historical_keys()
 
+
+@pytest.mark.parametrize("status", ["planned", "failed"])
+def test_replanned_unsent_work_refreshes_price_and_system(tmp_path, scenario_factory, status):
+    from trpg_bot.models import PriceType
+
+    store, _, _ = make_store(tmp_path)
+    item = scenario_factory(1, free=True)
+    item.system = "CoC"
+    day = date(2026, 12, 24)
+    store.prepare_day(day, [item])
+    if status == "failed":
+        store.set_status(day, item.stable_id, "failed", error="rejected")
+    item.price_type = PriceType.PAID
+    item.system = "DX3"
+    record = store.prepare_day(day, [item])
+    assert len(record.items) == 1
+    assert not record.items[0].is_free
+    assert record.items[0].system == "DX3"
+    assert record.items[0].status == "planned"
+    assert record.items[0].error is None
+    assert record.free_count == 0
+
+
+@pytest.mark.parametrize("delivered", [False, True])
+def test_reconcile_cannot_undo_or_replace_a_confirmed_delivery(tmp_path, scenario_factory, delivered):
+    store, history, daily = make_store(tmp_path)
+    item = scenario_factory(1)
+    day = date(2026, 12, 24)
+    store.prepare_day(day, [item])
+    result = PublishResult(message_id="original-message", thread_id="original-thread")
+    store.set_status(day, item.stable_id, "sent", result=result)
+    store.append_history(item, result, datetime.now(UTC))
+    before = (history.read_bytes(), daily.read_bytes())
+    with pytest.raises(StateError, match="已送達"):
+        store.reconcile(day, item.stable_id, delivered=delivered,
+                         message_id="other-message", thread_id="other-thread")
+    assert (history.read_bytes(), daily.read_bytes()) == before
+
+
+def test_reconcile_same_delivery_is_idempotent(tmp_path, scenario_factory):
+    store, _, _ = make_store(tmp_path)
+    day = date(2026, 12, 24)
+    item = scenario_factory(1)
+    store.prepare_day(day, [item])
+    store.set_status(day, item.stable_id, "uncertain")
+    for _ in range(2):
+        store.reconcile(day, item.stable_id, delivered=True, message_id="m", thread_id="t")
+    assert len(store.history().items) == 1
+    assert store.daily().dates[day.isoformat()].items[0].status == "sent"
+

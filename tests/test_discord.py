@@ -189,3 +189,61 @@ def test_payload_shows_verified_price_and_acquisition_source(scenario_factory):
     assert fields["價格"] == "付費｜JPY 400"
     assert fields["取得／購買"] == str(item.canonical_url)
 
+
+@pytest.mark.parametrize("body", [b"not-json", b"null", b'{"retry_after":"invalid"}',
+                                   b'{"retry_after":-1}', b'{"retry_after":"NaN"}', b'{"retry_after":120}'])
+def test_malformed_or_long_rate_limit_does_not_become_unknown_delivery(body, scenario_factory, monkeypatch):
+    calls = []
+    monkeypatch.setattr("trpg_bot.discord.time.sleep", lambda seconds: pytest.fail("No unsafe delay"))
+
+    def handler(request):
+        if request.method == "GET":
+            return forum_response()
+        calls.append(request)
+        return httpx.Response(429, content=body)
+
+    sender = DiscordForumBot("token", CHANNEL_ID, DiscordConfig(),
+                             httpx.Client(transport=httpx.MockTransport(handler)))
+    with pytest.raises(DiscordError) as error:
+        sender.publish(scenario_factory(1))
+    assert not isinstance(error.value, AmbiguousDiscordError)
+    assert len(calls) == 1
+
+
+def test_rate_limit_wait_is_not_shortened(scenario_factory, monkeypatch):
+    waits, posts = [], []
+    monkeypatch.setattr("trpg_bot.discord.time.sleep", waits.append)
+    def handler(request):
+        if request.method == "GET":
+            return forum_response()
+        posts.append(request)
+        if len(posts) == 1:
+            return httpx.Response(429, json={"retry_after": 20})
+        return httpx.Response(201, json={"id": "t", "message": {"id": "m"}})
+    sender = DiscordForumBot("token", CHANNEL_ID, DiscordConfig(),
+                             httpx.Client(transport=httpx.MockTransport(handler)))
+    assert sender.publish(scenario_factory(1)).thread_id == "t"
+    assert waits == [20]
+    assert len(posts) == 2
+
+
+def test_long_embed_preserves_source_and_price_within_total_limit(scenario_factory):
+    item = scenario_factory(1)
+    item.author_original, item.system = "作" * 1024, "統" * 1024
+    item.description_zh_tw = "介" * 4096
+    item.canonical_url = "https://example.com/" + "x" * 800
+    item.author_social_urls = ["https://example.com/" + "a" * 700]
+    embed = build_payload(item, DiscordConfig())["embeds"][0]
+    total = len(embed["title"]) + len(embed["description"]) + len(embed["footer"]["text"])
+    total += sum(len(field["name"]) + len(field["value"]) for field in embed["fields"])
+    assert total <= 6000
+    assert all(len(field["value"]) <= 1024 for field in embed["fields"])
+    assert next(field["value"] for field in embed["fields"] if field["name"] == "取得／購買") == str(item.canonical_url)
+
+
+def test_source_url_too_long_is_rejected_before_creating_pending_state(scenario_factory):
+    item = scenario_factory(1)
+    item.canonical_url = "https://example.com/" + "x" * 1100
+    with pytest.raises(DiscordError, match="欄位"):
+        build_payload(item, DiscordConfig())
+
