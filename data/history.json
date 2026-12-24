@@ -732,6 +732,19 @@
       "shared_at": "2026-12-24T04:02:05.762760Z",
       "message_id": "1585507836547563625",
       "thread_id": "1585507836547563625"
+    },
+    {
+      "stable_id": "booth:3355017",
+      "keys": [
+        "id:booth:3355017",
+        "url:https://booth.pm/ja/items/3355017"
+      ],
+      "title_original": "【CoCシナリオ】桐と枸櫞",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3355017",
+      "shared_at": "2026-12-24T04:02:08.832588Z",
+      "message_id": "1585507848144687155",
+      "thread_id": "1585507848144687155"
     }
   ]
 }
