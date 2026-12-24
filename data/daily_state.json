@@ -955,9 +955,9 @@
             "work:杯装思维:静谧之水"
           ],
           "is_free": false,
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1585507836547563625",
+          "thread_id": "1585507836547563625",
           "error": null
         },
         {

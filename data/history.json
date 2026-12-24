@@ -718,6 +718,20 @@
       "shared_at": "2026-12-24T04:02:02.801266Z",
       "message_id": "1585507824467837040",
       "thread_id": "1585507824467837040"
+    },
+    {
+      "stable_id": "dicecho:6b2badebe44eada7a662777c",
+      "keys": [
+        "id:dicecho:6b2badebe44eada7a662777c",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6b2badebe44eada7a662777c",
+        "work:杯装思维:静谧之水"
+      ],
+      "title_original": "静谧之水",
+      "author_original": "杯装思维",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b2badebe44eada7a662777c",
+      "shared_at": "2026-12-24T04:02:05.762760Z",
+      "message_id": "1585507836547563625",
+      "thread_id": "1585507836547563625"
     }
   ]
 }
