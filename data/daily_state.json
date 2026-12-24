@@ -909,6 +909,88 @@
           "error": null
         }
       ]
+    },
+    "2026-12-24": {
+      "planned_count": 5,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:5711902",
+          "title": "らいふせれくしょん 【クトゥルフ神話TRPG6版/7版】SPLL:E186028",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/5711902",
+          "keys": [
+            "id:booth:5711902",
+            "url:https://booth.pm/ja/items/5711902"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1706958",
+          "title": "【CoC6版】月下層52ヘルツ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1706958",
+          "keys": [
+            "id:booth:1706958",
+            "url:https://booth.pm/ja/items/1706958"
+          ],
+          "is_free": true,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6b2badebe44eada7a662777c",
+          "title": "静谧之水",
+          "author_original": "杯装思维",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6b2badebe44eada7a662777c",
+          "keys": [
+            "id:dicecho:6b2badebe44eada7a662777c",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6b2badebe44eada7a662777c",
+            "work:杯装思维:静谧之水"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:3355017",
+          "title": "【CoCシナリオ】桐と枸櫞",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3355017",
+          "keys": [
+            "id:booth:3355017",
+            "url:https://booth.pm/ja/items/3355017"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1547540",
+          "title": "まれびとこぞりて【クトゥルフ神話TRPG 6版/7版】",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1547540",
+          "keys": [
+            "id:booth:1547540",
+            "url:https://booth.pm/ja/items/1547540"
+          ],
+          "is_free": false,
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
