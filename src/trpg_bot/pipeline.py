@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from collections import Counter
 
 import httpx
 
@@ -22,6 +23,7 @@ class PipelineReport:
     rejected: list[str] = field(default_factory=list)
     target_count: int = 5
     min_free: int = 2
+    system_counts: dict[str, dict[str, int]] = field(default_factory=dict)
 
     @property
     def degraded(self) -> bool:
@@ -70,9 +72,10 @@ class Pipeline:
             unique,
             daily_count=self.config.daily_count * 3,
             min_free=self.config.min_free,
-            max_paid=self.config.max_paid * 3,
+            max_paid=self.config.daily_count * 3,
             preferred_systems=self.config.preferred_systems,
             preferred_sources=self.config.preferred_sources,
+            max_per_system=(self.config.max_per_system * 3 if self.config.max_per_system else None),
         )
         translated: list[Scenario] = []
         with httpx.Client(timeout=20, follow_redirects=True) as image_client:
@@ -99,6 +102,7 @@ class Pipeline:
             max_paid=self.config.max_paid,
             preferred_systems=self.config.preferred_systems,
             preferred_sources=self.config.preferred_sources,
+            max_per_system=self.config.max_per_system,
         )
         return PipelineReport(
             selected=selected,
@@ -108,4 +112,7 @@ class Pipeline:
             rejected=rejected,
             target_count=self.config.daily_count,
             min_free=self.config.min_free,
+            system_counts={stage: dict(Counter(item.system or "未確認" for item in items))
+                           for stage, items in (("eligible", unique), ("shortlisted", shortlist),
+                                                ("translated", translated), ("selected", selected))},
         )

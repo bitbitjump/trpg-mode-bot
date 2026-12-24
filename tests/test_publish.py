@@ -34,6 +34,7 @@ def test_partial_batch_is_allowed_without_sending_extra_items(tmp_path, monkeypa
     config.publishing.enabled = True
     config.min_free = 2
     config.max_paid = 3
+    config.max_per_system = None
     items = [scenario_factory(i, free=True) for i in range(1, 4)]
     result = publish(PipelineReport(items, 3, 3), config, store, date(2026, 12, 4), Sender())
     assert result == 0
@@ -127,3 +128,41 @@ def test_unresolved_state_blocks_before_source_and_translation(tmp_path, monkeyp
     monkeypatch.setattr("trpg_bot.__main__.load_config", lambda path: config)
     monkeypatch.setattr("trpg_bot.__main__.run_pipeline", lambda *args: pytest.fail("No crawling"))
     assert main(["--publish"]) == 1
+
+
+def test_same_day_resume_respects_total_system_and_paid_limits(tmp_path, monkeypatch, scenario_factory):
+    history, daily = tmp_path / "history.json", tmp_path / "daily.json"
+    history.write_text('{"schema_version":1,"items":[]}')
+    daily.write_text('{"schema_version":1,"dates":{}}')
+    store = StateStore(history, daily)
+    day = date(2026, 12, 24)
+    existing = scenario_factory(1, free=True)
+    existing.system = "CoC"
+    store.prepare_day(day, [existing])
+    store.set_status(day, existing.stable_id, "sent", result=PublishResult(message_id="m", thread_id="t"))
+    assert store.daily().dates[day.isoformat()].items[0].system == "CoC"
+    candidates = [existing] + [scenario_factory(i, free=i < 5) for i in range(2, 7)]
+    for item in candidates[1:]:
+        item.system = "CoC" if int(item.source_id) < 4 else "D&D"
+    calls = []
+
+    class Sender:
+        def payload(self, item):
+            return {}
+
+        def publish(self, item):
+            calls.append(item)
+            return PublishResult(message_id=item.source_id, thread_id=item.source_id)
+
+    monkeypatch.setattr("trpg_bot.__main__.GitStatePersistence.commit_and_push", lambda *args: None)
+    config = load_config()
+    report = PipelineReport(candidates, 6, 6)
+    assert publish(report, config, store, day, Sender()) == 0
+    assert len(calls) == 2
+    sent = [item for item in store.daily().dates[day.isoformat()].items if item.status == "sent"]
+    assert len(sent) == 3
+    assert sum(item.system == "CoC" for item in sent) <= 2
+    assert sum(not item.is_free for item in sent) <= 1
+    assert any(item.system == "D&D" for item in calls)
+    assert publish(report, config, store, day, Sender()) == 0
+    assert len(calls) == 2

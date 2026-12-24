@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -12,6 +13,7 @@ from .config import AppConfig, load_config
 from .discord import AmbiguousDiscordError, DiscordError, DiscordForumBot, build_payload
 from .pipeline import Pipeline, PipelineReport
 from .models import PriceType
+from .ranking import select_scenarios, system_groups
 from .sources import ItchSource
 from .sources.booth import BoothSource
 from .sources.dicecho import DicechoSource
@@ -79,6 +81,7 @@ def write_preview(
             "unknown_price": sum(item.price_type == PriceType.UNKNOWN for item in report.selected),
         },
         "source_errors": report.source_errors,
+        "systems": report.system_counts,
         "rejected": report.rejected,
         "forum_posts": [
             {
@@ -102,6 +105,7 @@ def append_step_summary(report: PipelineReport, preview: Path) -> None:
         f"- 發現候選：{report.discovered}",
         f"- 可確認劇本：{report.enriched}",
         f"- 選取：{len(report.selected)}（免費 {sum(i.is_free for i in report.selected)}）",
+        f"- 系統分布：{json.dumps(report.system_counts.get('selected', {}), ensure_ascii=False)}",
         f"- 預覽檔：`{preview}`",
         f"- 狀態：{'未達配額' if report.degraded else '配額已滿足'}",
     ]
@@ -130,15 +134,15 @@ def validate_sources(config: AppConfig) -> int:
                 continue
             if scenario is not None:
                 scenarios.append(scenario)
-            if len(scenarios) >= 5 and sum(item.is_free for item in scenarios) >= 2:
+            if len(scenarios) >= config.daily_count and sum(item.is_free for item in scenarios) >= config.min_free:
                 break
         free_count = sum(item.is_free for item in scenarios)
-        if len(scenarios) < 5 or free_count < 2:
+        if len(scenarios) < config.daily_count or free_count < config.min_free:
             failures += 1
             detail = enrich_errors[0] if enrich_errors else "候選全被分類或圖片規則排除"
             print(
                 f"[失敗] {source.name}: RSS {len(candidates)} 筆；確認 {len(scenarios)} 本、"
-                f"免費 {free_count} 本，未達 5 本且至少 2 本免費：{detail}",
+                f"免費 {free_count} 本，未達 {config.daily_count} 本且至少 {config.min_free} 本免費：{detail}",
                 file=sys.stderr,
             )
             continue
@@ -181,18 +185,18 @@ def publish(
         print("今天已完成發布，不會重複建立論壇貼文。")
         return 0
     needed_free = max(0, config.min_free - sent_free)
-    free = [item for item in report.selected if item.is_free]
-    rest = [item for item in report.selected if not item.is_free]
-    items_to_send = free[:needed_free]
-    chosen_ids = {item.stable_id for item in items_to_send}
-    items_to_send.extend(
-        item
-        for item in report.selected
-        if item.stable_id not in chosen_ids
-        and len(items_to_send) < remaining
-        and (item.is_free or sum(not chosen.is_free for chosen in items_to_send) < config.max_paid)
+    system_counts = Counter(
+        group for item in (existing.items if existing else []) if item.status == "sent"
+        for group in system_groups(item.system, config.preferred_systems)
     )
-    items_to_send = items_to_send[:remaining]
+    sent_ids = {item.stable_id for item in existing.items if item.status == "sent"} if existing else set()
+    items_to_send = select_scenarios(
+        [item for item in report.selected if item.stable_id not in sent_ids],
+        daily_count=remaining, min_free=needed_free,
+        max_paid=max(0, config.max_paid - (sent_count - sent_free)),
+        preferred_systems=config.preferred_systems, preferred_sources=config.preferred_sources,
+        max_per_system=config.max_per_system, system_counts=system_counts,
+    )
     if sent_free + sum(item.is_free for item in items_to_send) < config.min_free:
         raise RuntimeError("候選不足以滿足免費配額，停止正式發布")
     if not items_to_send:

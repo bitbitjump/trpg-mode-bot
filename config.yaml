@@ -1,7 +1,8 @@
 timezone: Asia/Taipei
-daily_count: 5
+daily_count: 3
 min_free: 2
-max_paid: 3
+max_paid: 1
+max_per_system: 2
 max_candidates: 150
 preferred_systems: ["CoC", "D&D", "DX3", "Cyberpunk", "NC", "Warhammer 40K"]
 preferred_sources: ["dicecho", "booth", "itch"]
@@ -22,6 +23,8 @@ sources:
     search_urls:
       - https://booth.pm/ja/search/CoC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA?max_price=0
       - https://booth.pm/ja/search/CoC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA
+      - https://booth.pm/ja/search/ダブルクロス%20シナリオ?max_price=0
+      - https://booth.pm/ja/search/ネクロニカ%20シナリオ?max_price=0
   itch:
     enabled: true
     timeout_seconds: 20
@@ -38,6 +41,18 @@ sources:
       - url: https://itch.io/physical-games/top-sellers/tag-dungeons-and-dragons/tag-module.xml
         price_type: paid
         ranking: top_sellers_dnd_module
+      - url: https://itch.io/physical-games/free/tag-dungeons-and-dragons.xml
+        price_type: free
+        ranking: popular_free_dnd
+      - url: https://itch.io/physical-games/top-sellers/tag-dungeons-and-dragons.xml
+        price_type: paid
+        ranking: top_sellers_dnd
+      - url: https://itch.io/physical-games/free/tag-cyberpunk/tag-adventure.xml
+        price_type: free
+        ranking: popular_free_cyberpunk_adventure
+      - url: https://itch.io/physical-games/free/tag-warhammer.xml
+        price_type: free
+        ranking: popular_free_warhammer
       - url: https://itch.io/physical-games/free/tag-module.xml
         price_type: free
         ranking: popular_free_module

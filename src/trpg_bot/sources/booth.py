@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from urllib.parse import urlparse
@@ -13,6 +14,20 @@ from ..config import BoothConfig
 from ..models import Candidate, PopularityEvidence, PriceType, Scenario
 from .base import SourceError
 from .itch import USER_AGENT
+
+
+def identify_booth_system(evidence: str) -> str | None:
+    evidence = unicodedata.normalize("NFKC", evidence)
+    patterns = {
+        "CoC": r"(?<![a-z])CoC(?![a-z])|クトゥルフ神話\s*TRPG",
+        "D&D": r"D&D|Dungeons\s*(?:&|and)\s*Dragons|ダンジョンズ&ドラゴンズ",
+        "DX3": r"(?<![a-z0-9])DX3(?:rd)?(?![a-z0-9])|ダブルクロス",
+        "Cyberpunk": r"(?:Cyberpunk|サイバーパンク)\s*(?:RED|2020)",
+        "NC": r"ネクロニカ",
+        "Warhammer 40K": r"(?:Warhammer|ウォーハンマー)\s*(?:40K|40,?000)",
+    }
+    matches = [system for system, pattern in patterns.items() if re.search(pattern, evidence, re.IGNORECASE)]
+    return matches[0] if len(matches) == 1 else None
 
 
 class BoothSource:
@@ -86,7 +101,8 @@ class BoothSource:
         if not isinstance(title, str) or not isinstance(description, str):
             return None
         evidence = title + " " + description
-        if not re.search(r"(?:CoC|クトゥルフ神話\s*TRPG)", evidence, re.IGNORECASE):
+        system = identify_booth_system(evidence)
+        if not system:
             return None
         if "シナリオ" not in evidence:
             return None
@@ -145,7 +161,7 @@ class BoothSource:
             source=self.name, source_id=candidate.source_id,
             canonical_url=str(candidate.canonical_url), title_original=title,
             publisher_original=brand.get("name") if isinstance(brand, dict) else None,
-            author_social_urls=social, system="CoC", language="ja",
+            author_social_urls=social, system=system, language="ja",
             description_original=summary,
             price_type=PriceType.FREE if price == 0 else PriceType.PAID,
             price_amount=price, currency="JPY", price_verified_at=now,

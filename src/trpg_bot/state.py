@@ -42,6 +42,7 @@ class DailyItem(BaseModel):
     canonical_url: str
     keys: list[str]
     is_free: bool
+    system: str | None = None
     status: Literal["planned", "pending", "sent", "failed", "uncertain"] = "planned"
     message_id: str | None = None
     thread_id: str | None = None
@@ -121,6 +122,7 @@ class StateStore:
                     canonical_url=str(item.canonical_url),
                     keys=sorted(scenario_keys(item)),
                     is_free=item.is_free,
+                    system=item.system,
                 )
                 for item in items
                 if item.stable_id not in known
@@ -140,6 +142,7 @@ class StateStore:
                     canonical_url=str(item.canonical_url),
                     keys=sorted(scenario_keys(item)),
                     is_free=item.is_free,
+                    system=item.system,
                 )
                 for item in items
             ],

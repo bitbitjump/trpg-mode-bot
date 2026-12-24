@@ -43,6 +43,7 @@ def test_pipeline_applies_history_translation_and_quota(scenario_factory):
         for i in range(1, 8)
     ]
     config = AppConfig(
+        daily_count=5, max_paid=3,
         require_image=False,
         translation=TranslationConfig(backend="identity"),
         sources=SourcesConfig(
@@ -71,4 +72,33 @@ def test_report_uses_configured_free_quota(scenario_factory):
     assert not report.degraded
     report.min_free = 2
     assert report.degraded
+
+
+def test_coc_cannot_starve_other_systems_before_translation(scenario_factory):
+    scenarios = [scenario_factory(i, free=True) for i in range(1, 31)]
+    for item in scenarios:
+        item.system = "CoC"
+    for number, system in ((31, "D&D"), (32, "DX3")):
+        item = scenario_factory(number, free=True)
+        item.system = system
+        scenarios.append(item)
+    config = AppConfig(
+        daily_count=3, min_free=2, max_paid=1, max_per_system=2,
+        preferred_systems=["CoC", "D&D", "DX3"], require_image=False,
+        sources=SourcesConfig(itch=ItchConfig(enabled=False, feeds=[])),
+    )
+    report = Pipeline(config, [FakeSource(scenarios)], IdentityTranslator(), set()).run()
+    assert {item.system for item in report.selected} == {"CoC", "D&D", "DX3"}
+    assert report.system_counts["shortlisted"]["D&D"] == 1
+    assert report.system_counts["shortlisted"]["DX3"] == 1
+    assert report.system_counts["selected"] == {"CoC": 1, "D&D": 1, "DX3": 1}
+
+
+def test_source_validation_uses_new_daily_quota(monkeypatch, scenario_factory):
+    from trpg_bot.__main__ import validate_sources
+
+    scenarios = [scenario_factory(i, free=i < 3) for i in range(1, 4)]
+    config = AppConfig(sources=SourcesConfig(itch=ItchConfig(enabled=False, feeds=[])))
+    monkeypatch.setattr("trpg_bot.__main__.make_sources", lambda config: [FakeSource(scenarios)])
+    assert validate_sources(config) == 0
 

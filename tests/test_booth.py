@@ -68,3 +68,19 @@ def test_scenario_heading_does_not_match_trailer_file_name():
     item = source.enrich(candidate)
     assert item.description_original.startswith("▼シナリオ詳細")
     assert "トレーラー画像" not in item.description_original
+
+
+@pytest.mark.parametrize("label,expected", [
+    ("ダブルクロス3rd", "DX3"), ("ネクロニカ", "NC"),
+    ("D&D", "D&D"), ("サイバーパンクRED", "Cyberpunk"), ("Warhammer 40,000", "Warhammer 40K"),
+])
+def test_other_supported_system_is_not_forced_to_coc(label, expected):
+    source, candidate = make_source(title=f"{label}シナリオ「テスト」",
+                                     description=f"{label}シナリオ。", summary="舞台：現代。人数：2人。")
+    assert source.enrich(candidate).system == expected
+
+
+def test_generic_cyberpunk_theme_is_not_a_rule_system():
+    source, candidate = make_source(title="サイバーパンク風シナリオ",
+                                     description="サイバーパンク風の舞台", summary="人数：2人")
+    assert source.enrich(candidate) is None

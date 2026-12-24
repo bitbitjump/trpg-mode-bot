@@ -59,9 +59,10 @@ class PublishingConfig(BaseModel):
 
 class AppConfig(BaseModel):
     timezone: str = "Asia/Taipei"
-    daily_count: int = Field(default=5, ge=1, le=10)
+    daily_count: int = Field(default=3, ge=1, le=10)
     min_free: int = Field(default=2, ge=0)
-    max_paid: int = Field(default=3, ge=0)
+    max_paid: int = Field(default=1, ge=0)
+    max_per_system: int | None = Field(default=None, ge=1, le=10)
     max_candidates: int = Field(default=150, ge=5, le=500)
     preferred_systems: list[str] = Field(default_factory=list)
     preferred_sources: list[str] = Field(default_factory=list)
