@@ -705,6 +705,19 @@
       "shared_at": "2026-12-24T04:02:00.018795Z",
       "message_id": "1585507812208017532",
       "thread_id": "1585507812208017532"
+    },
+    {
+      "stable_id": "booth:1706958",
+      "keys": [
+        "id:booth:1706958",
+        "url:https://booth.pm/ja/items/1706958"
+      ],
+      "title_original": "【CoC6版】月下層52ヘルツ",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1706958",
+      "shared_at": "2026-12-24T04:02:02.801266Z",
+      "message_id": "1585507824467837040",
+      "thread_id": "1585507824467837040"
     }
   ]
 }
