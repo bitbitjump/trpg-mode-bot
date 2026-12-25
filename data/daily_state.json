@@ -1099,9 +1099,9 @@
           ],
           "is_free": false,
           "system": "Cairn / D&D / Shadowdark",
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1585866701621305457",
+          "thread_id": "1585866701621305457",
           "error": null
         }
       ]
