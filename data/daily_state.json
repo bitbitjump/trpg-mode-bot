@@ -15,6 +15,7 @@
             "url:https://colmnorrish.itch.io/mountain-underground"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578068756200947753",
           "thread_id": "1578068756200947753",
@@ -30,6 +31,7 @@
             "url:https://tania-herrero.itch.io/ecdysis"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578068769853673634",
           "thread_id": "1578068769853673634",
@@ -45,6 +47,7 @@
             "url:https://norgad.itch.io/dead-weight"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578068783539683359",
           "thread_id": "1578068783539683359",
@@ -60,6 +63,7 @@
             "url:https://geekrampage.itch.io/the-temple-of-anubis-re-boo"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578068797221502997",
           "thread_id": "1578068797221502997",
@@ -75,6 +79,7 @@
             "url:https://xoxarle.itch.io/il-mistero-murakami"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578068822261497987",
           "thread_id": "1578068822261497987",
@@ -96,6 +101,7 @@
             "url:https://booth.pm/ja/items/1036688"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578379948698243173",
           "thread_id": "1578379948698243173",
@@ -111,6 +117,7 @@
             "url:https://booth.pm/ja/items/2042164"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578379960681242747",
           "thread_id": "1578379960681242747",
@@ -127,6 +134,7 @@
             "work:九八恐人中:山中无盈月"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578379972278624460",
           "thread_id": "1578379972278624460",
@@ -143,6 +151,7 @@
             "work:大象的耳朵:日夜行人"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578379984194773048",
           "thread_id": "1578379984194773048",
@@ -159,6 +168,7 @@
             "work:江涔:公若渡河"
           ],
           "is_free": false,
+          "system": null,
           "status": "planned",
           "message_id": null,
           "thread_id": null,
@@ -180,6 +190,7 @@
             "url:https://booth.pm/ja/items/1005235"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578638351634796597",
           "thread_id": "1578638351634796597",
@@ -195,6 +206,7 @@
             "url:https://booth.pm/ja/items/1398022"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578638363479777372",
           "thread_id": "1578638363479777372",
@@ -211,6 +223,7 @@
             "work:江涔:公若渡河"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578638375521489048",
           "thread_id": "1578638375521489048",
@@ -227,6 +240,7 @@
             "work:海產龍:荣光不灭"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578638387622191125",
           "thread_id": "1578638387622191125",
@@ -243,6 +257,7 @@
             "work:875030094 故陵:走阴"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578638400825598105",
           "thread_id": "1578638400825598105",
@@ -264,6 +279,7 @@
             "url:https://booth.pm/ja/items/1213335"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578995660890579045",
           "thread_id": "1578995660890579045",
@@ -279,6 +295,7 @@
             "url:https://booth.pm/ja/items/1136688"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1578995673242800149",
           "thread_id": "1578995673242800149",
@@ -295,6 +312,7 @@
             "work:朔望月:赤潮之上"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1578995683292352566",
           "thread_id": "1578995683292352566",
@@ -311,6 +329,7 @@
             "work:alan bligh:猩红文档"
           ],
           "is_free": false,
+          "system": null,
           "status": "failed",
           "message_id": null,
           "thread_id": null,
@@ -326,6 +345,7 @@
             "url:https://booth.pm/ja/items/1712065"
           ],
           "is_free": false,
+          "system": null,
           "status": "planned",
           "message_id": null,
           "thread_id": null,
@@ -347,6 +367,7 @@
             "url:https://booth.pm/ja/items/1175325"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1583066161346510979",
           "thread_id": "1583066161346510979",
@@ -362,6 +383,7 @@
             "url:https://booth.pm/ja/items/2769462"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1583066172293652633",
           "thread_id": "1583066172293652633",
@@ -378,6 +400,7 @@
             "work:ねこかぶり本舗:怀抱秘密的妻子"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583066182666424322",
           "thread_id": "1583066182666424322",
@@ -394,6 +417,7 @@
             "work:john sullivan:追书人"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583066193923678373",
           "thread_id": "1583066193923678373",
@@ -410,6 +434,7 @@
             "work:kuro:夏末残响"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583066206892724225",
           "thread_id": "1583066206892724225",
@@ -431,6 +456,7 @@
             "url:https://booth.pm/ja/items/2164059"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1583319134769389729",
           "thread_id": "1583319134769389729",
@@ -446,6 +472,7 @@
             "url:https://booth.pm/ja/items/2235336"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1583319143715700758",
           "thread_id": "1583319143715700758",
@@ -462,6 +489,7 @@
             "work:库库鲁扎:死星"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583319154587598916",
           "thread_id": "1583319154587598916",
@@ -478,6 +506,7 @@
             "work:星河苦杏仁茶:蜉蝣归息"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583319167304605830",
           "thread_id": "1583319167304605830",
@@ -493,6 +522,7 @@
             "url:https://booth.pm/ja/items/1712065"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583319178574561371",
           "thread_id": "1583319178574561371",
@@ -514,6 +544,7 @@
             "url:https://booth.pm/ja/items/893654"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1583680518753493074",
           "thread_id": "1583680518753493074",
@@ -529,6 +560,7 @@
             "url:https://booth.pm/ja/items/3124835"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1583680529759469599",
           "thread_id": "1583680529759469599",
@@ -545,6 +577,7 @@
             "work:wizard of oz:雪山密室"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583680539225882818",
           "thread_id": "1583680539225882818",
@@ -561,6 +594,7 @@
             "work:ane:苍柏山逸闻"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583680548423995416",
           "thread_id": "1583680548423995416",
@@ -576,6 +610,7 @@
             "url:https://booth.pm/ja/items/3900315"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1583680558150459435",
           "thread_id": "1583680558150459435",
@@ -597,6 +632,7 @@
             "url:https://booth.pm/ja/items/2499056"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1584039172316987525",
           "thread_id": "1584039172316987525",
@@ -612,6 +648,7 @@
             "url:https://booth.pm/ja/items/1005136"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1584039182450430086",
           "thread_id": "1584039182450430086",
@@ -628,6 +665,7 @@
             "work:alan bligh:死光"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584039191870709781",
           "thread_id": "1584039191870709781",
@@ -643,6 +681,7 @@
             "url:https://booth.pm/ja/items/3296842"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584039200993316876",
           "thread_id": "1584039200993316876",
@@ -658,6 +697,7 @@
             "url:https://booth.pm/ja/items/2823582"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584039209755476162",
           "thread_id": "1584039209755476162",
@@ -679,6 +719,7 @@
             "url:https://booth.pm/ja/items/2362425"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1584405880156323972",
           "thread_id": "1584405880156323972",
@@ -694,6 +735,7 @@
             "url:https://booth.pm/ja/items/1715120"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1584405892118347848",
           "thread_id": "1584405892118347848",
@@ -710,6 +752,7 @@
             "work:莫妮卡博士的魔鬼欲望机器:鱼 鱼 鱼 hî hî hî"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584405902759567482",
           "thread_id": "1584405902759567482",
@@ -725,6 +768,7 @@
             "url:https://booth.pm/ja/items/3083345"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584405914935369760",
           "thread_id": "1584405914935369760",
@@ -740,6 +784,7 @@
             "url:https://booth.pm/ja/items/2249739"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584405927325601793",
           "thread_id": "1584405927325601793",
@@ -761,6 +806,7 @@
             "url:https://booth.pm/ja/items/2485520"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1584794779244568689",
           "thread_id": "1584794779244568689",
@@ -776,6 +822,7 @@
             "url:https://booth.pm/ja/items/1484688"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1584794792158699531",
           "thread_id": "1584794792158699531",
@@ -791,6 +838,7 @@
             "url:https://booth.pm/ja/items/2117487"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584794804129239071",
           "thread_id": "1584794804129239071",
@@ -806,6 +854,7 @@
             "url:https://booth.pm/ja/items/3077189"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584794817345359943",
           "thread_id": "1584794817345359943",
@@ -821,6 +870,7 @@
             "url:https://booth.pm/ja/items/2231728"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1584794830175862835",
           "thread_id": "1584794830175862835",
@@ -842,6 +892,7 @@
             "url:https://booth.pm/ja/items/5028236"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1585144472587468912",
           "thread_id": "1585144472587468912",
@@ -857,6 +908,7 @@
             "url:https://booth.pm/ja/items/572522"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1585144483522023466",
           "thread_id": "1585144483522023466",
@@ -873,6 +925,7 @@
             "work:糯米misao 糯米八块钱一斤:三粒药"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1585144493609586689",
           "thread_id": "1585144493609586689",
@@ -888,6 +941,7 @@
             "url:https://booth.pm/ja/items/3403034"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1585144503591768296",
           "thread_id": "1585144503591768296",
@@ -903,6 +957,7 @@
             "url:https://booth.pm/ja/items/3366133"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1585144517550407722",
           "thread_id": "1585144517550407722",
@@ -924,6 +979,7 @@
             "url:https://booth.pm/ja/items/5711902"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1585507812208017532",
           "thread_id": "1585507812208017532",
@@ -939,6 +995,7 @@
             "url:https://booth.pm/ja/items/1706958"
           ],
           "is_free": true,
+          "system": null,
           "status": "sent",
           "message_id": "1585507824467837040",
           "thread_id": "1585507824467837040",
@@ -955,6 +1012,7 @@
             "work:杯装思维:静谧之水"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1585507836547563625",
           "thread_id": "1585507836547563625",
@@ -970,6 +1028,7 @@
             "url:https://booth.pm/ja/items/3355017"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1585507848144687155",
           "thread_id": "1585507848144687155",
@@ -985,9 +1044,64 @@
             "url:https://booth.pm/ja/items/1547540"
           ],
           "is_free": false,
+          "system": null,
           "status": "sent",
           "message_id": "1585507860408967182",
           "thread_id": "1585507860408967182",
+          "error": null
+        }
+      ]
+    },
+    "2026-12-25": {
+      "planned_count": 3,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "itch:9757d89809ed87f7da9c23ac",
+          "title": "The Sepulchre of Seven",
+          "author_original": null,
+          "canonical_url": "https://sixsidedgnome.itch.io/the-sepulchre-of-seven",
+          "keys": [
+            "id:itch:9757d89809ed87f7da9c23ac",
+            "url:https://sixsidedgnome.itch.io/the-sepulchre-of-seven"
+          ],
+          "is_free": true,
+          "system": "D&D",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1390633",
+          "title": "【DX3rdシナリオ】「Inquisitive Spooky (インクィジティブ･スプーキー)」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1390633",
+          "keys": [
+            "id:booth:1390633",
+            "url:https://booth.pm/ja/items/1390633"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:32ab1dca821d41992b28c025",
+          "title": "Orestruck",
+          "author_original": null,
+          "canonical_url": "https://weirdwonder.itch.io/orestruck",
+          "keys": [
+            "id:itch:32ab1dca821d41992b28c025",
+            "url:https://weirdwonder.itch.io/orestruck"
+          ],
+          "is_free": false,
+          "system": "Cairn / D&D / Shadowdark",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
           "error": null
         }
       ]
