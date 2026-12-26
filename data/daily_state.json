@@ -1153,9 +1153,9 @@
           ],
           "is_free": false,
           "system": "D&D / System-neutral",
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1586228823421222974",
+          "thread_id": "1586228823421222974",
           "error": null
         }
       ]
