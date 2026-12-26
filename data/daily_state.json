@@ -1121,9 +1121,9 @@
           ],
           "is_free": true,
           "system": "D&D / Shadowdark",
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1586228796443467941",
+          "thread_id": "1586228796443467941",
           "error": null
         },
         {

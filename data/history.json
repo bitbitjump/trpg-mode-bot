@@ -797,6 +797,19 @@
       "shared_at": "2026-12-25T03:48:06.043757Z",
       "message_id": "1585866701621305457",
       "thread_id": "1585866701621305457"
+    },
+    {
+      "stable_id": "itch:680ec2954eab1209a6c69782",
+      "keys": [
+        "id:itch:680ec2954eab1209a6c69782",
+        "url:https://connor-mccloskey.itch.io/the-ruin-in-the-savage-wastes"
+      ],
+      "title_original": "The Ruin in the Savage Wastes",
+      "author_original": null,
+      "canonical_url": "https://connor-mccloskey.itch.io/the-ruin-in-the-savage-wastes",
+      "shared_at": "2026-12-26T03:46:56.608918Z",
+      "message_id": "1586228796443467941",
+      "thread_id": "1586228796443467941"
     }
   ]
 }
