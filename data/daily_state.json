@@ -1105,6 +1105,60 @@
           "error": null
         }
       ]
+    },
+    "2026-12-26": {
+      "planned_count": 3,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "itch:680ec2954eab1209a6c69782",
+          "title": "The Ruin in the Savage Wastes",
+          "author_original": null,
+          "canonical_url": "https://connor-mccloskey.itch.io/the-ruin-in-the-savage-wastes",
+          "keys": [
+            "id:itch:680ec2954eab1209a6c69782",
+            "url:https://connor-mccloskey.itch.io/the-ruin-in-the-savage-wastes"
+          ],
+          "is_free": true,
+          "system": "D&D / Shadowdark",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:5905163",
+          "title": "【DX3】「高校生の俺にこんなに大きな息子がいるはずがない！」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/5905163",
+          "keys": [
+            "id:booth:5905163",
+            "url:https://booth.pm/ja/items/5905163"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:ad7a79e63a4e0ea5961b778a",
+          "title": "Barkeep on the Borderlands",
+          "author_original": null,
+          "canonical_url": "https://prismatic-wasteland.itch.io/barkeep-on-the-borderlands",
+          "keys": [
+            "id:itch:ad7a79e63a4e0ea5961b778a",
+            "url:https://prismatic-wasteland.itch.io/barkeep-on-the-borderlands"
+          ],
+          "is_free": false,
+          "system": "D&D / System-neutral",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
