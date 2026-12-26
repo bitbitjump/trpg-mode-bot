@@ -1137,9 +1137,9 @@
           ],
           "is_free": true,
           "system": "DX3",
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1586228813183066133",
+          "thread_id": "1586228813183066133",
           "error": null
         },
         {
