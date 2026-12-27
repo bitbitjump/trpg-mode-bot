@@ -1191,9 +1191,9 @@
           ],
           "is_free": true,
           "system": "Cairn / D&D",
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1586584102159777824",
+          "thread_id": "1586584102159777824",
           "error": null
         },
         {
