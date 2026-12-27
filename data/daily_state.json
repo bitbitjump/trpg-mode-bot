@@ -1159,6 +1159,60 @@
           "error": null
         }
       ]
+    },
+    "2026-12-27": {
+      "planned_count": 3,
+      "free_count": 3,
+      "items": [
+        {
+          "stable_id": "booth:2798405",
+          "title": "「劇場版・ふたりぼっちの冒険譚　五線の上のトゥーランドット」CoCシナリオ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2798405",
+          "keys": [
+            "id:booth:2798405",
+            "url:https://booth.pm/ja/items/2798405"
+          ],
+          "is_free": true,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:38a4d6ffd139e35b39e8ff5d",
+          "title": "Wands of the Whippoorwill Wood",
+          "author_original": null,
+          "canonical_url": "https://palleonpress.itch.io/wands-of-the-whippoorwill-wood",
+          "keys": [
+            "id:itch:38a4d6ffd139e35b39e8ff5d",
+            "url:https://palleonpress.itch.io/wands-of-the-whippoorwill-wood"
+          ],
+          "is_free": true,
+          "system": "Cairn / D&D",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1806953",
+          "title": "【DX3rd】サイレントアース",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1806953",
+          "keys": [
+            "id:booth:1806953",
+            "url:https://booth.pm/ja/items/1806953"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
