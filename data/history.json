@@ -862,6 +862,19 @@
       "shared_at": "2026-12-27T03:18:47.456675Z",
       "message_id": "1586584102159777824",
       "thread_id": "1586584102159777824"
+    },
+    {
+      "stable_id": "booth:1806953",
+      "keys": [
+        "id:booth:1806953",
+        "url:https://booth.pm/ja/items/1806953"
+      ],
+      "title_original": "【DX3rd】サイレントアース",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1806953",
+      "shared_at": "2026-12-27T03:18:49.742146Z",
+      "message_id": "1586584111970123938",
+      "thread_id": "1586584111970123938"
     }
   ]
 }
