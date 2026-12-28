@@ -1213,6 +1213,60 @@
           "error": null
         }
       ]
+    },
+    "2026-12-28": {
+      "planned_count": 3,
+      "free_count": 3,
+      "items": [
+        {
+          "stable_id": "booth:4521799",
+          "title": "「あだに散るらむ花かるた」（新旧クトゥルフ神話TRPG用帝国シナリオ）SPLL:E196059・E196060",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/4521799",
+          "keys": [
+            "id:booth:4521799",
+            "url:https://booth.pm/ja/items/4521799"
+          ],
+          "is_free": true,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:a5dfc39690af0d070e8f9452",
+          "title": "Tomb of the Plaguebringer - Dungeon Adventure for Shadowdark RPG",
+          "author_original": null,
+          "canonical_url": "https://pjaeger.itch.io/tomb-of-the-plaguebringer",
+          "keys": [
+            "id:itch:a5dfc39690af0d070e8f9452",
+            "url:https://pjaeger.itch.io/tomb-of-the-plaguebringer"
+          ],
+          "is_free": true,
+          "system": "D&D / Shadowdark",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2660992",
+          "title": "DX3rd「オンリーロンリーヒーローズ」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2660992",
+          "keys": [
+            "id:booth:2660992",
+            "url:https://booth.pm/ja/items/2660992"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
