@@ -901,6 +901,19 @@
       "shared_at": "2026-12-28T03:49:37.443437Z",
       "message_id": "1586954249130999949",
       "thread_id": "1586954249130999949"
+    },
+    {
+      "stable_id": "booth:2660992",
+      "keys": [
+        "id:booth:2660992",
+        "url:https://booth.pm/ja/items/2660992"
+      ],
+      "title_original": "DX3rd「オンリーロンリーヒーローズ」",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2660992",
+      "shared_at": "2026-12-28T03:49:39.745486Z",
+      "message_id": "1586954259293929653",
+      "thread_id": "1586954259293929653"
     }
   ]
 }
