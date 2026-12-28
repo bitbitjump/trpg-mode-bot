@@ -888,6 +888,19 @@
       "shared_at": "2026-12-28T03:49:34.777597Z",
       "message_id": "1586954237752123525",
       "thread_id": "1586954237752123525"
+    },
+    {
+      "stable_id": "itch:a5dfc39690af0d070e8f9452",
+      "keys": [
+        "id:itch:a5dfc39690af0d070e8f9452",
+        "url:https://pjaeger.itch.io/tomb-of-the-plaguebringer"
+      ],
+      "title_original": "Tomb of the Plaguebringer - Dungeon Adventure for Shadowdark RPG",
+      "author_original": null,
+      "canonical_url": "https://pjaeger.itch.io/tomb-of-the-plaguebringer",
+      "shared_at": "2026-12-28T03:49:37.443437Z",
+      "message_id": "1586954249130999949",
+      "thread_id": "1586954249130999949"
     }
   ]
 }
