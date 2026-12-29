@@ -1267,6 +1267,60 @@
           "error": null
         }
       ]
+    },
+    "2026-12-29": {
+      "planned_count": 3,
+      "free_count": 3,
+      "items": [
+        {
+          "stable_id": "booth:4517193",
+          "title": "【CoC】俳優やってたらBLドラマに出ることになった件について【SPLL:E110661】",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/4517193",
+          "keys": [
+            "id:booth:4517193",
+            "url:https://booth.pm/ja/items/4517193"
+          ],
+          "is_free": true,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:446e99a9480ae18dd7566bae",
+          "title": "The Toymancer's Folly",
+          "author_original": null,
+          "canonical_url": "https://malachijs.itch.io/the-toymancers-folly",
+          "keys": [
+            "id:itch:446e99a9480ae18dd7566bae",
+            "url:https://malachijs.itch.io/the-toymancers-folly"
+          ],
+          "is_free": true,
+          "system": "D&D",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2835632",
+          "title": "【DX3rdシナリオ】Reversed Beginnings",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2835632",
+          "keys": [
+            "id:booth:2835632",
+            "url:https://booth.pm/ja/items/2835632"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
