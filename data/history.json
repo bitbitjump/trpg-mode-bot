@@ -940,6 +940,19 @@
       "shared_at": "2026-12-29T05:14:17.515295Z",
       "message_id": "1587337944723886193",
       "thread_id": "1587337944723886193"
+    },
+    {
+      "stable_id": "booth:2835632",
+      "keys": [
+        "id:booth:2835632",
+        "url:https://booth.pm/ja/items/2835632"
+      ],
+      "title_original": "【DX3rdシナリオ】Reversed Beginnings",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2835632",
+      "shared_at": "2026-12-29T05:14:20.162429Z",
+      "message_id": "1587337955956236500",
+      "thread_id": "1587337955956236500"
     }
   ]
 }
