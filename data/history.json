@@ -953,6 +953,19 @@
       "shared_at": "2026-12-29T05:14:20.162429Z",
       "message_id": "1587337955956236500",
       "thread_id": "1587337955956236500"
+    },
+    {
+      "stable_id": "booth:4772100",
+      "keys": [
+        "id:booth:4772100",
+        "url:https://booth.pm/ja/items/4772100"
+      ],
+      "title_original": "【DX3rd】The One",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/4772100",
+      "shared_at": "2026-12-30T04:03:19.171125Z",
+      "message_id": "1587682471561007125",
+      "thread_id": "1587682471561007125"
     }
   ]
 }
