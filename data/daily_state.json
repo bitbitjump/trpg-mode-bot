@@ -1321,6 +1321,61 @@
           "error": null
         }
       ]
+    },
+    "2026-12-30": {
+      "planned_count": 3,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:4772100",
+          "title": "【DX3rd】The One",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/4772100",
+          "keys": [
+            "id:booth:4772100",
+            "url:https://booth.pm/ja/items/4772100"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:2629998",
+          "title": "【DX3rdシナリオ】ORIGAMI BUDDY/前編",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/2629998",
+          "keys": [
+            "id:booth:2629998",
+            "url:https://booth.pm/ja/items/2629998"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:60088dc4a08a6a1c6f0c4db1",
+          "title": "肥皂学校",
+          "author_original": "ねこずし卓",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/60088dc4a08a6a1c6f0c4db1",
+          "keys": [
+            "id:dicecho:60088dc4a08a6a1c6f0c4db1",
+            "url:https://www.dicecho.com/zh-Hant/scenario/60088dc4a08a6a1c6f0c4db1",
+            "work:ねこずし卓:肥皂学校"
+          ],
+          "is_free": false,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
