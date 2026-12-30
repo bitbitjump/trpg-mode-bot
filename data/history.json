@@ -979,6 +979,20 @@
       "shared_at": "2026-12-30T04:03:21.783991Z",
       "message_id": "1587682482713657458",
       "thread_id": "1587682482713657458"
+    },
+    {
+      "stable_id": "dicecho:60088dc4a08a6a1c6f0c4db1",
+      "keys": [
+        "id:dicecho:60088dc4a08a6a1c6f0c4db1",
+        "url:https://www.dicecho.com/zh-Hant/scenario/60088dc4a08a6a1c6f0c4db1",
+        "work:ねこずし卓:肥皂学校"
+      ],
+      "title_original": "肥皂学校",
+      "author_original": "ねこずし卓",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/60088dc4a08a6a1c6f0c4db1",
+      "shared_at": "2026-12-30T04:03:24.517797Z",
+      "message_id": "1587682494163980365",
+      "thread_id": "1587682494163980365"
     }
   ]
 }

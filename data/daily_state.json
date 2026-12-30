@@ -1370,9 +1370,9 @@
           ],
           "is_free": false,
           "system": "CoC",
-          "status": "pending",
-          "message_id": null,
-          "thread_id": null,
+          "status": "sent",
+          "message_id": "1587682494163980365",
+          "thread_id": "1587682494163980365",
           "error": null
         }
       ]
