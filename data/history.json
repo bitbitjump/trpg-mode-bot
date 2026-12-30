@@ -966,6 +966,19 @@
       "shared_at": "2026-12-30T04:03:19.171125Z",
       "message_id": "1587682471561007125",
       "thread_id": "1587682471561007125"
+    },
+    {
+      "stable_id": "booth:2629998",
+      "keys": [
+        "id:booth:2629998",
+        "url:https://booth.pm/ja/items/2629998"
+      ],
+      "title_original": "【DX3rdシナリオ】ORIGAMI BUDDY/前編",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/2629998",
+      "shared_at": "2026-12-30T04:03:21.783991Z",
+      "message_id": "1587682482713657458",
+      "thread_id": "1587682482713657458"
     }
   ]
 }
