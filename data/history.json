@@ -1006,6 +1006,19 @@
       "shared_at": "2026-12-31T04:14:27.735550Z",
       "message_id": "1588047663872610345",
       "thread_id": "1588047663872610345"
+    },
+    {
+      "stable_id": "booth:5920058",
+      "keys": [
+        "id:booth:5920058",
+        "url:https://booth.pm/ja/items/5920058"
+      ],
+      "title_original": "Dx3rd：ラストナイト",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/5920058",
+      "shared_at": "2026-12-31T04:14:30.284622Z",
+      "message_id": "1588047673838145577",
+      "thread_id": "1588047673838145577"
     }
   ]
 }
