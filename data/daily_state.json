@@ -1376,6 +1376,60 @@
           "error": null
         }
       ]
+    },
+    "2026-12-31": {
+      "planned_count": 3,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:1443304",
+          "title": "【CoC 6版】記憶の底にて君を待つ",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1443304",
+          "keys": [
+            "id:booth:1443304",
+            "url:https://booth.pm/ja/items/1443304"
+          ],
+          "is_free": true,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:5920058",
+          "title": "Dx3rd：ラストナイト",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/5920058",
+          "keys": [
+            "id:booth:5920058",
+            "url:https://booth.pm/ja/items/5920058"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "itch:323a4340d4a146e1540976ea",
+          "title": "Kneel Before the Goblin King! [Shadowdark]",
+          "author_original": null,
+          "canonical_url": "https://josephrlewis.itch.io/kneel-before-the-goblin-king-shadowdark",
+          "keys": [
+            "id:itch:323a4340d4a146e1540976ea",
+            "url:https://josephrlewis.itch.io/kneel-before-the-goblin-king-shadowdark"
+          ],
+          "is_free": false,
+          "system": "D&D / Shadowdark",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
