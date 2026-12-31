@@ -993,6 +993,19 @@
       "shared_at": "2026-12-30T04:03:24.517797Z",
       "message_id": "1587682494163980365",
       "thread_id": "1587682494163980365"
+    },
+    {
+      "stable_id": "booth:1443304",
+      "keys": [
+        "id:booth:1443304",
+        "url:https://booth.pm/ja/items/1443304"
+      ],
+      "title_original": "【CoC 6版】記憶の底にて君を待つ",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1443304",
+      "shared_at": "2026-12-31T04:14:27.735550Z",
+      "message_id": "1588047663872610345",
+      "thread_id": "1588047663872610345"
     }
   ]
 }
