@@ -1019,6 +1019,19 @@
       "shared_at": "2026-12-31T04:14:30.284622Z",
       "message_id": "1588047673838145577",
       "thread_id": "1588047673838145577"
+    },
+    {
+      "stable_id": "itch:323a4340d4a146e1540976ea",
+      "keys": [
+        "id:itch:323a4340d4a146e1540976ea",
+        "url:https://josephrlewis.itch.io/kneel-before-the-goblin-king-shadowdark"
+      ],
+      "title_original": "Kneel Before the Goblin King! [Shadowdark]",
+      "author_original": null,
+      "canonical_url": "https://josephrlewis.itch.io/kneel-before-the-goblin-king-shadowdark",
+      "shared_at": "2026-12-31T04:14:33.136298Z",
+      "message_id": "1588047685951426613",
+      "thread_id": "1588047685951426613"
     }
   ]
 }
