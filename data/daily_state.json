@@ -1430,6 +1430,61 @@
           "error": null
         }
       ]
+    },
+    "2027-01-01": {
+      "planned_count": 3,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:4928213",
+          "title": "DX3rd「Nevertheless」",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/4928213",
+          "keys": [
+            "id:booth:4928213",
+            "url:https://booth.pm/ja/items/4928213"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:1181024",
+          "title": "DX3シナリオ作者向け　非公式テンプレート",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/1181024",
+          "keys": [
+            "id:booth:1181024",
+            "url:https://booth.pm/ja/items/1181024"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:62a96c14dca83f0026a99065",
+          "title": "谢娘娘点化",
+          "author_original": "芳华",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/62a96c14dca83f0026a99065",
+          "keys": [
+            "id:dicecho:62a96c14dca83f0026a99065",
+            "url:https://www.dicecho.com/zh-Hant/scenario/62a96c14dca83f0026a99065",
+            "work:芳华:谢娘娘点化"
+          ],
+          "is_free": false,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
