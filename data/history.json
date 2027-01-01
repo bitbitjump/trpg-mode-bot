@@ -1058,6 +1058,20 @@
       "shared_at": "2027-01-01T04:32:14.952946Z",
       "message_id": "1588414527911887029",
       "thread_id": "1588414527911887029"
+    },
+    {
+      "stable_id": "dicecho:62a96c14dca83f0026a99065",
+      "keys": [
+        "id:dicecho:62a96c14dca83f0026a99065",
+        "url:https://www.dicecho.com/zh-Hant/scenario/62a96c14dca83f0026a99065",
+        "work:芳华:谢娘娘点化"
+      ],
+      "title_original": "谢娘娘点化",
+      "author_original": "芳华",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/62a96c14dca83f0026a99065",
+      "shared_at": "2027-01-01T04:32:17.636412Z",
+      "message_id": "1588414538817077415",
+      "thread_id": "1588414538817077415"
     }
   ]
 }
