@@ -1032,6 +1032,19 @@
       "shared_at": "2026-12-31T04:14:33.136298Z",
       "message_id": "1588047685951426613",
       "thread_id": "1588047685951426613"
+    },
+    {
+      "stable_id": "booth:4928213",
+      "keys": [
+        "id:booth:4928213",
+        "url:https://booth.pm/ja/items/4928213"
+      ],
+      "title_original": "DX3rd「Nevertheless」",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/4928213",
+      "shared_at": "2027-01-01T04:32:12.126852Z",
+      "message_id": "1588414514079211645",
+      "thread_id": "1588414514079211645"
     }
   ]
 }
