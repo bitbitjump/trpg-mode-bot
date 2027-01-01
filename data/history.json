@@ -1045,6 +1045,19 @@
       "shared_at": "2027-01-01T04:32:12.126852Z",
       "message_id": "1588414514079211645",
       "thread_id": "1588414514079211645"
+    },
+    {
+      "stable_id": "booth:1181024",
+      "keys": [
+        "id:booth:1181024",
+        "url:https://booth.pm/ja/items/1181024"
+      ],
+      "title_original": "DX3シナリオ作者向け　非公式テンプレート",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/1181024",
+      "shared_at": "2027-01-01T04:32:14.952946Z",
+      "message_id": "1588414527911887029",
+      "thread_id": "1588414527911887029"
     }
   ]
 }
