@@ -1072,6 +1072,19 @@
       "shared_at": "2027-01-01T04:32:17.636412Z",
       "message_id": "1588414538817077415",
       "thread_id": "1588414538817077415"
+    },
+    {
+      "stable_id": "booth:3626645",
+      "keys": [
+        "id:booth:3626645",
+        "url:https://booth.pm/ja/items/3626645"
+      ],
+      "title_original": "Dx3rd：ヴォーパルバニーダンス",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/3626645",
+      "shared_at": "2027-01-02T04:00:13.713996Z",
+      "message_id": "1588768857345237065",
+      "thread_id": "1588768857345237065"
     }
   ]
 }
