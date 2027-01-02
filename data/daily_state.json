@@ -1485,6 +1485,61 @@
           "error": null
         }
       ]
+    },
+    "2027-01-02": {
+      "planned_count": 3,
+      "free_count": 2,
+      "items": [
+        {
+          "stable_id": "booth:3626645",
+          "title": "Dx3rd：ヴォーパルバニーダンス",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/3626645",
+          "keys": [
+            "id:booth:3626645",
+            "url:https://booth.pm/ja/items/3626645"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "booth:4336379",
+          "title": "【DX3rd 犬猿シナリオ】俺と一緒に死んでくれ。",
+          "author_original": null,
+          "canonical_url": "https://booth.pm/ja/items/4336379",
+          "keys": [
+            "id:booth:4336379",
+            "url:https://booth.pm/ja/items/4336379"
+          ],
+          "is_free": true,
+          "system": "DX3",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        },
+        {
+          "stable_id": "dicecho:6007fcc8bb660b024e51153c",
+          "title": "黑水溪",
+          "author_original": "Scott Dorward",
+          "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e51153c",
+          "keys": [
+            "id:dicecho:6007fcc8bb660b024e51153c",
+            "url:https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e51153c",
+            "work:scott dorward:黑水溪"
+          ],
+          "is_free": false,
+          "system": "CoC",
+          "status": "planned",
+          "message_id": null,
+          "thread_id": null,
+          "error": null
+        }
+      ]
     }
   }
 }
