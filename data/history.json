@@ -1085,6 +1085,19 @@
       "shared_at": "2027-01-02T04:00:13.713996Z",
       "message_id": "1588768857345237065",
       "thread_id": "1588768857345237065"
+    },
+    {
+      "stable_id": "booth:4336379",
+      "keys": [
+        "id:booth:4336379",
+        "url:https://booth.pm/ja/items/4336379"
+      ],
+      "title_original": "【DX3rd 犬猿シナリオ】俺と一緒に死んでくれ。",
+      "author_original": null,
+      "canonical_url": "https://booth.pm/ja/items/4336379",
+      "shared_at": "2027-01-02T04:00:16.537943Z",
+      "message_id": "1588768868212412419",
+      "thread_id": "1588768868212412419"
     }
   ]
 }
