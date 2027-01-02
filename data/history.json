@@ -1098,6 +1098,20 @@
       "shared_at": "2027-01-02T04:00:16.537943Z",
       "message_id": "1588768868212412419",
       "thread_id": "1588768868212412419"
+    },
+    {
+      "stable_id": "dicecho:6007fcc8bb660b024e51153c",
+      "keys": [
+        "id:dicecho:6007fcc8bb660b024e51153c",
+        "url:https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e51153c",
+        "work:scott dorward:黑水溪"
+      ],
+      "title_original": "黑水溪",
+      "author_original": "Scott Dorward",
+      "canonical_url": "https://www.dicecho.com/zh-Hant/scenario/6007fcc8bb660b024e51153c",
+      "shared_at": "2027-01-02T04:00:19.120999Z",
+      "message_id": "1588768879881232465",
+      "thread_id": "1588768879881232465"
     }
   ]
 }
